@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadside: UIUC Apartments</title>
+<meta name="description" content="Quadside is a student apartment search site for the University of Illinois Urbana-Champaign area. Filter about seventy apartments by rent per bedroom type, distance and walk time to the Main Quad, neighborhood and amenities, browse current deals by management company, and post or find roommates. It looks like a campus housing map with a bold blue header, listing cards and a radius map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#ff7a59"/></svg>
+   <div><h1>Quadside</h1><p>Every apartment within 5 miles of campus, priced by floor plan</p></div></div>
+  <div class="campus"><label for="campus">Campus</label><select id="campus"><option value="uiuc">UIUC (Urbana-Champaign)</option><option disabled>More campuses coming</option></select></div>
+ </div>
+ <nav aria-label="Sections"><a href="#apartments">Apartments</a><a href="#deals">Deals</a><a href="#roommates">Roommates</a><a href="#about">About the data</a></nav>
+</header>
+<main>
+<section class="view" id="v-apartments">
+ <div class="presets" id="presets" aria-label="Quick searches"></div>
+ <div class="grid">
+  <aside id="filters" aria-label="Filters">
+   <div class="row" style="margin-bottom:8px"><b style="font-size:18px">Filters</b><span><button class="btn ghost" id="reset" type="button">Reset</button> <button class="btn mfilter" id="closeF" type="button">Show results</button></span></div>
+   <input type="search" id="q" placeholder="Search name, street or company" aria-label="Search">
+   <fieldset><legend>Floor plan</legend><div class="chips" id="fType"></div></fieldset>
+   <fieldset><legend>Max rent per person</legend><div class="row"><span>Splits whole-unit rent by bedrooms</span><b id="pOut"></b></div><input type="range" id="price" min="400" max="3000" step="25"></fieldset>
+   <fieldset><legend>Distance to Main Quad</legend><div class="row"><span>Straight-line</span><b id="dOut"></b></div><input type="range" id="dist" min="0.25" max="5.5" step="0.25"></fieldset>
+   <fieldset><legend>Neighborhood</legend><div class="chips" id="fHood"></div></fieldset>
+   <fieldset><legend>Leasing</legend><div class="chips" id="fLease"></div><label class="ck"><input type="checkbox" id="f27"> Confirmed leasing for Fall 2027</label></fieldset>
+   <fieldset><legend>Must have</legend><div id="fAmen"></div></fieldset>
+   <fieldset><legend>Other</legend><label class="ck"><input type="checkbox" id="dealOnly"> Has a deal or special</label><label class="ck"><input type="checkbox" id="savedOnly"> Saved only</label><label class="ck"><input type="checkbox" id="unk"> Include listings where a filtered detail is unknown</label></fieldset>
+  </aside>
+  <div>
+   <div class="mapbox">
+    <div class="maphead"><h2>Around the Main Quad</h2><div class="chips" style="margin:0"><button class="chip" data-z="1.6" aria-pressed="true" type="button">Campus</button><button class="chip" data-z="5.4" aria-pressed="false" type="button">All 5 miles</button></div></div>
+    <div class="fig" id="map"><svg id="msvg" role="img" aria-label="Map of listings around the Main Quad"></svg></div>
+    <p class="note" style="margin:6px 0 0">Rings at ½, 1, 2, 3 and 5 miles. Pins are approximate. Tap a pin to jump to its listing.</p>
+   </div>
+   <div class="summary"><h2 id="count"></h2><div style="display:flex;gap:8px;align-items:center"><button class="btn mfilter" id="openF" type="button">Filters</button><label for="sort" class="note">Sort</label><select id="sort" class="f" style="width:auto"><option value="dist">Closest to Quad</option><option value="price">Lowest rent per person</option><option value="deal">Deals first</option><option value="name">Name</option></select></div></div>
+   <div class="cards" id="cards"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-deals">
+ <h2 class="sec">Current deals by management company</h2>
+ <p class="lede">Specials change weekly. Each one shows where it was seen and when, so confirm with the leasing office before you sign.</p>
+ <div class="chips" id="dealKind" style="margin-bottom:14px"></div>
+ <div id="dealList"></div>
+</section>
+
+<section class="view" id="v-roommates">
+ <h2 class="sec">Find a roommate</h2>
+ <p class="lede" id="rmStatus">Only verified students can see and post. Sign in with your university email to get started.</p>
+ <div class="auth" id="authBox">
+  <div id="signedOut"><b style="font-size:18px">Verify your student email</b>
+   <form class="inline" id="authForm" style="margin-top:8px"><input type="email" id="authEmail" placeholder="netid@illinois.edu" required aria-label="University email"><button class="btn" type="submit">Email me a sign-in link</button></form>
+   <p class="note" id="authMsg" role="status">We send a one-time link. No password needed.</p></div>
+  <div id="signedIn" hidden class="inline" style="align-items:center;justify-content:space-between"><span>Signed in as <b id="whoami"></b></span><button class="btn ghost" type="button" id="signOut">Sign out</button></div>
+ </div>
+ <div class="cols" id="rmArea" hidden>
+  <form class="form" id="rmForm" autocomplete="off">
+   <b style="font-size:18px" id="rmFormTitle">Your post</b>
+   <div class="two"><label>First name or handle<input type="text" id="rName" maxlength="40" required></label><label>Year<select class="f" id="rYear"><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Grad student</option><option>Other</option></select></label></div>
+   <div class="two"><label>Max rent per person ($)<input type="number" id="rBudget" min="200" max="4000" step="25" value="900" required></label><label>Move-in<input type="month" id="rMove" value="2027-08"></label></div>
+   <label>What you are after<select class="f" id="rKind"><option value="have">I have a place and need roommates</option><option value="need">I need a place and roommates</option><option value="group">Forming a group to sign together</option></select></label>
+   <div><b style="font-size:14px">Areas</b><div class="chips" id="rAreas"></div></div>
+   <div><b style="font-size:14px">About how you live</b><div class="chips" id="rTags"></div></div>
+   <label>A few words<textarea id="rAbout" rows="3" maxlength="400" placeholder="Major, schedule, what you want in a roommate"></textarea></label>
+   <label>How to reach you<input type="text" id="rContact" maxlength="80" placeholder="Illinois email, Instagram or Discord" required></label>
+   <p class="note">Only signed-in students with a verified university email can read your post. Share a school email or social handle rather than a phone number or address.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Save post</button><button class="btn ghost" type="button" id="rDel" hidden>Remove my post</button></div>
+   <p class="note" id="rMsg" role="status"></p>
+  </form>
+  <div>
+   <div class="row" style="margin-bottom:10px;align-items:center"><b style="font-size:18px" id="rmCount">Posts</b><select class="f" id="rmFilter" style="width:auto"><option value="">Everyone</option><option value="have">Has a place</option><option value="need">Needs a place</option><option value="group">Forming a group</option></select></div>
+   <div id="rmList" style="display:grid;gap:10px"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-about">
+ <h2 class="sec">Where these numbers come from</h2>
+ <p class="lede">Listings come from the public sources below, each with the date it was last checked. Prices are the lowest advertised rent for each floor plan. Any price older than 45 days is flagged on its card. Distances are straight-line estimates from approximate pins, so allow about a tenth of a mile either way; walk times assume a 3 mph pace on a route 25% longer than straight-line.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Seen</th><th>Listings</th></tr></thead><tbody id="srcRows"></tbody></table></div>
+ <h3>How to read a price</h3>
+ <p class="lede">Student buildings that lease by the bed quote rent per person, so a "4BR $829" plan means $829 for your room. Whole-unit rentals quote rent for the apartment; cards show both the unit price and an even split per person. Which basis a listing uses was inferred from its price pattern where the source did not say. "Any plan from" means the source gave one starting price without a floor plan.</p>
+ <h3>Known gaps</h3>
+ <p class="lede">Most sources do not list every amenity, bathroom count or lease length, so those count as unknown rather than no. Tick "Include listings where a filtered detail is unknown" to see them. Houses, sublets and private landlords are not yet included. Adding another campus means adding its center point, neighborhoods and listings; see the README in the code repository.</p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

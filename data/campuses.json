@@ -1,0 +1,48 @@
+[
+ {
+  "id": "uiuc",
+  "name": "University of Illinois Urbana-Champaign",
+  "short": "UIUC",
+  "center": {
+   "lat": 40.107,
+   "lng": -88.2272,
+   "label": "Main Quad"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "illinois.edu"
+  ],
+  "neighborhoods": [
+   "Campustown",
+   "Downtown Champaign",
+   "West Champaign",
+   "Urbana near campus",
+   "Urbana south & east",
+   "North Lincoln Ave",
+   "North Champaign",
+   "Southwest Champaign",
+   "Savoy"
+  ],
+  "mapLines": [
+   {
+    "type": "v",
+    "lng": -88.2291,
+    "label": "Wright St",
+    "left": "Champaign",
+    "right": "Urbana"
+   },
+   {
+    "type": "h",
+    "lat": 40.1102,
+    "label": "Green St"
+   },
+   {
+    "type": "h",
+    "lat": 40.1163,
+    "label": "University Ave",
+    "campusOnly": true
+   }
+  ],
+  "city": "Urbana-Champaign"
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "AF": {
+  "name": "ApartmentFinder, Champaign rent specials",
+  "url": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "seen": "2026-12-09"
+ },
+ "ACOM": {
+  "name": "Apartments.com, UIUC off-campus guide",
+  "url": "https://www.apartments.com/local-guide/off-campus-housing/il/champaign/university-of-illinois-at-urbana-champaign/",
+  "seen": "2026-09-29"
+ },
+ "ZUM": {
+  "name": "Zumper, near UIUC",
+  "url": "https://www.zumper.com/apartments-for-rent/near-university-of-illinois-urbana-champaign-il",
+  "seen": "2026-11-02"
+ },
+ "UL": {
+  "name": "University Living, Champaign",
+  "url": "https://www.universityliving.com/united-states/city/champaign",
+  "seen": "2026-12-09"
+ },
+ "HUB": {
+  "name": "ForRent University, Hub Champaign",
+  "url": "https://www.forrentuniversity.com/il/champaign/hub-champaign/hvjwdq2",
+  "seen": "2026-12-08"
+ },
+ "IT": {
+  "name": "ApartmentFinder, Illini Tower",
+  "url": "https://apartmentfinder.com/Illinois/Champaign-Apartments/Illini-Tower-Apartments",
+  "seen": "2026-12-09"
+ },
+ "OCT": {
+  "name": "Apartments.com, Octave",
+  "url": "https://www.apartments.com/octave-champaign-il/9m7mrt4/",
+  "seen": "2026-09-26"
+ },
+ "BANK": {
+  "name": "Apartments.com, Bankier 509 E. Green",
+  "url": "https://www.apartments.com/bankier-apartments-champaign-il/wb3k2dh/",
+  "seen": "2026-12-09"
+ },
+ "ACO": {
+  "name": "Acolyte Living, HERE Champaign guide",
+  "url": "https://acolyteliving.com/post/here-champaign-illinois",
+  "seen": "2026-12-09"
+ }
+}

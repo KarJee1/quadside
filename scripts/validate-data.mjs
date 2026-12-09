@@ -1,0 +1,33 @@
+// Checks every campus data file: required fields, sane prices, distance limit, sources, and stale prices.
+// Usage: node scripts/validate-data.mjs [--max-age-days 45]
+import { readFileSync } from 'node:fs';
+const maxAge = Number(process.argv[process.argv.indexOf('--max-age-days') + 1]) || 45;
+const read = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
+const miles = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r,
+  x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 3958.8 * 2 * Math.asin(Math.sqrt(x)); };
+const PLAN = new Set(['studio', 'br1', 'br2', 'br3', 'br4plus', 'anyPlan']);
+const AMEN = new Set(['furnished', 'pets', 'inUnitLaundry', 'utilitiesIncluded', 'parking', 'gym', 'pool', 'privateBath']);
+let errors = 0, stale = 0; const err = m => { errors++; console.error('ERROR', m); };
+const today = new Date();
+for (const c of read('data/campuses.json')) {
+  const L = read(`data/${c.id}/listings.json`), D = read(`data/${c.id}/deals.json`), S = read(`data/${c.id}/sources.json`);
+  const ids = new Set();
+  for (const p of L) {
+    const at = `${c.id}/${p.id}`;
+    if (!p.id || ids.has(p.id)) err(`${at}: missing or duplicate id`); ids.add(p.id);
+    for (const k of ['name', 'address', 'neighborhood', 'lat', 'lng', 'priceBasis', 'prices', 'source', 'seen']) if (p[k] == null) err(`${at}: missing ${k}`);
+    if (!c.neighborhoods.includes(p.neighborhood)) err(`${at}: unknown neighborhood ${p.neighborhood}`);
+    if (!['perPerson', 'perUnit'].includes(p.priceBasis)) err(`${at}: bad priceBasis`);
+    if (!S[p.source]) err(`${at}: unknown source ${p.source}`);
+    for (const [k, v] of Object.entries(p.prices || {})) { if (!PLAN.has(k)) err(`${at}: unknown plan ${k}`); if (!(v >= 200 && v <= 10000)) err(`${at}: implausible price ${k}=${v}`); }
+    if (!Object.keys(p.prices || {}).length) err(`${at}: no prices`);
+    for (const a of p.amenities || []) if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`);
+    const d = miles(c.center, p); if (d > c.radiusMiles + 0.5) err(`${at}: ${d.toFixed(1)} mi from center, beyond ${c.radiusMiles} mi`);
+    const age = Math.round((today - new Date(p.seen + 'T12:00:00')) / 864e5); if (age > maxAge) { stale++; console.warn(`STALE ${at}: price seen ${age} days ago`); }
+  }
+  for (const d of D) { if (!ids.has(d.listing)) err(`${c.id} deal: unknown listing ${d.listing}`); if (!S[d.source]) err(`${c.id} deal: unknown source ${d.source}`);
+    if (!['price', 'free', 'fee', 'flag'].includes(d.kind)) err(`${c.id} deal ${d.listing}: bad kind`); }
+  console.log(`${c.id}: ${L.length} listings, ${D.length} deals, ${Object.keys(S).length} sources`);
+}
+console.log(`${errors} errors, ${stale} stale prices (older than ${maxAge} days)`);
+process.exit(errors ? 1 : 0);

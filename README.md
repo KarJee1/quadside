@@ -1,0 +1,54 @@
+# Quadside
+
+Student apartment search, starting with the University of Illinois Urbana-Champaign.
+
+- **Apartments**: every listed property within 5 miles of the Main Quad, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
+- **Deals**: current specials grouped by management company.
+- **Roommates**: a board only verified students can read or post to. Sign-in is a one-time email link, and only `@illinois.edu` addresses are accepted (enforced in the database, not just the page).
+- **Honest data**: every price and deal shows its source and the date it was seen; prices older than 45 days are flagged on the card, and a weekly GitHub Action lists them.
+
+It is a static site (HTML, CSS, plain JavaScript, no build step) plus Supabase for accounts and roommate posts.
+
+## Run locally
+
+```sh
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Listings work without any setup. The roommate board needs Supabase (below).
+
+## Go live
+
+1. **Supabase** (free tier): create a project at supabase.com.
+   - SQL editor: run `supabase/schema.sql`.
+   - Authentication > Hooks: add a *Before User Created* hook pointing at `public.hook_require_student_email` (blocks non-student sign-ups).
+   - Authentication > URL Configuration: set Site URL to your live URL and add it to Redirect URLs.
+   - Authentication > SMTP: add a real email sender (for example Resend or Postmark). Supabase's built-in sender is limited to a few emails an hour and is only for testing.
+   - Project Settings > API: copy the Project URL and the anon public key into `config.js`.
+2. **Hosting**: import this repo into Vercel, Netlify or Cloudflare Pages as a static site (no build command, output directory = repo root). Each push to `main` redeploys.
+
+## Update the data
+
+All listings live in `data/<campus>/`:
+
+| File | What it holds |
+|---|---|
+| `listings.json` | One object per property: address, neighborhood, approximate coordinates, manager, `priceBasis` (`perPerson` for by-the-bed leasing, `perUnit` for whole units), `prices` by plan (`studio`, `br1`, `br2`, `br3`, `br4plus`, or `anyPlan` when the source gives one starting price), `amenities`, `source` and `seen` date |
+| `deals.json` | Specials: listing id, text, kind (`price`, `free`, `fee`, `flag`), source, seen date |
+| `sources.json` | Where data came from, with the date it was checked |
+
+When you change a price, update its `seen` date too. Run `node scripts/validate-data.mjs` before pushing; CI runs it on every push.
+
+Amenities a source does not mention are left out and treated as unknown, not as "no". Coordinates are hand-placed approximations (within about a tenth of a mile).
+
+## Add a campus
+
+1. Add an entry to `data/campuses.json` (center point, radius, neighborhoods, student email domains, map reference lines).
+2. Create `data/<id>/listings.json`, `deals.json`, `sources.json`.
+3. Extend `public.is_student()` and the sign-up hook in `supabase/schema.sql` with the new email domain.
+
+## Known gaps
+
+- Coverage is what public listing sites showed on 9 Dec 2026: about 70 properties. Houses, sublets and small private landlords are not yet included.
+- Bathroom counts, lease lengths and many amenities are often missing from sources.
+- "Rent special advertised" deals come from a listing site's specials filter without details.
