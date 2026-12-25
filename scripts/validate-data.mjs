@@ -24,6 +24,7 @@ for (const c of read('data/campuses.json')) {
     for (const a of p.amenities || []) if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`);
     for (const a of p.amenitiesNo || []) { if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`); if ((p.amenities || []).includes(a)) err(`${at}: ${a} is both yes and no`); }
     for (const a of Object.keys(p.amenityInfo || {})) if (!AMEN.has(a)) err(`${at}: unknown amenityInfo ${a}`);
+    for (const [k, n] of Object.entries(p.fees || {})) { if (!['carMo', 'petMo', 'petOnce', 'utilMo'].includes(k)) err(`${at}: unknown fee ${k}`); for (const x of typeof n === 'object' ? Object.values(n) : [n]) if (!(x >= 0 && x <= 600)) err(`${at}: implausible fee ${k}=${n}`); }
     if (p.aerial && !existsSync(new URL('../' + p.aerial, import.meta.url))) err(`${at}: missing ${p.aerial}`);
     const d = miles(c.center, p); if (d > c.radiusMiles) err(`${at}: ${d.toFixed(1)} mi from center, beyond ${c.radiusMiles} mi`);
     const age = Math.round((today - new Date(p.seen + 'T12:00:00')) / 864e5); if (age > maxAge) { stale++; console.warn(`STALE ${at}: price seen ${age} days ago`); }

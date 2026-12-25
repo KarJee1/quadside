@@ -42,36 +42,8 @@
   "seen": "2026-12-09"
  },
  {
-  "listing": "vawter",
-  "text": "1 month free",
-  "kind": "free",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "towncountry",
-  "text": "$500 off",
-  "kind": "price",
-  "source": "HUB",
-  "seen": "2026-12-08"
- },
- {
-  "listing": "willow1605",
-  "text": "No security deposit and 1 free month",
-  "kind": "free",
-  "source": "ZUM",
-  "seen": "2026-11-02"
- },
- {
   "listing": "clark302",
   "text": "No security deposit",
-  "kind": "fee",
-  "source": "ZUM",
-  "seen": "2026-11-02"
- },
- {
-  "listing": "busey",
-  "text": "Income requirement waived for UIUC students",
   "kind": "fee",
   "source": "ZUM",
   "seen": "2026-11-02"
@@ -84,185 +56,262 @@
   "seen": "2026-11-02"
  },
  {
+  "listing": "dean",
+  "text": "1 month free",
+  "kind": "free",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "vawter",
+  "text": "1 month free",
+  "kind": "free",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "af-whitney",
+  "text": "1 month free",
+  "kind": "free",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "af-hunters",
+  "text": "1 month free",
+  "kind": "free",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "willow1605",
+  "text": "1 month free on approved credit",
+  "kind": "free",
+  "source": "BLDG",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "busey",
+  "text": "1 month off rent",
+  "kind": "free",
+  "source": "SMI",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "towncountry",
+  "text": "$200 off",
+  "kind": "price",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "alley",
+  "text": "$500 off",
+  "kind": "price",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "prairie",
+  "text": "$500 off",
+  "kind": "price",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "eastland",
+  "text": "$500 off",
+  "kind": "price",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "af-nantucket",
+  "text": "$750 off",
+  "kind": "price",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "smi-lincolnshire",
+  "text": "$300 gift card if you sign by January 15, 2027",
+  "kind": "price",
+  "source": "FAIR",
+  "seen": "2026-12-25"
+ },
+ {
   "listing": "maywood",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "forge",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
  },
  {
   "listing": "legacy",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "alley",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "s306",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "foundry",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "coaks",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "quarters",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "state611",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "station",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
-  "listing": "castle",
+  "listing": "af-second1009",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
-  "listing": "bailey",
+  "listing": "state611",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
-  "listing": "spr1002",
+  "listing": "af-elm505",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "dean",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "burnham",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "spr509",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "prairie",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "s705",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "yugourb",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "ccircle",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "state314",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "harvey",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "spr707",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "silver",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
- },
- {
-  "listing": "latitude",
-  "text": "Rent special advertised; details on the listing",
-  "kind": "flag",
-  "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  {
   "listing": "yugo3",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "castle",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "bailey",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "spr1002",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "spr509",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "burnham",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "yugourb",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "ccircle",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "state314",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "spr707",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "harvey",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "silver",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
+ },
+ {
+  "listing": "latitude",
+  "text": "Rent special advertised; details on the listing",
+  "kind": "flag",
+  "source": "AF",
+  "seen": "2026-12-25"
  },
  {
   "listing": "lancaster",
   "text": "Rent special advertised; details on the listing",
   "kind": "flag",
   "source": "AF",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  }
 ]

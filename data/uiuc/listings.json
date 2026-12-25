@@ -32,7 +32,13 @@
    "parking": "Garage, from $225/mo",
    "pool": "Rooftop"
   },
-  "listingUrl": "https://amberstudent.com/places/hub-on-campus-champaign-2308074745210"
+  "listingUrl": "https://amberstudent.com/places/hub-on-campus-champaign-2308074745210",
+  "fees": {
+   "carMo": 225,
+   "petMo": 35,
+   "petOnce": 300
+  },
+  "noAerial": true
  },
  {
   "id": "here",
@@ -98,7 +104,10 @@
    "parking": "Garage"
   },
   "listingUrl": "https://certified.housing.illinois.edu/property/illini-tower/",
-  "aerial": "assets/aerial/itower.jpg"
+  "aerial": "assets/aerial/itower.jpg",
+  "fees": {
+   "petMo": 50
+  }
  },
  {
   "id": "octave",
@@ -165,7 +174,10 @@
    "pool": "Rooftop"
   },
   "listingUrl": "https://amberstudent.com/places/309-green-champaign-2307318978622",
-  "aerial": "assets/aerial/g309.jpg"
+  "aerial": "assets/aerial/g309.jpg",
+  "fees": {
+   "carMo": 80
+  }
  },
  {
   "id": "tower3",
@@ -199,7 +211,10 @@
    "gym": "24 hours"
   },
   "listingUrl": "https://americancampus.com/student-apartments/il/champaign/tower-at-3rd",
-  "aerial": "assets/aerial/tower3.jpg"
+  "aerial": "assets/aerial/tower3.jpg",
+  "fees": {
+   "carMo": 60
+  }
  },
  {
   "id": "suites3",
@@ -232,7 +247,10 @@
    "gym": "24 hours"
   },
   "listingUrl": "https://amberstudent.com/places/suites-at-third-champaign-2304199110905",
-  "aerial": "assets/aerial/suites3.jpg"
+  "aerial": "assets/aerial/suites3.jpg",
+  "fees": {
+   "carMo": 100
+  }
  },
  {
   "id": "burnham",
@@ -244,10 +262,10 @@
   "manager": "Yugo",
   "priceBasis": "perPerson",
   "prices": {
+   "studio": 1659,
    "br1": 1864,
    "br2": 943,
-   "br3": 1104,
-   "studio": 1659
+   "br3": 1104
   },
   "amenities": [
    "furnished",
@@ -259,7 +277,7 @@
   "leaseStart": null,
   "note": "Grocery store on site.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -268,7 +286,11 @@
    "parking": "On site"
   },
   "listingUrl": "https://www.apartments.com/burnham-310-champaign-il/5g3k2lm",
-  "aerial": "assets/aerial/burnham.jpg"
+  "aerial": "assets/aerial/burnham.jpg",
+  "fees": {
+   "petMo": 50,
+   "petOnce": 200
+  }
  },
  {
   "id": "pacifica",
@@ -328,7 +350,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Up to 2, $350 fee plus $50/mo",
@@ -337,7 +359,11 @@
    "pool": "Heated"
   },
   "listingUrl": "https://amberstudent.com/places/live-latitude-champaign-2308034842114",
-  "aerial": "assets/aerial/latitude.jpg"
+  "aerial": "assets/aerial/latitude.jpg",
+  "fees": {
+   "petMo": 50,
+   "petOnce": 350
+  }
  },
  {
   "id": "yugo3",
@@ -350,8 +376,8 @@
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1444,
-   "br2": 924,
-   "br3": 804,
+   "br2": 954,
+   "br3": 814,
    "br4plus": 834
   },
   "amenities": [
@@ -365,7 +391,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "$200 deposit plus $30/mo, 60 lb limit",
@@ -373,7 +399,11 @@
    "parking": "Heated underground, $75/mo"
   },
   "listingUrl": "https://www.apartments.com/south-3rd-lofts-champaign-il/v90x0te",
-  "aerial": "assets/aerial/yugo3.jpg"
+  "aerial": "assets/aerial/yugo3.jpg",
+  "fees": {
+   "carMo": 75,
+   "petMo": 30
+  }
  },
  {
   "id": "dean",
@@ -385,9 +415,9 @@
   "manager": "GMH Associates",
   "priceBasis": "perPerson",
   "prices": {
+   "studio": 1735,
    "br2": 1465,
-   "br4plus": 1170,
-   "studio": 1735
+   "br4plus": 1180
   },
   "amenities": [
    "furnished",
@@ -400,7 +430,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -410,7 +440,11 @@
    "parking": "Garage, $90 tandem or $125 single",
    "pool": "Rooftop"
   },
-  "listingUrl": "https://www.apartments.com/the-dean-campustown-champaign-il/lvrmgtd/"
+  "listingUrl": "https://www.apartments.com/the-dean-campustown-champaign-il/lvrmgtd/",
+  "fees": {
+   "carMo": 90
+  },
+  "noAerial": true
  },
  {
   "id": "station",
@@ -420,20 +454,19 @@
   "lat": 40.11199,
   "lng": -88.23214,
   "manager": "JSM Living",
-  "priceBasis": "perPerson",
+  "priceBasis": "perUnit",
   "prices": {
-   "br1": 1925,
-   "br3": 1300,
-   "br4plus": 1144,
-   "studio": 1820
+   "studio": 1720,
+   "br1": 1250,
+   "br4plus": 4576
   },
   "amenities": [
    "gym"
   ],
   "leaseStart": null,
   "note": "Brand new building.",
-  "source": "AF",
-  "seen": "2026-12-09",
+  "source": "JSM",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "parking"
@@ -441,7 +474,8 @@
   "amenityInfo": {
    "parking": "None on site; covered parking nearby"
   },
-  "listingUrl": "https://www.forrent.com/il/champaign/brand-new-the-station-505-s-fifth/115zd57"
+  "listingUrl": "https://jsmliving.com/index.php/node/243607",
+  "noAerial": true
  },
  {
   "id": "legacy",
@@ -466,7 +500,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "utilitiesIncluded"
@@ -477,7 +511,10 @@
    "gym": "24 hours"
   },
   "listingUrl": "https://www.apartments.com/legacy202-champaign-il/bct4hpc",
-  "aerial": "assets/aerial/legacy.jpg"
+  "aerial": "assets/aerial/legacy.jpg",
+  "fees": {
+   "carMo": 100
+  }
  },
  {
   "id": "maywood",
@@ -489,7 +526,7 @@
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
-   "br2": 999,
+   "br2": 1010,
    "br4plus": 995
   },
   "amenities": [
@@ -502,7 +539,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -511,7 +548,11 @@
    "utilitiesIncluded": "Trash and internet only"
   },
   "listingUrl": "https://www.apartments.com/maywood-apartments-champaign-il/jcvk767",
-  "aerial": "assets/aerial/maywood.jpg"
+  "aerial": "assets/aerial/maywood.jpg",
+  "fees": {
+   "petMo": 40,
+   "petOnce": 200
+  }
  },
  {
   "id": "alcove",
@@ -523,7 +564,9 @@
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 625
+   "br1": 1000,
+   "br2": 700,
+   "br3": 600
   },
   "amenities": [
    "furnished",
@@ -532,7 +575,7 @@
   "leaseStart": null,
   "note": "1 to 6 bedrooms, $625 to $1,400.",
   "source": "ACOM",
-  "seen": "2026-09-29",
+  "seen": "2026-10-17",
   "amenitiesNo": [
    "pets",
    "inUnitLaundry",
@@ -543,7 +586,10 @@
    "parking": "Assigned lot, $90/mo"
   },
   "listingUrl": "https://www.apartments.com/the-alcove-second-john-champaign-il/fv2vltr/",
-  "aerial": "assets/aerial/alcove.jpg"
+  "aerial": "assets/aerial/alcove.jpg",
+  "fees": {
+   "carMo": 90
+  }
  },
  {
   "id": "b509",
@@ -578,7 +624,10 @@
    "parking": "$100 to $175/mo"
   },
   "listingUrl": "https://www.apartments.com/509-e-green-st-by-bankier-apartments-champaign-il/wb3k2dh",
-  "aerial": "assets/aerial/b509.jpg"
+  "aerial": "assets/aerial/b509.jpg",
+  "fees": {
+   "carMo": 100
+  }
  },
  {
   "id": "b519",
@@ -647,21 +696,24 @@
    "parking": "Covered, $110 to $125/mo"
   },
   "listingUrl": "https://www.apartments.com/410-e-green-st-by-bankier-apartments-champaign-il/pf0recs",
-  "aerial": "assets/aerial/b410.jpg"
+  "aerial": "assets/aerial/b410.jpg",
+  "fees": {
+   "carMo": 110
+  }
  },
  {
   "id": "b202",
   "name": "202 E. Green St",
   "address": "202 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.11029,
-  "lng": -88.23694,
-  "manager": "Bankier Apartments",
-  "priceBasis": "perPerson",
+  "lat": 40.1105294,
+  "lng": -88.2367019,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
   "prices": {
-   "br1": 1590,
-   "br2": 1050,
-   "br4plus": 900
+   "br1": 1595,
+   "br2": 2100,
+   "br4plus": 3600
   },
   "amenities": [
    "furnished",
@@ -670,9 +722,9 @@
    "parking",
    "gym"
   ],
-  "leaseStart": null,
-  "source": "BANK",
-  "seen": "2026-12-09",
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets"
   ],
@@ -680,7 +732,7 @@
    "utilitiesIncluded": "Heat, trash, sewer and internet",
    "parking": "Assigned garage, $95 to $125/mo"
   },
-  "listingUrl": "https://www.apartments.com/202-e-green-st-by-bankier-apartments-champaign-il/vn1k7tf/",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/202-e-green-st",
   "aerial": "assets/aerial/b202.jpg"
  },
  {
@@ -718,28 +770,30 @@
   "name": "1107 S. Second St",
   "address": "1107 S 2nd St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.10526,
-  "lng": -88.23768,
-  "manager": "Bankier Apartments",
-  "priceBasis": "perPerson",
+  "lat": 40.1046153,
+  "lng": -88.2378896,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
   "prices": {
-   "anyPlan": 845
+   "studio": 1325,
+   "br1": 1475,
+   "br4plus": 3280
   },
   "amenities": [
    "inUnitLaundry",
    "utilitiesIncluded",
    "parking"
   ],
-  "leaseStart": null,
+  "leaseStart": "2027-08",
   "note": "1 to 4 bedrooms, $845 to $3,300 total monthly. 12-month lease.",
-  "source": "BANK",
-  "seen": "2026-12-09",
+  "source": "GSR",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "utilitiesIncluded": "Gas, water, electricity, heat, trash and internet",
    "parking": "Assigned covered, $75 to $125/mo"
   },
-  "listingUrl": "https://www.apartments.com/1107-s-second-st-by-bankier-apartments-champaign-il/hm8yzs0",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1107-s-second-st",
   "aerial": "assets/aerial/b1107.jpg"
  },
  {
@@ -764,7 +818,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -775,33 +829,39 @@
    "parking": "Secured garage, $135/mo"
   },
   "listingUrl": "https://www.apartments.com/lancaster-apartments-champaign-il/7jkpfzy/",
-  "aerial": "assets/aerial/lancaster.jpg"
+  "aerial": "assets/aerial/lancaster.jpg",
+  "fees": {
+   "carMo": 135,
+   "petMo": 40,
+   "petOnce": 200
+  }
  },
  {
   "id": "s306",
   "name": "306 S Second",
   "address": "306 S 2nd St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1143,
-  "lng": -88.23699,
-  "manager": null,
-  "priceBasis": "perPerson",
+  "lat": 40.1139275,
+  "lng": -88.237066,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
   "prices": {
+   "studio": 1495,
    "br1": 1550,
-   "br2": 1000,
-   "br3": 1000,
-   "studio": 1495
+   "br2": 2000,
+   "br3": 3000,
+   "br4plus": 3800
   },
   "amenities": [
    "gym"
   ],
-  "leaseStart": null,
+  "leaseStart": "2027-08",
   "note": null,
-  "source": "AF",
-  "seen": "2026-12-09",
+  "source": "GSR",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {},
-  "listingUrl": "https://amberstudent.com/places/306-s-second-st-champaign-2612074181596",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/306-s-second-st",
   "aerial": "assets/aerial/s306.jpg"
  },
  {
@@ -836,7 +896,10 @@
    "parking": "$50/mo, 1 car"
   },
   "listingUrl": "https://www.apartments.com/705-s-1st-st-champaign-il/ek8q17q",
-  "aerial": "assets/aerial/s705.jpg"
+  "aerial": "assets/aerial/s705.jpg",
+  "fees": {
+   "carMo": 50
+  }
  },
  {
   "id": "clark302",
@@ -879,8 +942,8 @@
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
-   "br2": 1800,
-   "studio": 1475
+   "studio": 1675,
+   "br2": 2000
   },
   "amenities": [
    "inUnitLaundry",
@@ -889,7 +952,7 @@
   "leaseStart": null,
   "note": "Smoke-free.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -919,7 +982,7 @@
   "leaseStart": null,
   "note": "Garage parking, fiber internet included.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -929,7 +992,11 @@
    "parking": "One-car garage in most units"
   },
   "listingUrl": "https://www.apartments.com/prairie-townhomes-champaign-il/4ce6pzj/",
-  "aerial": "assets/aerial/prairie.jpg"
+  "aerial": "assets/aerial/prairie.jpg",
+  "fees": {
+   "petMo": 35,
+   "petOnce": 150
+  }
  },
  {
   "id": "inman",
@@ -941,7 +1008,9 @@
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
-   "anyPlan": 935
+   "studio": 1015,
+   "br1": 1190,
+   "br2": 1260
   },
   "amenities": [
    "furnished",
@@ -949,8 +1018,8 @@
   ],
   "leaseStart": null,
   "note": "Studio to 2BR, $935 to $1,380. Elevator, concierge.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -966,12 +1035,12 @@
   "name": "The Quarters",
   "address": "11 E Columbia Ave, Champaign",
   "neighborhood": "North Champaign",
-  "lat": 40.12113,
-  "lng": -88.23367,
-  "manager": null,
+  "lat": 40.1209165,
+  "lng": -88.242847,
+  "manager": "Green Street Realty",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1250,
+   "br1": 1350,
    "br2": 1450
   },
   "amenities": [
@@ -979,10 +1048,10 @@
    "parking",
    "gym"
   ],
-  "leaseStart": null,
-  "note": null,
-  "source": "AF",
-  "seen": "2026-12-09",
+  "leaseStart": "2027-08",
+  "note": "Units before August 2027 from $1,250 (1BR), $1,300 (2BR).",
+  "source": "GSR",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "utilitiesIncluded"
@@ -991,7 +1060,7 @@
    "utilitiesIncluded": "Sewer only",
    "parking": "Covered, 1 car"
   },
-  "listingUrl": "https://www.apartments.com/the-quarters-champaign-il/w7dm2dj",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/11-e-columbia",
   "aerial": "assets/aerial/quarters.jpg"
  },
  {
@@ -1004,7 +1073,7 @@
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1700,
+   "br1": 1650,
    "br2": 1750
   },
   "amenities": [
@@ -1014,8 +1083,8 @@
   ],
   "leaseStart": null,
   "note": "Condo units, fiber internet.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "RB",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -1032,10 +1101,10 @@
   "neighborhood": "Downtown Champaign",
   "lat": 40.11513,
   "lng": -88.24358,
-  "manager": null,
+  "manager": "CPM",
   "priceBasis": "perUnit",
   "prices": {
-   "br2": 1995
+   "br2": 1745
   },
   "amenities": [
    "pets",
@@ -1043,8 +1112,8 @@
   ],
   "leaseStart": null,
   "note": "Total monthly price.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "CPM",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Cats; ask about dogs"
@@ -1075,7 +1144,7 @@
   "leaseStart": "2027-08",
   "note": "Leasing for August 2027.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Terms negotiable",
@@ -1083,7 +1152,10 @@
    "parking": "$60 to $70/mo"
   },
   "listingUrl": "https://www.apartments.com/611-s-state-st-champaign-il/m3g2hyk",
-  "aerial": "assets/aerial/state611.jpg"
+  "aerial": "assets/aerial/state611.jpg",
+  "fees": {
+   "carMo": 60
+  }
  },
  {
   "id": "state314",
@@ -1108,7 +1180,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Terms negotiable",
@@ -1116,7 +1188,10 @@
    "parking": "Assigned lot, $70/mo"
   },
   "listingUrl": "https://www.apartments.com/314-s-state-st-champaign-il/c74n4wf",
-  "aerial": "assets/aerial/state314.jpg"
+  "aerial": "assets/aerial/state314.jpg",
+  "fees": {
+   "carMo": 70
+  }
  },
  {
   "id": "spr509",
@@ -1138,7 +1213,7 @@
   "leaseStart": null,
   "note": "Includes about $100 in monthly fees.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "furnished": "Optional",
@@ -1157,9 +1232,9 @@
   "manager": "Castle Property Services",
   "priceBasis": "perPerson",
   "prices": {
+   "studio": 1150,
    "br1": 1280,
-   "br2": 750,
-   "studio": 1150
+   "br2": 750
   },
   "amenities": [
    "furnished",
@@ -1169,7 +1244,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1181,7 +1256,10 @@
    "parking": "Free"
   },
   "listingUrl": "https://www.apartments.com/castle-property-services-champaign-il/zcp0gtx/",
-  "aerial": "assets/aerial/castle.jpg"
+  "aerial": "assets/aerial/castle.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "spr211",
@@ -1247,7 +1325,10 @@
    "parking": "Free, assigned"
   },
   "listingUrl": "https://apartments.com/healey-gardens-champaign-il/q0yfrxz",
-  "aerial": "assets/aerial/healey.jpg"
+  "aerial": "assets/aerial/healey.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "elm201",
@@ -1256,7 +1337,7 @@
   "neighborhood": "West Champaign",
   "lat": 40.11525,
   "lng": -88.25018,
-  "manager": null,
+  "manager": "RAM",
   "priceBasis": "perUnit",
   "prices": {
    "br2": 975
@@ -1268,8 +1349,8 @@
   ],
   "leaseStart": null,
   "note": "Utilities included except electric. Pets $60/mo.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "RAM",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1280,7 +1361,10 @@
    "parking": "Garage and street"
   },
   "listingUrl": "https://hotpads.com/201el-champaign-il-61820-249eywt/pad",
-  "aerial": "assets/aerial/elm201.jpg"
+  "aerial": "assets/aerial/elm201.jpg",
+  "fees": {
+   "petMo": 60
+  }
  },
  {
   "id": "coaks",
@@ -1292,7 +1376,7 @@
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
-   "br4plus": 700
+   "br4plus": 600
   },
   "amenities": [
    "furnished",
@@ -1301,9 +1385,9 @@
    "parking"
   ],
   "leaseStart": null,
-  "note": "12-month lease. Utilities vary.",
-  "source": "AF",
-  "seen": "2026-12-09",
+  "note": "Units have different owners. The managers list whole units at $2,400; another site advertises $750 per person.",
+  "source": "WEI",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -1313,7 +1397,11 @@
    "parking": "Covered or lot, $50/mo"
   },
   "listingUrl": "https://www.apartments.com/campus-oaks-urbana-il/l1ydpfg/",
-  "aerial": "assets/aerial/coaks.jpg"
+  "aerial": "assets/aerial/coaks.jpg",
+  "fees": {
+   "carMo": 50,
+   "petMo": 0
+  }
  },
  {
   "id": "bailey",
@@ -1337,7 +1425,7 @@
   "leaseStart": "2027-08",
   "note": "Available 2027.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "inUnitLaundry",
@@ -1349,7 +1437,10 @@
    "parking": "Lot, $50/mo"
   },
   "listingUrl": "https://www.apartments.com/bailey-student-apartments-urbana-il/dq87hfk/",
-  "aerial": "assets/aerial/bailey.jpg"
+  "aerial": "assets/aerial/bailey.jpg",
+  "fees": {
+   "carMo": 50
+  }
  },
  {
   "id": "spr1002",
@@ -1371,7 +1462,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "inUnitLaundry"
@@ -1382,7 +1473,10 @@
    "parking": "One free spot"
   },
   "listingUrl": "https://www.apartments.com/1002-springfield-ave-urbana-il/n7hn8lm",
-  "aerial": "assets/aerial/spr1002.jpg"
+  "aerial": "assets/aerial/spr1002.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "spr707",
@@ -1406,7 +1500,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets"
   ],
@@ -1415,7 +1509,10 @@
    "parking": "Assigned lot, $65/mo"
   },
   "listingUrl": "https://www.apartments.com/707-w-springfield-ave-urbana-il/4tmjqqj/",
-  "aerial": "assets/aerial/spr707.jpg"
+  "aerial": "assets/aerial/spr707.jpg",
+  "fees": {
+   "carMo": 65
+  }
  },
  {
   "id": "harvey",
@@ -1439,7 +1536,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1450,7 +1547,10 @@
    "parking": "Covered, assigned, $65/mo"
   },
   "listingUrl": "https://www.apartments.com/208-n-harvey-st-urbana-il/g0bttqw",
-  "aerial": "assets/aerial/harvey.jpg"
+  "aerial": "assets/aerial/harvey.jpg",
+  "fees": {
+   "carMo": 65
+  }
  },
  {
   "id": "ccircle",
@@ -1479,7 +1579,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "$250 fee plus $50/mo",
@@ -1488,7 +1588,12 @@
    "pool": "Heated"
   },
   "listingUrl": "https://www.apartments.com/campus-circle-urbana-il/ss0vss7",
-  "aerial": "assets/aerial/ccircle.jpg"
+  "aerial": "assets/aerial/ccircle.jpg",
+  "fees": {
+   "carMo": 225,
+   "petMo": 50,
+   "petOnce": 250
+  }
  },
  {
   "id": "busey",
@@ -1511,8 +1616,8 @@
   ],
   "leaseStart": null,
   "note": "Income requirement waived for UIUC students.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "SMI",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Up to 2, $250 fee plus $25/mo",
@@ -1520,7 +1625,11 @@
    "gym": "Access to a nearby gym"
   },
   "listingUrl": "https://apartments.com/busey-court-urbana-il/m1xs2dk",
-  "aerial": "assets/aerial/busey.jpg"
+  "aerial": "assets/aerial/busey.jpg",
+  "fees": {
+   "petMo": 25,
+   "petOnce": 250
+  }
  },
  {
   "id": "oregon905",
@@ -1543,8 +1652,8 @@
   ],
   "leaseStart": null,
   "note": "1 to 4 bedrooms, $399 to $1,167. Income requirement waived for UIUC students.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1567,10 +1676,10 @@
   "manager": "Yugo",
   "priceBasis": "perPerson",
   "prices": {
+   "studio": 1359,
    "br1": 1659,
    "br2": 1069,
-   "br4plus": 785,
-   "studio": 1359
+   "br4plus": 785
   },
   "amenities": [
    "furnished",
@@ -1583,7 +1692,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "$200 deposit plus $30/mo, dogs to 70 lb",
@@ -1591,7 +1700,11 @@
    "parking": "$69/mo"
   },
   "listingUrl": "https://apartments.com/yugo-urbana-illinois-urbana-il/5dhexwm",
-  "aerial": "assets/aerial/yugourb.jpg"
+  "aerial": "assets/aerial/yugourb.jpg",
+  "fees": {
+   "carMo": 69,
+   "petMo": 30
+  }
  },
  {
   "id": "elm504",
@@ -1600,10 +1713,11 @@
   "neighborhood": "Urbana south & east",
   "lat": 40.11156,
   "lng": -88.21331,
-  "manager": null,
+  "manager": "Weiner Companies",
   "priceBasis": "perUnit",
   "prices": {
-   "studio": 697
+   "studio": 730,
+   "br1": 992
   },
   "amenities": [
    "furnished",
@@ -1611,8 +1725,8 @@
   ],
   "leaseStart": null,
   "note": "Most utilities and WiFi included; electric extra.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "WEI",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1641,14 +1755,17 @@
   ],
   "leaseStart": null,
   "note": "Water, gas and trash included.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "parking": "Free"
   },
   "listingUrl": "https://www.padmapper.com/buildings/p1183205/apartments-at-115-w-washington-st-urbana-il-61801",
-  "aerial": "assets/aerial/wash115.jpg"
+  "aerial": "assets/aerial/wash115.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "silver",
@@ -1667,7 +1784,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "aerial": "assets/aerial/silver.jpg"
  },
  {
@@ -1691,7 +1808,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry"
   ],
@@ -1701,7 +1818,11 @@
    "utilitiesIncluded": "Most; electric is extra"
   },
   "listingUrl": "https://www.forrent.com/il/urbana/2008-s-vawter-st/43n0h6j",
-  "aerial": "assets/aerial/vawter.jpg"
+  "aerial": "assets/aerial/vawter.jpg",
+  "fees": {
+   "petMo": 25,
+   "petOnce": 250
+  }
  },
  {
   "id": "fairlawn",
@@ -1710,11 +1831,10 @@
   "neighborhood": "Urbana south & east",
   "lat": 40.10381,
   "lng": -88.20491,
-  "manager": null,
+  "manager": "Fairlawn",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1017,
-   "br2": 1584
+   "br2": 1308
   },
   "amenities": [
    "pets",
@@ -1723,8 +1843,8 @@
   ],
   "leaseStart": null,
   "note": "$75/mo fee covers internet, trash and snow removal.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "FAIR",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -1734,7 +1854,12 @@
    "parking": "Lot $13.50/mo; garages extra"
   },
   "listingUrl": "https://www.apartments.com/fairlawn-village-urbana-il/09kcqy1/",
-  "aerial": "assets/aerial/fairlawn.jpg"
+  "aerial": "assets/aerial/fairlawn.jpg",
+  "fees": {
+   "carMo": 14,
+   "petMo": 40,
+   "petOnce": 350
+  }
  },
  {
   "id": "colorado",
@@ -1773,7 +1898,7 @@
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1610,
-   "br2": 875,
+   "br2": 825,
    "br4plus": 595
   },
   "amenities": [
@@ -1788,7 +1913,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "$350 fee plus $35/mo, 100 lb limit",
@@ -1796,7 +1921,12 @@
    "parking": "Included in rent"
   },
   "listingUrl": "https://www.apartments.com/listing/r66bf70/",
-  "aerial": "assets/aerial/forge.jpg"
+  "aerial": "assets/aerial/forge.jpg",
+  "fees": {
+   "petMo": 35,
+   "petOnce": 350,
+   "carMo": 0
+  }
  },
  {
   "id": "foundry",
@@ -1809,7 +1939,7 @@
   "priceBasis": "perPerson",
   "prices": {
    "br2": 920,
-   "br3": 770,
+   "br3": 805,
    "br4plus": 675
   },
   "amenities": [
@@ -1822,14 +1952,17 @@
   "leaseStart": null,
   "note": "Basketball court.",
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Cats and small animals; ask about dogs",
    "parking": "Included in rent"
   },
   "listingUrl": "https://www.forrent.com/il/urbana/the-foundry/plf7ext",
-  "aerial": "assets/aerial/foundry.jpg"
+  "aerial": "assets/aerial/foundry.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "capstone",
@@ -1841,7 +1974,9 @@
   "manager": "Ramshaw Real Estate",
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 515
+   "br2": 680,
+   "br3": 555,
+   "br4plus": 485
   },
   "amenities": [
    "furnished",
@@ -1852,8 +1987,8 @@
   ],
   "leaseStart": null,
   "note": "2 to 4 bedrooms, $515 to $660. Movie theater.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "RAM",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "pets",
    "utilitiesIncluded"
@@ -1864,7 +1999,10 @@
    "gym": "24 hours"
   },
   "listingUrl": "https://www.apartments.com/capstone-quarters-urbana-il/wxelksh/",
-  "aerial": "assets/aerial/capstone.jpg"
+  "aerial": "assets/aerial/capstone.jpg",
+  "fees": {
+   "carMo": 0
+  }
  },
  {
   "id": "willow1605",
@@ -1876,15 +2014,14 @@
   "manager": "CU Property Management",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 850,
    "br2": 1120
   },
   "amenities": [
    "pets"
   ],
   "leaseStart": null,
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {
    "pets": "Cats",
@@ -1895,7 +2032,7 @@
  },
  {
   "id": "eastland",
-  "name": "Eastland Building B",
+  "name": "Eastland Apartments",
   "address": "1905 N Cunningham Ave, Urbana",
   "neighborhood": "Northeast Urbana",
   "lat": 40.12958,
@@ -1903,7 +2040,9 @@
   "manager": "Ramshaw Real Estate",
   "priceBasis": "perUnit",
   "prices": {
-   "br2": 1595
+   "studio": 845,
+   "br1": 1195,
+   "br2": 1395
   },
   "amenities": [
    "pets",
@@ -1914,8 +2053,8 @@
   ],
   "leaseStart": null,
   "note": null,
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "AF",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -1925,7 +2064,11 @@
    "parking": "Free"
   },
   "listingUrl": "https://www.apartments.com/eastland-apartments-urbana-il/5y9mhqq/",
-  "aerial": "assets/aerial/eastland.jpg"
+  "aerial": "assets/aerial/eastland.jpg",
+  "fees": {
+   "petMo": 60,
+   "carMo": 0
+  }
  },
  {
   "id": "towncountry",
@@ -1937,8 +2080,8 @@
   "manager": "Peak Management",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 917,
-   "br2": 981
+   "br1": 895,
+   "br2": 978
   },
   "amenities": [
    "pets",
@@ -1949,7 +2092,7 @@
   "leaseStart": null,
   "note": null,
   "source": "AF",
-  "seen": "2026-12-09",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -1959,7 +2102,11 @@
    "gym": "Listed as coming soon"
   },
   "listingUrl": "https://www.apartments.com/town-country-apartments-urbana-il/g2zhk4y/",
-  "aerial": "assets/aerial/towncountry.jpg"
+  "aerial": "assets/aerial/towncountry.jpg",
+  "fees": {
+   "petMo": 25,
+   "petOnce": 250
+  }
  },
  {
   "id": "anthony",
@@ -1979,8 +2126,8 @@
   ],
   "leaseStart": null,
   "note": "Fixed-rate water.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "RB",
+  "seen": "2026-12-25",
   "coordsApprox": true,
   "amenitiesNo": [
    "inUnitLaundry"
@@ -2001,7 +2148,9 @@
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1244
+   "br1": 1244,
+   "br2": 1450,
+   "br3": 1595
   },
   "amenities": [
    "pets",
@@ -2011,8 +2160,8 @@
   ],
   "leaseStart": null,
   "note": "1 to 3 bedrooms up to $1,595. Dog park.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [],
   "amenityInfo": {},
   "listingUrl": "https://www.zillow.com/apartments/champaign-il/copper-view/5XqrQf/",
@@ -2065,8 +2214,8 @@
   ],
   "leaseStart": null,
   "note": "Duplex.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "RB",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -2087,7 +2236,8 @@
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1200
+   "br1": 1395,
+   "br2": 1310
   },
   "amenities": [
    "pets",
@@ -2095,8 +2245,8 @@
   ],
   "leaseStart": null,
   "note": "1 to 2 bedrooms up to $1,505. Fireplaces.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "BLDG",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "inUnitLaundry",
    "utilitiesIncluded"
@@ -2115,26 +2265,36 @@
   "neighborhood": "Far west Champaign",
   "lat": 40.11199,
   "lng": -88.286,
-  "manager": null,
+  "manager": "CPM",
   "priceBasis": "perUnit",
   "prices": {
-   "br1": 1500
+   "br1": 1500,
+   "br2": 1750
   },
   "amenities": [
    "inUnitLaundry",
+   "pets",
    "pool"
   ],
   "leaseStart": null,
   "note": "1 to 2 bedrooms up to $1,999.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "CPM",
+  "seen": "2026-12-25",
   "amenitiesNo": [
-   "pets",
    "utilitiesIncluded"
   ],
-  "amenityInfo": {},
+  "amenityInfo": {
+   "pets": "Cats and dogs, per the leasing office"
+  },
   "listingUrl": "https://www.apartments.com/willow-on-the-pond-champaign-il/pqznx1t/",
-  "aerial": "assets/aerial/willowpond.jpg"
+  "aerial": "assets/aerial/willowpond.jpg",
+  "fees": {
+   "utilMo": {
+    "br1": 60,
+    "br2": 30
+   },
+   "carMo": 0
+  }
  },
  {
   "id": "hessel",
@@ -2143,10 +2303,10 @@
   "neighborhood": "South Champaign",
   "lat": 40.095,
   "lng": -88.24925,
-  "manager": null,
+  "manager": "CPM",
   "priceBasis": "perUnit",
   "prices": {
-   "br2": 1025
+   "br2": 900
   },
   "amenities": [
    "pets",
@@ -2157,8 +2317,8 @@
   ],
   "leaseStart": null,
   "note": "2BR $1,025 to $1,550.",
-  "source": "ZUM",
-  "seen": "2026-11-02",
+  "source": "CPM",
+  "seen": "2026-12-25",
   "amenitiesNo": [
    "utilitiesIncluded"
   ],
@@ -2168,7 +2328,11 @@
    "gym": "24 hours"
   },
   "listingUrl": "https://apartments.com/hessel-on-the-park-champaign-il/l9shtee",
-  "aerial": "assets/aerial/hessel.jpg"
+  "aerial": "assets/aerial/hessel.jpg",
+  "fees": {
+   "carMo": 0,
+   "utilMo": 38
+  }
  },
  {
   "id": "parker",
@@ -2234,6 +2398,5185 @@
    "parking": "Free",
    "gym": "24 hours"
   },
-  "listingUrl": "https://villagecp.com/faqs/"
+  "listingUrl": "https://villagecp.com/faqs/",
+  "fees": {
+   "carMo": 0
+  }
+ },
+ {
+  "note": "Units before August 2027 from $3,200 (4BR+).",
+  "id": "gsr-105-e-armory-ave",
+  "name": "105 E Armory Ave",
+  "address": "105 E Armory Ave, Champaign",
+  "lat": 40.10509,
+  "lng": -88.23795,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1800,
+   "br4plus": 4200
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/105-e-armory-ave",
+  "fees": {
+   "utilMo": 55
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-54-e-chalmers-st",
+  "name": "54 E Chalmers St",
+  "address": "54 E Chalmers St, Champaign",
+  "lat": 40.10691,
+  "lng": -88.2398,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 3400
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/54-e-chalmers-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,495 (2BR).",
+  "id": "gsr-122-w-hill-st",
+  "name": "122 W Hill St",
+  "address": "122 W Hill St, Champaign",
+  "lat": 40.11944,
+  "lng": -88.24453,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1375,
+   "br2": 1596
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/122-w-hill-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-32-e-green-st",
+  "name": "32 E Green St",
+  "address": "32 E Green St, Champaign",
+  "lat": 40.1105,
+  "lng": -88.24099,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 2200,
+   "br3": 2850,
+   "br4plus": 3600
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/32-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,400 (2BR).",
+  "id": "gsr-609-s-randolph-st",
+  "name": "609 S Randolph St",
+  "address": "609 S Randolph St, Champaign",
+  "lat": 40.10939,
+  "lng": -88.24546,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1250,
+   "br1": 1395,
+   "br2": 1650
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/609-s-randolph-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $1,400 (1BR).",
+  "id": "gsr-804-n-neil-st",
+  "name": "804 N Neil St",
+  "address": "804 N Neil St, Champaign",
+  "lat": 40.12376,
+  "lng": -88.243,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 2200
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/804-n-neil-st",
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "gsr-112-e-john-st",
+  "name": "112 E John St",
+  "address": "112 E John St, Champaign",
+  "lat": 40.10923,
+  "lng": -88.23733,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1500,
+   "br1": 1650,
+   "br2": 2200,
+   "br3": 3100,
+   "br4plus": 4100
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/112-e-john-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-6-e-main-st",
+  "name": "6 E Main St",
+  "address": "6 E Main St, Champaign",
+  "lat": 40.11794,
+  "lng": -88.24323,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 2500
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/6-e-main-st",
+  "neighborhood": "Downtown Champaign"
+ },
+ {
+  "id": "gsr-27-e-taylor-st",
+  "name": "27 E Taylor St",
+  "address": "27 E Taylor St, Champaign",
+  "lat": 40.11719,
+  "lng": -88.2428,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1495
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/27-e-taylor-st",
+  "neighborhood": "Downtown Champaign"
+ },
+ {
+  "id": "gsr-309-e-springfield-ave",
+  "name": "309 E Springfield Ave",
+  "address": "309 E Springfield Ave, Champaign",
+  "lat": 40.11228,
+  "lng": -88.23449,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1525,
+   "br1": 1725,
+   "br2": 2300,
+   "br4plus": 4000
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/309-e-springfield-ave",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-901-s-fourth-st",
+  "name": "901 S 4th St",
+  "address": "901 S 4th St, Champaign",
+  "lat": 40.10766,
+  "lng": -88.23374,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1800
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/901-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-907-s-third-st",
+  "name": "907 S 3rd St",
+  "address": "907 S 3rd St, Champaign",
+  "lat": 40.10734,
+  "lng": -88.2357,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1950,
+   "br4plus": 3250
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/907-s-third-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-711-s-fourth-st",
+  "name": "711 S 4th St",
+  "address": "711 S 4th St, Champaign",
+  "lat": 40.10969,
+  "lng": -88.23365,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1595,
+   "br4plus": 4000
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/711-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-1007-w-university-ave",
+  "name": "1007 W University Ave",
+  "address": "1007 W University Ave, Urbana",
+  "lat": 40.11614,
+  "lng": -88.22165,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1600,
+   "br2": 2050,
+   "br4plus": 3500
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1007-w-university-ave",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-809-w-nevada-st",
+  "name": "809 W Nevada St",
+  "address": "809 W Nevada St, Urbana",
+  "lat": 40.10625,
+  "lng": -88.21879,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2700,
+   "br4plus": 3500
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/809-w-nevada-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-1005-s-first-st",
+  "name": "1005 S 1st St",
+  "address": "1005 S 1st St, Champaign",
+  "lat": 40.10603,
+  "lng": -88.23899,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1025
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1005-s-first-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-1007-s-locust-st",
+  "name": "1007 S Locust St",
+  "address": "1007 S Locust St, Champaign",
+  "lat": 40.10586,
+  "lng": -88.24065,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1350,
+   "br2": 1415
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1007-s-locust-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $3,700 (4BR+).",
+  "id": "gsr-1008-s-fourth-st",
+  "name": "1008 S 4th St",
+  "address": "1008 S 4th St, Champaign",
+  "lat": 40.10611,
+  "lng": -88.23303,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1525,
+   "br2": 2200
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1008-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-101-e-green-st",
+  "name": "101 E Green St",
+  "address": "101 E Green St, Champaign",
+  "lat": 40.10998,
+  "lng": -88.23824,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1400,
+   "br3": 1750,
+   "br4plus": 2650
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/101-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-1011-w-stoughton-st",
+  "name": "1011 W Stoughton St",
+  "address": "1011 W Stoughton St, Urbana",
+  "lat": 40.1133,
+  "lng": -88.2221,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 2200
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1011-w-stoughton-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-102-n-gregory-st",
+  "name": "102 N Gregory St",
+  "address": "102 N Gregory St, Urbana",
+  "lat": 40.1123,
+  "lng": -88.2202,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1150
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/102-n-gregory-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-102-s-lincoln-ave",
+  "name": "102 S Lincoln Ave",
+  "address": "102 S Lincoln Ave, Urbana",
+  "lat": 40.11203,
+  "lng": -88.21896,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1250,
+   "br3": 1900,
+   "br4plus": 2200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/102-s-lincoln-ave",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-103-e-john-st",
+  "name": "103 E John St",
+  "address": "103 E John St, Champaign",
+  "lat": 40.10884,
+  "lng": -88.23825,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1875,
+   "br4plus": 3700
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/103-e-john-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-103-e-healey-st",
+  "name": "103 E Healey St",
+  "address": "103 E Healey St, Champaign",
+  "lat": 40.11119,
+  "lng": -88.2383,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1350,
+   "br1": 1600,
+   "br2": 1950
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/103-e-healey-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-104-e-john-st",
+  "name": "104 E John St",
+  "address": "104 E John St, Champaign",
+  "lat": 40.10925,
+  "lng": -88.23823,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1625,
+   "br2": 2000,
+   "br4plus": 3600
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/104-e-john-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $900 (1BR).",
+  "id": "gsr-105-s-fourth-st",
+  "name": "105 S 4th St",
+  "address": "105 S 4th St, Champaign",
+  "lat": 40.11572,
+  "lng": -88.23389,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1200
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/105-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-106-s-coler",
+  "name": "106 S Coler Ave",
+  "address": "106 S Coler Ave, Urbana",
+  "lat": 40.11194,
+  "lng": -88.21572,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 1725
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/106-s-coler",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-108-e-daniel-st",
+  "name": "108 E Daniel St",
+  "address": "108 E Daniel St, Champaign",
+  "lat": 40.10818,
+  "lng": -88.23773,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 2050
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/108-e-daniel-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-108-w-green-st",
+  "name": "108 W Green St",
+  "address": "108 W Green St, Champaign",
+  "lat": 40.1104,
+  "lng": -88.24442,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 750
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/108-w-green-st",
+  "fees": {
+   "utilMo": 65
+  },
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-1106-w-stoughton",
+  "name": "1106 W Stoughton St",
+  "address": "1106 W Stoughton St, Urbana",
+  "lat": 40.11379,
+  "lng": -88.22305,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1225
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1106-w-stoughton",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-1109-w-stoughton",
+  "name": "1109 W Stoughton St",
+  "address": "1109 W Stoughton St, Urbana",
+  "lat": 40.11332,
+  "lng": -88.22351,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 2500
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1109-w-stoughton",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-111-s-busey-ave",
+  "name": "111 S Busey Ave",
+  "address": "111 S Busey Ave, Urbana",
+  "lat": 40.1114,
+  "lng": -88.21806,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 995,
+   "br3": 1550
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/111-s-busey-ave",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-15-e-taylor-st-2",
+  "name": "15 E Taylor St",
+  "address": "15 E Taylor St, Champaign",
+  "lat": 40.11719,
+  "lng": -88.24288,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1400
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/15-e-taylor-st-2",
+  "neighborhood": "Downtown Champaign"
+ },
+ {
+  "id": "gsr-1727-henry-st",
+  "name": "1727 Henry St",
+  "address": "1727 Henry St, Champaign",
+  "lat": 40.10714,
+  "lng": -88.2756,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 875
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/1727-henry-st",
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $1,595 (2BR).",
+  "id": "gsr-200-s-vine-st",
+  "name": "200 S Vine St",
+  "address": "200 S Vine St, Urbana",
+  "lat": 40.11161,
+  "lng": -88.20487,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1825,
+   "br3": 2250
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/200-s-vine-st",
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "gsr-201-s-busey-ave",
+  "name": "201 S Busey Ave",
+  "address": "201 S Busey Ave, Urbana",
+  "lat": 40.11124,
+  "lng": -88.2181,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 995,
+   "br2": 1200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/201-s-busey-ave",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-201-w-green-st",
+  "name": "201 W Green St",
+  "address": "201 W Green St, Champaign",
+  "lat": 40.11003,
+  "lng": -88.24551,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1350,
+   "br2": 1750
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/201-w-green-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-202-e-springfield-ave",
+  "name": "202 E Springfield Ave",
+  "address": "202 E Springfield Ave, Champaign",
+  "lat": 40.11283,
+  "lng": -88.23669,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 925
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/202-e-springfield-ave",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,400 (3BR).",
+  "id": "gsr-202-e-white-st",
+  "name": "202 E White St",
+  "address": "202 E White St, Champaign",
+  "lat": 40.11466,
+  "lng": -88.2368,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1575,
+   "br3": 1650,
+   "br4plus": 2500
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/202-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-204-e-clark-st",
+  "name": "204 E Clark St",
+  "address": "204 E Clark St, Champaign",
+  "lat": 40.11562,
+  "lng": -88.23651,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1150,
+   "br1": 1350,
+   "br2": 1475,
+   "br3": 1850
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/204-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-204-s-fifth-st",
+  "name": "204 S 5th St",
+  "address": "204 S 5th St, Champaign",
+  "lat": 40.115,
+  "lng": -88.23186,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2725
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/204-s-fifth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-205-e-healey-st",
+  "name": "205 E Healey St",
+  "address": "205 E Healey St, Champaign",
+  "lat": 40.11117,
+  "lng": -88.23631,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 950
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/205-e-healey-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-208-e-clark-st",
+  "name": "208 E Clark St",
+  "address": "208 E Clark St, Champaign",
+  "lat": 40.11563,
+  "lng": -88.23612,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1425,
+   "br2": 1900,
+   "br3": 2450
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/208-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-208-e-white-st",
+  "name": "208 E White St",
+  "address": "208 E White St, Champaign",
+  "lat": 40.11472,
+  "lng": -88.23614,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1550
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/208-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-209-e-clark-st",
+  "name": "209 E Clark St",
+  "address": "209 E Clark St, Champaign",
+  "lat": 40.11511,
+  "lng": -88.23617,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1325
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/209-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,350 (1BR), $1,350 (2BR), $3,000 (4BR+).",
+  "id": "gsr-209-e-university-ave",
+  "name": "209 E University Ave",
+  "address": "209 E University Ave, Champaign",
+  "lat": 40.11613,
+  "lng": -88.23585,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1200,
+   "br1": 1395,
+   "br2": 1495,
+   "br4plus": 3200
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/209-e-university-ave",
+  "fees": {
+   "utilMo": 55
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-209-w-griggs",
+  "name": "209 W Griggs St",
+  "address": "209 W Griggs St, Urbana",
+  "lat": 40.11427,
+  "lng": -88.20994,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1050
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/209-w-griggs",
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "gsr-210-e-white-st",
+  "name": "210 E White St",
+  "address": "210 E White St, Champaign",
+  "lat": 40.11473,
+  "lng": -88.23589,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1575,
+   "br3": 1750
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/210-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-211-e-clark-st",
+  "name": "211 E Clark St",
+  "address": "211 E Clark St, Champaign",
+  "lat": 40.11507,
+  "lng": -88.23587,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1200,
+   "br4plus": 1800
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/211-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-212-e-white-st",
+  "name": "212 E White St",
+  "address": "212 E White St, Champaign",
+  "lat": 40.11469,
+  "lng": -88.23565,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1350
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/212-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-213-w-green-st",
+  "name": "213 W Green St",
+  "address": "213 W Green St, Champaign",
+  "lat": 40.10994,
+  "lng": -88.24657,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1375,
+   "br2": 1750
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/213-w-green-st",
+  "fees": {
+   "utilMo": 55
+  },
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-301-e-clark-st",
+  "name": "301 E Clark St",
+  "address": "301 E Clark St, Champaign",
+  "lat": 40.1151,
+  "lng": -88.23521,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1495
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/301-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-301-e-white-st",
+  "name": "301 E White St",
+  "address": "301 E White St, Champaign",
+  "lat": 40.11416,
+  "lng": -88.2352,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1400,
+   "br2": 1225
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/301-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-301-w-green-st",
+  "name": "301 W Green St",
+  "address": "301 W Green St, Champaign",
+  "lat": 40.10992,
+  "lng": -88.24702,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 995
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/301-w-green-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-302-s-second-st",
+  "name": "302 S 2nd St",
+  "address": "302 S 2nd St, Champaign",
+  "lat": 40.11406,
+  "lng": -88.23678,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1125,
+   "br1": 1195
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/302-s-second-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-302-s-state-st",
+  "name": "302 S State St",
+  "address": "302 S State St, Champaign",
+  "lat": 40.11419,
+  "lng": -88.24652,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 775
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/302-s-state-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-303-e-white-st",
+  "name": "303 E White St",
+  "address": "303 E White St, Champaign",
+  "lat": 40.11415,
+  "lng": -88.23497,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1200
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/303-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,175 (2BR).",
+  "id": "gsr-303-w-green-st",
+  "name": "303 W Green St",
+  "address": "303 W Green St, Champaign",
+  "lat": 40.10991,
+  "lng": -88.24707,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1150,
+   "br2": 1225,
+   "br3": 1575
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/303-w-green-st",
+  "fees": {
+   "utilMo": 45
+  },
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-304-e-clark-st",
+  "name": "304 E Clark St",
+  "address": "304 E Clark St, Champaign",
+  "lat": 40.11567,
+  "lng": -88.23496,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 2100
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/304-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-304-s-state-st",
+  "name": "304 S State St",
+  "address": "304 S State St, Champaign",
+  "lat": 40.11403,
+  "lng": -88.24659,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 900
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/304-s-state-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $1,400 (3BR).",
+  "id": "gsr-305-e-green-st",
+  "name": "305 E Green St",
+  "address": "305 E Green St, Champaign",
+  "lat": 40.10997,
+  "lng": -88.23473,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 1800
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/305-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,250 (1BR), $1,650 (2BR).",
+  "id": "gsr-305-w-clark-st",
+  "name": "305 W Clark St",
+  "address": "305 W Clark St, Champaign",
+  "lat": 40.11506,
+  "lng": -88.24753,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1700
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/305-w-clark-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-305-w-elm-st",
+  "name": "305 W Elm St",
+  "address": "305 W Elm St, Urbana",
+  "lat": 40.11124,
+  "lng": -88.21096,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1075
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/305-w-elm-st",
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "note": "Units before August 2027 from $1,300 (3BR).",
+  "id": "gsr-306-e-clark-st",
+  "name": "306 E Clark St",
+  "address": "306 E Clark St, Champaign",
+  "lat": 40.11561,
+  "lng": -88.23474,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1050,
+   "br1": 1350,
+   "br3": 2200
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/306-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-306-e-green-st",
+  "name": "306 E Green St",
+  "address": "306 E Green St, Champaign",
+  "lat": 40.11055,
+  "lng": -88.23445,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 1800
+  },
+  "amenities": [
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/306-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-309-e-daniel-st",
+  "name": "309 E Daniel St",
+  "address": "309 E Daniel St, Champaign",
+  "lat": 40.10764,
+  "lng": -88.2342,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 2200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/309-e-daniel-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-310-e-clark-st",
+  "name": "310 E Clark St",
+  "address": "310 E Clark St, Champaign",
+  "lat": 40.11558,
+  "lng": -88.23429,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1200
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/310-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-311-e-daniel-st",
+  "name": "311 E Daniel St",
+  "address": "311 E Daniel St, Champaign",
+  "lat": 40.10768,
+  "lng": -88.23399,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2000,
+   "br4plus": 2200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/311-e-daniel-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-312-e-white-st",
+  "name": "312 E White St",
+  "address": "312 E White St, Champaign",
+  "lat": 40.11462,
+  "lng": -88.23399,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1150
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/312-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-320-n-neil-st",
+  "name": "320 N Neil St",
+  "address": "320 N Neil St, Champaign",
+  "lat": 40.11865,
+  "lng": -88.24283,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1800
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/320-n-neil-st",
+  "neighborhood": "Downtown Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $1,250 (1BR).",
+  "id": "gsr-402-408-w-church-st",
+  "name": "402-408 W Church St",
+  "address": "402-408 W Church St, Champaign",
+  "lat": 40.11845,
+  "lng": -88.24876,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1275,
+   "br1": 1425,
+   "br2": 1675
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/402-408-w-church-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-405-e-white-st",
+  "name": "405 E White St",
+  "address": "405 E White St, Champaign",
+  "lat": 40.11416,
+  "lng": -88.2328,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 950,
+   "br1": 1325,
+   "br2": 1295
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/405-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-406-e-stoughton",
+  "name": "406 E Stoughton St",
+  "address": "406 E Stoughton St, Champaign",
+  "lat": 40.11372,
+  "lng": -88.23284,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1595
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/406-e-stoughton",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-407-s-state-st",
+  "name": "407 S State St",
+  "address": "407 S State St, Champaign",
+  "lat": 40.11196,
+  "lng": -88.24716,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 850,
+   "br1": 950,
+   "br2": 1050
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/407-s-state-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-408-e-clark-st",
+  "name": "408 E Clark St",
+  "address": "408 E Clark St, Champaign",
+  "lat": 40.11564,
+  "lng": -88.23254,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 995
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/408-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-501-e-university-ave",
+  "name": "501 E University Ave",
+  "address": "501 E University Ave, Champaign",
+  "lat": 40.11613,
+  "lng": -88.2318,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1850
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/501-e-university-ave",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-501-s-sixth-st",
+  "name": "501 S 6th St",
+  "address": "501 S 6th St, Champaign",
+  "lat": 40.11249,
+  "lng": -88.23103,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2600
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/501-s-sixth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-503-e-springfield-ave",
+  "name": "503 E Springfield Ave",
+  "address": "503 E Springfield Ave, Champaign",
+  "lat": 40.1126,
+  "lng": -88.23161,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1300
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/503-e-springfield-ave",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $895 (studio).",
+  "id": "gsr-504-e-white-st",
+  "name": "504 E White St",
+  "address": "504 E White St, Champaign",
+  "lat": 40.11466,
+  "lng": -88.23161,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 975
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/504-e-white-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-505-e-stoughton-st",
+  "name": "505 E Stoughton St",
+  "address": "505 E Stoughton St, Champaign",
+  "lat": 40.1132,
+  "lng": -88.23144,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2400
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/505-e-stoughton-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-505-s-fourth-st",
+  "name": "505 S 4th St",
+  "address": "505 S 4th St, Champaign",
+  "lat": 40.11206,
+  "lng": -88.23399,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1275
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/505-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-505-s-second-st",
+  "name": "505 S 2nd St",
+  "address": "505 S 2nd St, Champaign",
+  "lat": 40.11214,
+  "lng": -88.23739,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 3600
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/505-s-second-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-506-w-griggs-st",
+  "name": "506 W Griggs St",
+  "address": "506 W Griggs St, Urbana",
+  "lat": 40.11471,
+  "lng": -88.21351,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 850
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/506-w-griggs-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "note": "Units before August 2027 from $950 (2BR).",
+  "id": "gsr-506-w-healey-st",
+  "name": "506 W Healey St",
+  "address": "506 W Healey St, Champaign",
+  "lat": 40.11192,
+  "lng": -88.25081,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 995
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/506-w-healey-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $1,100 (2BR).",
+  "id": "gsr-508-e-clark-st",
+  "name": "508 E Clark St",
+  "address": "508 E Clark St, Champaign",
+  "lat": 40.11552,
+  "lng": -88.23121,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1425,
+   "br3": 2200
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/508-e-clark-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-508-s-first-st",
+  "name": "508 S 1st St",
+  "address": "508 S 1st St, Champaign",
+  "lat": 40.11178,
+  "lng": -88.23835,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1050
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/508-s-first-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-508-w-griggs-st",
+  "name": "508 W Griggs St",
+  "address": "508 W Griggs St, Urbana",
+  "lat": 40.11477,
+  "lng": -88.21376,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 850
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/508-w-griggs-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-509-e-clark",
+  "name": "509 E Clark St",
+  "address": "509 E Clark St, Champaign",
+  "lat": 40.11512,
+  "lng": -88.23091,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1125
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/509-e-clark",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,400 (2BR).",
+  "id": "gsr-509-s-elm-st",
+  "name": "509 S Elm St",
+  "address": "509 S Elm St, Champaign",
+  "lat": 40.11071,
+  "lng": -88.25029,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1595
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/509-s-elm-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-509-w-main-st",
+  "name": "509 W Main St",
+  "address": "509 W Main St, Urbana",
+  "lat": 40.1136,
+  "lng": -88.21425,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 895
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/509-w-main-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-51-e-green-st",
+  "name": "51 E Green St",
+  "address": "51 E Green St, Champaign",
+  "lat": 40.10995,
+  "lng": -88.23996,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1450,
+   "br2": 1575,
+   "br4plus": 3000
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/51-e-green-st",
+  "fees": {
+   "utilMo": 55
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-512-e-church-st",
+  "name": "512 E Church St",
+  "address": "512 E Church St, Champaign",
+  "lat": 40.11859,
+  "lng": -88.23073,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 950
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/512-e-church-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-52-e-green-st",
+  "name": "52 E Green St",
+  "address": "52 E Green St, Champaign",
+  "lat": 40.11047,
+  "lng": -88.23984,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2400
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/52-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-54-e-john-st",
+  "name": "54 E John St",
+  "address": "54 E John St, Champaign",
+  "lat": 40.10926,
+  "lng": -88.23946,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1350,
+   "br1": 1495
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/54-e-john-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-55-e-healey",
+  "name": "55 E Healey St",
+  "address": "55 E Healey St, Champaign",
+  "lat": 40.1111,
+  "lng": -88.23954,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1300
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/55-e-healey",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-55-e-green-st",
+  "name": "55 E Green St",
+  "address": "55 E Green St, Champaign",
+  "lat": 40.11009,
+  "lng": -88.23957,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1550,
+   "br2": 2000
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "gym",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/55-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-56-1-2-e-green-st",
+  "name": "56 1/2 E Green St",
+  "address": "56 1/2 E Green St, Champaign",
+  "lat": 40.11026,
+  "lng": -88.24001,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1225
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/56-1-2-e-green-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-56-e-healey-st",
+  "name": "56 E Healey St",
+  "address": "56 E Healey St, Champaign",
+  "lat": 40.11176,
+  "lng": -88.23931,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 875
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/56-e-healey-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-57-e-john-st",
+  "name": "57 E John St",
+  "address": "57 E John St, Champaign",
+  "lat": 40.10874,
+  "lng": -88.23934,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1050,
+   "br1": 1200,
+   "br2": 1425
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/57-e-john-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-58-e-healey-st",
+  "name": "58 E Healey St",
+  "address": "58 E Healey St, Champaign",
+  "lat": 40.11169,
+  "lng": -88.23928,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 875
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/58-e-healey-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-604-s-neil-st",
+  "name": "604 S Neil St",
+  "address": "604 S Neil St, Champaign",
+  "lat": 40.10979,
+  "lng": -88.24243,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1595
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/604-s-neil-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-608-s-state-st",
+  "name": "608 S State St",
+  "address": "608 S State St, Champaign",
+  "lat": 40.10951,
+  "lng": -88.24632,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 995,
+   "br2": 1150
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/608-s-state-st",
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "gsr-702-w-elm-st",
+  "name": "702 W Elm St",
+  "address": "702 W Elm St, Urbana",
+  "lat": 40.11171,
+  "lng": -88.21633,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1275
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/702-w-elm-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-704-w-elm-st",
+  "name": "704 W Elm St",
+  "address": "704 W Elm St, Urbana",
+  "lat": 40.11172,
+  "lng": -88.2167,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1275
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/704-w-elm-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "note": "Units before August 2027 from $1,150 (2BR).",
+  "id": "gsr-705-e-colorado-ave",
+  "name": "705 E Colorado Ave",
+  "address": "705 E Colorado Ave, Urbana",
+  "lat": 40.09421,
+  "lng": -88.19745,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 950,
+   "br2": 1100
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/705-e-colorado-ave",
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "gsr-706-s-locust-st",
+  "name": "706 S Locust St",
+  "address": "706 S Locust St, Champaign",
+  "lat": 40.10961,
+  "lng": -88.23996,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 900,
+   "br2": 1225
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/706-s-locust-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-712-w-elm-st",
+  "name": "712 W Elm St",
+  "address": "712 W Elm St, Urbana",
+  "lat": 40.11158,
+  "lng": -88.21739,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/712-w-elm-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-712-w-green-st",
+  "name": "712 W Green St",
+  "address": "712 W Green St, Urbana",
+  "lat": 40.11085,
+  "lng": -88.21731,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1425
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/712-w-green-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-713-s-sixth-st",
+  "name": "713 S 6th St",
+  "address": "713 S 6th St, Champaign",
+  "lat": 40.1094,
+  "lng": -88.2308,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 950
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/713-s-sixth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-714-w-elm-st",
+  "name": "714 W Elm St",
+  "address": "714 W Elm St, Urbana",
+  "lat": 40.11166,
+  "lng": -88.21751,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 925,
+   "br2": 1200
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/714-w-elm-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-803-w-green-st",
+  "name": "803 W Green St",
+  "address": "803 W Green St, Urbana",
+  "lat": 40.11038,
+  "lng": -88.21816,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1250
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/803-w-green-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-805-s-fourth-st",
+  "name": "805 S 4th St",
+  "address": "805 S 4th St, Champaign",
+  "lat": 40.10848,
+  "lng": -88.23397,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1700
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/805-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-806-w-green-st",
+  "name": "806 W Green St",
+  "address": "806 W Green St, Urbana",
+  "lat": 40.11082,
+  "lng": -88.21856,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1325
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/806-w-green-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-807-w-oregon-st",
+  "name": "807 W Oregon St",
+  "address": "807 W Oregon St, Urbana",
+  "lat": 40.10717,
+  "lng": -88.21867,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1450
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/807-w-oregon-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-808-s-oak-st",
+  "name": "808 S Oak St",
+  "address": "808 S Oak St, Champaign",
+  "lat": 40.10851,
+  "lng": -88.24119,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1250,
+   "br3": 1500
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/808-s-oak-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-808-w-illinois",
+  "name": "808 W Illinois St",
+  "address": "808 W Illinois St, Urbana",
+  "lat": 40.10947,
+  "lng": -88.21865,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1450
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/808-w-illinois",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-810-s-oak-st",
+  "name": "810 S Oak St",
+  "address": "810 S Oak St, Champaign",
+  "lat": 40.10825,
+  "lng": -88.24121,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1125,
+   "br3": 1400
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/810-s-oak-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-810-w-iowa-st",
+  "name": "810 W Iowa St",
+  "address": "810 W Iowa St, Urbana",
+  "lat": 40.10477,
+  "lng": -88.21886,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1350
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/810-w-iowa-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-903-s-fourth-st",
+  "name": "903 S 4th St",
+  "address": "903 S 4th St, Champaign",
+  "lat": 40.10756,
+  "lng": -88.23379,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1450
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/903-s-fourth-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-903-w-oregon-st",
+  "name": "903 W Oregon St",
+  "address": "903 W Oregon St, Urbana",
+  "lat": 40.10664,
+  "lng": -88.21968,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1395
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/903-w-oregon-st",
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "gsr-904-n-broadway-ave",
+  "name": "904 N Broadway Ave",
+  "address": "904 N Broadway Ave, Urbana",
+  "lat": 40.1204,
+  "lng": -88.20703,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 850,
+   "br2": 995
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/904-n-broadway-ave",
+  "neighborhood": "Northeast Urbana"
+ },
+ {
+  "id": "gsr-905-s-locust-st",
+  "name": "905 S Locust St",
+  "address": "905 S Locust St, Champaign",
+  "lat": 40.10737,
+  "lng": -88.24083,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1400
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/905-s-locust-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-906-s-oak-st",
+  "name": "906 S Oak St",
+  "address": "906 S Oak St, Champaign",
+  "lat": 40.10739,
+  "lng": -88.24123,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1400
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/906-s-oak-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,600 (2BR).",
+  "id": "gsr-908-s-first-st",
+  "name": "908 S 1st St",
+  "address": "908 S 1st St, Champaign",
+  "lat": 40.10714,
+  "lng": -88.2382,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1400,
+   "br1": 1525,
+   "br2": 2150,
+   "br4plus": 3950
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Garage; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/908-s-first-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-909-s-third-st",
+  "name": "909 S 3rd St",
+  "address": "909 S 3rd St, Champaign",
+  "lat": 40.10705,
+  "lng": -88.23574,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 1850,
+   "br4plus": 2300
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Covered; ask for the price"
+  },
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/909-s-third-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $900 (1BR).",
+  "id": "gsr-911-s-locust-st",
+  "name": "911 S Locust St",
+  "address": "911 S Locust St, Champaign",
+  "lat": 40.10688,
+  "lng": -88.24068,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1175
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/911-s-locust-st",
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "gsr-913-s",
+  "name": "913 S 3rd St",
+  "address": "913 S 3rd St, Champaign",
+  "lat": 40.1068,
+  "lng": -88.23555,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br3": 2000
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/913-s",
+  "neighborhood": "Campustown"
+ },
+ {
+  "note": "Units before August 2027 from $1,200 (2BR).",
+  "id": "gsr-colony-west",
+  "name": "Colony West",
+  "address": "Colony West, Champaign",
+  "lat": 40.08609,
+  "lng": -88.25233,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1200,
+   "br3": 1350
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/colony-west",
+  "neighborhood": "South Champaign"
+ },
+ {
+  "note": "Units before August 2027 from $799 (1BR).",
+  "id": "gsr-twin-oaks",
+  "name": "Twin Oaks",
+  "address": "Twin Oaks, Champaign",
+  "lat": 40.12726,
+  "lng": -88.2889,
+  "manager": "Green Street Realty",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 875
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "GSR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.greenstrealty.com/properties/profile/twin-oaks",
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "jsm-wright201",
+  "name": "201 S Wright",
+  "address": "201 S Wright St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1350
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129522",
+  "lat": 40.11534,
+  "lng": -88.22904,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-water301",
+  "name": "301 S Water",
+  "address": "301 S Water St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br4plus": 2400
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129588",
+  "lat": 40.11455,
+  "lng": -88.24019,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-chalmers401",
+  "name": "401 E Chalmers",
+  "address": "401 E Chalmers St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 870
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129751",
+  "lat": 40.10676,
+  "lng": -88.2334,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-center",
+  "name": "Campus Center",
+  "address": "601 S 6th St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1555
+  },
+  "amenities": [
+   "gym",
+   "furnished",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center",
+   "parking": "$1,470 for the full lease",
+   "utilitiesIncluded": "Monthly utility fee, from $118"
+  },
+  "leaseStart": "2027-08",
+  "note": "Three-bedroom units for spring 2027 from $955 per person.",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130295",
+  "lat": 40.11088,
+  "lng": -88.23047,
+  "fees": {
+   "carMo": 123,
+   "utilMo": {
+    "br1": 118
+   }
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-gregory102",
+  "name": "102 E Gregory",
+  "address": "102 E Gregory Dr, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1790
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129315",
+  "lat": 40.10415,
+  "lng": -88.23854,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-green105",
+  "name": "105 E Green",
+  "address": "105 E Green St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1195
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129400",
+  "lat": 40.11016,
+  "lng": -88.23856,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-stoughton203",
+  "name": "203 E Stoughton",
+  "address": "203 E Stoughton St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1149
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129559",
+  "lat": 40.1134,
+  "lng": -88.23696,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-armory307",
+  "name": "307 E Armory",
+  "address": "307 E Armory Ave, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 795
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129649",
+  "lat": 40.10535,
+  "lng": -88.23475,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-stoughton408",
+  "name": "408 E Stoughton",
+  "address": "408 E Stoughton St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1205
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/129981",
+  "lat": 40.11353,
+  "lng": -88.23333,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-white408",
+  "name": "408 E White",
+  "address": "408 E White St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1295
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130020",
+  "lat": 40.11448,
+  "lng": -88.23334,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-white502",
+  "name": "502 E White",
+  "address": "502 E White St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1120
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "note": "Listed for spring 2027.",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130086",
+  "lat": 40.11449,
+  "lng": -88.23199,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-clark505",
+  "name": "505 E Clark",
+  "address": "505 E Clark St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1075
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130115",
+  "lat": 40.11533,
+  "lng": -88.23196,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-summit",
+  "name": "The Summit",
+  "address": "507 E Green St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1745
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/243170",
+  "lat": 40.11023,
+  "lng": -88.23189,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-white601",
+  "name": "601 to 607 E White",
+  "address": "603 E White St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1215
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "note": "Four neighboring buildings (601, 603, 605 and 607 E White) at the same price.",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130466",
+  "lat": 40.11438,
+  "lng": -88.23033,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-gregory700",
+  "name": "700 S Gregory",
+  "address": "700 S Gregory St, Urbana",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1265,
+   "br2": 1800
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130642",
+  "lat": 40.10648,
+  "lng": -88.22145,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "jsm-gregory701",
+  "name": "701 S Gregory",
+  "address": "701 S Gregory St, Urbana",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1245,
+   "br2": 1730
+  },
+  "amenities": [
+   "gym",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center",
+   "parking": "Garage, $1,380 for the full lease",
+   "utilitiesIncluded": "Monthly utility fee, from $190"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130789",
+  "lat": 40.10694,
+  "lng": -88.22161,
+  "fees": {
+   "carMo": 115,
+   "utilMo": {
+    "br1": 190,
+    "br2": 145
+   }
+  },
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "jsm-sixth707",
+  "name": "707 S Sixth",
+  "address": "707 S 6th St, Champaign",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1410
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/130895",
+  "lat": 40.10996,
+  "lng": -88.23046,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "jsm-oregon1105",
+  "name": "1105 W Oregon",
+  "address": "1105 W Oregon St, Urbana",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1140,
+   "br2": 1340
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/250066",
+  "lat": 40.10694,
+  "lng": -88.22169,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "jsm-oregon1107",
+  "name": "1107 W Oregon",
+  "address": "1107 W Oregon St, Urbana",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1140,
+   "br1": 1050,
+   "br2": 1340
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/250071",
+  "lat": 40.10694,
+  "lng": -88.22174,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "jsm-nevada1108",
+  "name": "1108 W Nevada",
+  "address": "1108 W Nevada St, Urbana",
+  "manager": "JSM Living",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1025
+  },
+  "amenities": [
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "JSM does not allow pets",
+   "gym": "Shared JSM Fitness Center"
+  },
+  "leaseStart": "2027-08",
+  "source": "JSM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://jsmliving.com/index.php/node/250075",
+  "lat": 40.10602,
+  "lng": -88.22278,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "ram-cedar302",
+  "name": "302 S Cedar",
+  "address": "302 S Cedar St, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br1": 1290,
+   "br2": 725
+  },
+  "amenities": [
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "furnished"
+  ],
+  "amenityInfo": {
+   "pets": "No pets"
+  },
+  "leaseStart": "2027-08",
+  "note": "Two-bedroom units can be leased by the bedroom.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11064,
+  "lng": -88.21026,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "ram-second907",
+  "name": "907 S Second",
+  "address": "907 S 2nd St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 895,
+   "br1": 995,
+   "br2": 1100
+  },
+  "amenities": [
+   "furnished"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "Flat fee, $100 to $150/mo"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.10779,
+  "lng": -88.23709,
+  "fees": {
+   "utilMo": {
+    "studio": 100,
+    "br1": 100,
+    "br2": 75
+   }
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-first1010",
+  "name": "1010 S First",
+  "address": "1010 S 1st St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 835,
+   "br2": 625
+  },
+  "amenities": [
+   "furnished"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "Internet included"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.10637,
+  "lng": -88.23858,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-second905",
+  "name": "905 S Second",
+  "address": "905 S 2nd St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 630,
+   "br3": 630
+  },
+  "amenities": [
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.10781,
+  "lng": -88.23709,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-main1105",
+  "name": "1105 W Main",
+  "address": "1105 W Main St, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 525,
+   "br3": 525
+  },
+  "amenities": [
+   "furnished",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "parking": "Optional, $55/mo",
+   "utilitiesIncluded": "Internet included"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11444,
+  "lng": -88.22247,
+  "fees": {
+   "carMo": 55
+  },
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "ram-colorado1005",
+  "name": "1005 E Colorado",
+  "address": "1005 E Colorado Ave, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 699
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Optional, $55/mo",
+   "utilitiesIncluded": "Water, sewer and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.09466,
+  "lng": -88.19557,
+  "fees": {
+   "carMo": 55
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "ram-rally",
+  "name": "Rally Apartments",
+  "address": "303 E Clark St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 975
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "parking": "One space per unit",
+   "utilitiesIncluded": "Internet, sewer and trash included"
+  },
+  "leaseStart": "2027-08",
+  "note": "Furnished units from $1,015.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11531,
+  "lng": -88.23531,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-stoughton1110",
+  "name": "1110 W Stoughton",
+  "address": "1110 W Stoughton St, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1075
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "parking": "Optional, $65/mo",
+   "utilitiesIncluded": "Heat, water and internet included"
+  },
+  "leaseStart": "2027-08",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11361,
+  "lng": -88.22255,
+  "fees": {
+   "carMo": 65
+  },
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "ram-main705",
+  "name": "705 W Main",
+  "address": "705 W Main St, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br3": 450,
+   "br4plus": 450
+  },
+  "amenities": [
+   "furnished"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "Heat, water and trash included"
+  },
+  "note": "Listed as available now.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11404,
+  "lng": -88.21593,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "ram-wright107",
+  "name": "107 S Wright",
+  "address": "107 S Wright St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br3": 450,
+   "br4plus": 450
+  },
+  "amenities": [
+   "furnished"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "Internet included"
+  },
+  "note": "Listed as available now.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.1158,
+  "lng": -88.22904,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-green308",
+  "name": "308 W Green",
+  "address": "308 W Green St, Urbana",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 450
+  },
+  "amenities": [
+   "furnished"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "Shared laundry in the building"
+  },
+  "note": "Listed as available now.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.11076,
+  "lng": -88.21052,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "ram-john305",
+  "name": "305 E John",
+  "address": "305 E John St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br4plus": 450
+  },
+  "amenities": [
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "utilitiesIncluded": "Trash included"
+  },
+  "note": "Listed as available now.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.10898,
+  "lng": -88.23523,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "ram-john59",
+  "name": "59 E John",
+  "address": "59 E John St, Champaign",
+  "manager": "RAM",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br3": 450
+  },
+  "amenities": [
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "utilitiesIncluded": "Internet included"
+  },
+  "note": "Listed as available now.",
+  "source": "RAM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://ram.appfolio.com/listings/listings",
+  "lat": 40.10894,
+  "lng": -88.2399,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-healey106",
+  "name": "106 E Healey",
+  "address": "106 E Healey St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br1": 1329,
+   "br2": 719
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.11149,
+  "lng": -88.23854,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-fourth507",
+  "name": "507 S Fourth",
+  "address": "507 S 4th St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br1": 1470
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.11255,
+  "lng": -88.23366,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-clark510",
+  "name": "510 E Clark",
+  "address": "510 E Clark St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 1169
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "$110/mo utility fee"
+  },
+  "note": "Listed for January 2027.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.11544,
+  "lng": -88.23187,
+  "fees": {
+   "utilMo": 110
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-springfield111",
+  "name": "111 E Springfield",
+  "address": "111 E Springfield Ave, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br3": 410
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "$195 utility fee, electricity separate"
+  },
+  "leaseStart": "2027-08",
+  "note": "The three-bedroom unit is $1,230 in total.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11257,
+  "lng": -88.2385,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-healey107",
+  "name": "107 E Healey",
+  "address": "107 E Healey St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 949,
+   "br1": 1399
+  },
+  "amenities": [
+   "pets",
+   "furnished"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats and small dogs",
+   "inUnitLaundry": "In one-bedrooms; studios share laundry",
+   "utilitiesIncluded": "Water, internet and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11137,
+  "lng": -88.23854,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-stoughton503",
+  "name": "503 E Stoughton",
+  "address": "503 E Stoughton St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 1399
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Included, electricity up to $60/mo"
+  },
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11342,
+  "lng": -88.23198,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-white510",
+  "name": "510 E White",
+  "address": "510 E White St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 1399
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Included, electricity up to $60/mo"
+  },
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11449,
+  "lng": -88.23187,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-wright615",
+  "name": "615 S Wright",
+  "address": "615 S Wright St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 1084,
+   "br3": 789
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats and small dogs",
+   "utilitiesIncluded": "Included in 3-bedrooms; $130 fee in 2-bedrooms"
+  },
+  "note": "Listed as available now.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11137,
+  "lng": -88.22897,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-clark404",
+  "name": "404 E Clark",
+  "address": "404 E Clark St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br1": 1349
+  },
+  "amenities": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "$180/mo fee, electricity up to $60"
+  },
+  "note": "Listed as available now.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11543,
+  "lng": -88.2334,
+  "fees": {
+   "utilMo": 180
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-mosaic",
+  "name": "Mosaic",
+  "address": "401 S Wright St, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "studio": 1379,
+   "br1": 1689,
+   "br2": 1269
+  },
+  "amenities": [
+   "pets",
+   "inUnitLaundry",
+   "gym"
+  ],
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "$60 to $95/mo fee for internet, water and trash"
+  },
+  "leaseStart": "2027-08",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.11344,
+  "lng": -88.229,
+  "fees": {
+   "utilMo": {
+    "studio": 95,
+    "br1": 95,
+    "br2": 60
+   }
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-illinois804",
+  "name": "804 W Illinois",
+  "address": "804 W Illinois St, Urbana",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 799
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "utilitiesIncluded": "Included, electricity up to $40/mo"
+  },
+  "note": "Listed as available now.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "lat": 40.10915,
+  "lng": -88.21785,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "smi-armory52",
+  "name": "52 E Armory",
+  "address": "52 E Armory Ave, Champaign",
+  "manager": "Smile Student Living",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br1": 1229
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "$190/mo utility fee"
+  },
+  "note": "Listed as available now.",
+  "source": "SMI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.10543,
+  "lng": -88.24021,
+  "fees": {
+   "utilMo": 190
+  },
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "smi-sterling",
+  "name": "Sterling Court",
+  "address": "103 Sterling Ct, Savoy",
+  "manager": "Fairlawn",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1426,
+   "br3": 1465,
+   "br4plus": 1618
+  },
+  "amenities": [
+   "pets",
+   "inUnitLaundry",
+   "parking",
+   "gym",
+   "pool"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Water, sewer, trash and internet included"
+  },
+  "source": "FAIR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.06847,
+  "lng": -88.23993,
+  "neighborhood": "Savoy"
+ },
+ {
+  "id": "smi-clayton",
+  "name": "2401 Clayton Blvd",
+  "address": "2401 Clayton Blvd, Champaign",
+  "manager": "Fairlawn",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 1009,
+   "br1": 1151
+  },
+  "amenities": [
+   "pets",
+   "inUnitLaundry",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Water, sewer, trash and internet included"
+  },
+  "source": "FAIR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.12746,
+  "lng": -88.28678,
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "smi-southwood",
+  "name": "Southwood Crossing",
+  "address": "1917 S Mattis Ave, Champaign",
+  "manager": "Fairlawn",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1485,
+   "br2": 1760
+  },
+  "amenities": [
+   "pets",
+   "parking",
+   "gym"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "gym": "Fitness Premier membership included",
+   "utilitiesIncluded": "Water, sewer, trash and internet included",
+   "parking": "On site; garages cost extra"
+  },
+  "source": "FAIR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.09157,
+  "lng": -88.27649,
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "id": "smi-lincolnshire",
+  "name": "Lincolnshire West",
+  "address": "1515 W Kirby Ave, Champaign",
+  "manager": "Fairlawn",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1263,
+   "br2": 1250,
+   "br3": 1352
+  },
+  "amenities": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Water, sewer and trash included"
+  },
+  "source": "FAIR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.09817,
+  "lng": -88.27133,
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "id": "smi-hartwell",
+  "name": "802 Hartwell",
+  "address": "802 Hartwell Dr, Savoy",
+  "manager": "Fairlawn",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1100
+  },
+  "amenities": [
+   "pets",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "Up to 2 cats or dogs",
+   "parking": "Included",
+   "utilitiesIncluded": "Water, sewer and trash included"
+  },
+  "source": "FAIR",
+  "seen": "2026-12-25",
+  "listingUrl": "https://fairlawn.appfolio.com/listings/listings",
+  "lat": 40.04628,
+  "lng": -88.25831,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Savoy"
+ },
+ {
+  "id": "cpm-mich306",
+  "name": "306 to 410 E Michigan",
+  "address": "306 E Michigan Ave, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1150,
+   "br2": 1100
+  },
+  "amenities": [
+   "pets",
+   "parking",
+   "pool"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats only",
+   "parking": "One space included",
+   "inUnitLaundry": "In some units",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.10188,
+  "lng": -88.20481,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "cpm-mich500",
+  "name": "500 to 510 E Michigan",
+  "address": "500 E Michigan Ave, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 950,
+   "br2": 1050,
+   "br3": 1125
+  },
+  "amenities": [
+   "pool"
+  ],
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "inUnitLaundry": "In some units",
+   "furnished": "Optional",
+   "utilitiesIncluded": "Water, internet and trash included"
+  },
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.1019,
+  "lng": -88.20231,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "cpm-victoria",
+  "name": "Victoria Point",
+  "address": "2302 W John St, Champaign",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1250,
+   "br3": 1400
+  },
+  "amenities": [
+   "inUnitLaundry",
+   "parking",
+   "gym"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "furnished"
+  ],
+  "amenityInfo": {
+   "pets": "No pets",
+   "gym": "Gym membership included",
+   "parking": "Included",
+   "utilitiesIncluded": "Internet included"
+  },
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.10932,
+  "lng": -88.28447,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "id": "cpm-hanover",
+  "name": "3 Hanover Ct",
+  "address": "3 Hanover Ct, Champaign",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1075,
+   "br3": 1200
+  },
+  "amenities": [
+   "pets",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "furnished"
+  ],
+  "amenityInfo": {
+   "pets": "Cats and small dogs",
+   "parking": "Garage or driveway",
+   "inUnitLaundry": "Hookups in most units",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.14632,
+  "lng": -88.27041,
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "cpm-woodcrest",
+  "name": "Woodcrest",
+  "address": "701 Hollycrest Dr, Champaign",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 900,
+   "br2": 950
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "Cats in some units",
+   "parking": "Included",
+   "furnished": "Optional",
+   "utilitiesIncluded": "Water and internet included"
+  },
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.10916,
+  "lng": -88.2801,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "id": "cpm-grove201",
+  "name": "201 S Grove",
+  "address": "201 S Grove St, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 875
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "furnished"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "No pets",
+   "parking": "One space included",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.11168,
+  "lng": -88.20147,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "cpm-elm406",
+  "name": "406 E Elm",
+  "address": "406 E Elm St, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 875
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "No pets",
+   "parking": "Included",
+   "furnished": "Optional",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.11175,
+  "lng": -88.20362,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "cpm-brighton",
+  "name": "1302 Brighton",
+  "address": "1302 Brighton Dr, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 800
+  },
+  "amenities": [
+   "parking"
+  ],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "furnished"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "No pets",
+   "parking": "Included",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.09311,
+  "lng": -88.19297,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "cpm-harding",
+  "name": "1301 Harding",
+  "address": "1301 Harding Dr, Urbana",
+  "manager": "CPM",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 800
+  },
+  "amenities": [],
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "furnished"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "pets": "No pets",
+   "utilitiesIncluded": "Internet and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "CPM",
+  "seen": "2026-12-25",
+  "listingUrl": "https://campuspm.appfolio.com/listings/listings",
+  "lat": 40.09378,
+  "lng": -88.19276,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "wei-white407",
+  "name": "407 W White",
+  "address": "407 W White St, Champaign",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 910
+  },
+  "amenities": [
+   "pets",
+   "parking"
+  ],
+  "amenitiesNo": [
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "parking": "Street, or covered for $25/mo",
+   "utilitiesIncluded": "Sewer and trash included"
+  },
+  "note": "Listed for February 2027.",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.11431,
+  "lng": -88.24862,
+  "fees": {
+   "carMo": 25
+  },
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "wei-spr906",
+  "name": "906 W Springfield",
+  "address": "906 W Springfield Ave, Urbana",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 914
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "parking",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Included",
+   "utilitiesIncluded": "All included"
+  },
+  "leaseStart": "2027-08",
+  "note": "One unit available now from $880.",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.11286,
+  "lng": -88.21949,
+  "fees": {
+   "carMo": 0
+  },
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "wei-elm502",
+  "name": "502 W Elm",
+  "address": "502 W Elm St, Urbana",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 719
+  },
+  "amenities": [
+   "pets",
+   "furnished",
+   "utilitiesIncluded"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats only",
+   "utilitiesIncluded": "All included"
+  },
+  "leaseStart": "2027-08",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.11156,
+  "lng": -88.21328,
+  "neighborhood": "Urbana near campus"
+ },
+ {
+  "id": "wei-ill212",
+  "name": "212 W Illinois",
+  "address": "212 W Illinois St, Urbana",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 935
+  },
+  "amenities": [
+   "pets"
+  ],
+  "amenitiesNo": [
+   "furnished"
+  ],
+  "amenityInfo": {
+   "parking": "Street parking",
+   "utilitiesIncluded": "Water, sewer and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.10926,
+  "lng": -88.2091,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "wei-ill301",
+  "name": "301 W Illinois",
+  "address": "301 W Illinois St, Urbana",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1045
+  },
+  "amenities": [
+   "pets",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats only",
+   "parking": "Leased, ask for the price",
+   "utilitiesIncluded": "Gas, water, sewer and trash included"
+  },
+  "leaseStart": "2027-08",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.10913,
+  "lng": -88.21039,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "wei-race501",
+  "name": "501 S Race",
+  "address": "501 S Race St, Urbana",
+  "manager": "Weiner Companies",
+  "priceBasis": "perUnit",
+  "prices": {
+   "studio": 887,
+   "br1": 805
+  },
+  "amenities": [
+   "pets",
+   "parking"
+  ],
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats only, $250 fee",
+   "parking": "$35/mo"
+  },
+  "leaseStart": "2027-08",
+  "source": "WEI",
+  "seen": "2026-12-25",
+  "listingUrl": "https://weinercompanies.appfolio.com/listings/listings",
+  "lat": 40.10915,
+  "lng": -88.20894,
+  "fees": {
+   "carMo": 35,
+   "petOnce": 250
+  },
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "af-hunters",
+  "name": "Hunters Pond",
+  "address": "2717 Hunters Pond Run, Champaign",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1188,
+   "br2": 1398
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "AF",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "lat": 40.14829,
+  "lng": -88.24471,
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "af-whitney",
+  "name": "The Whitney",
+  "address": "1601 E Florida Ave, Urbana",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1389,
+   "br3": 1500
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "AF",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "lat": 40.09822,
+  "lng": -88.18892,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "af-nantucket",
+  "name": "Nantucket Cove",
+  "address": "2001 N Moreland Blvd, Champaign",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1509,
+   "br3": 1569,
+   "br4plus": 1719
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "AF",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "lat": 40.14115,
+  "lng": -88.25092,
+  "neighborhood": "North Champaign"
+ },
+ {
+  "id": "af-second1009",
+  "name": "1009 S Second",
+  "address": "1009 S 2nd St, Champaign",
+  "priceBasis": "perPerson",
+  "prices": {
+   "br2": 875,
+   "br4plus": 625
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "note": "Private rooms advertised as available now.",
+  "source": "AF",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "lat": 40.1064,
+  "lng": -88.23708,
+  "neighborhood": "Campustown"
+ },
+ {
+  "id": "af-elm505",
+  "name": "505 E Elm",
+  "address": "505 E Elm St, Urbana",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1500
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "leaseStart": "2027-07",
+  "note": "New construction.",
+  "source": "AF",
+  "seen": "2026-12-25",
+  "listingUrl": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
+  "lat": 40.11165,
+  "lng": -88.20248,
+  "neighborhood": "Urbana south & east"
+ },
+ {
+  "id": "rb-stonegate",
+  "name": "Stonegate Village",
+  "address": "2403 W Springfield Ave, Champaign",
+  "manager": "Royse + Brinkmeyer",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1170
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "note": "Two-bedrooms up to $1,290.",
+  "source": "RB",
+  "seen": "2026-12-25",
+  "lat": 40.11164,
+  "lng": -88.28646,
+  "neighborhood": "Far west Champaign"
+ },
+ {
+  "id": "rb-state307",
+  "name": "307 S State",
+  "address": "307 S State St, Champaign",
+  "manager": "Royse + Brinkmeyer",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 1060
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "RB",
+  "seen": "2026-12-25",
+  "lat": 40.1137,
+  "lng": -88.2472,
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "rb-clark307",
+  "name": "307 W Clark",
+  "address": "307 W Clark St, Champaign",
+  "manager": "Royse + Brinkmeyer",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br1": 850
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "RB",
+  "seen": "2026-12-25",
+  "lat": 40.11508,
+  "lng": -88.24775,
+  "neighborhood": "West Champaign"
+ },
+ {
+  "id": "rb-prairie408",
+  "name": "408 S Prairie",
+  "address": "408 S Prairie St, Champaign",
+  "manager": "Royse + Brinkmeyer",
+  "priceBasis": "perUnit",
+  "prices": {
+   "br2": 1650
+  },
+  "amenities": [],
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "source": "RB",
+  "seen": "2026-12-25",
+  "lat": 40.11243,
+  "lng": -88.24834,
+  "neighborhood": "West Champaign"
  }
 ]

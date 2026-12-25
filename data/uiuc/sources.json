@@ -2,12 +2,12 @@
  "AF": {
   "name": "ApartmentFinder, Champaign rent specials",
   "url": "https://www.apartmentfinder.com/Illinois/Champaign-Apartments-Rent-Specials",
-  "seen": "2026-12-09"
+  "seen": "2026-12-25"
  },
  "ACOM": {
-  "name": "Apartments.com, UIUC off-campus guide",
-  "url": "https://www.apartments.com/local-guide/off-campus-housing/il/champaign/university-of-illinois-at-urbana-champaign/",
-  "seen": "2026-09-29"
+  "name": "Apartments.com, The Alcove",
+  "url": "https://www.apartments.com/the-alcove-second-john-champaign-il/fv2vltr/",
+  "seen": "2026-10-17"
  },
  "ZUM": {
   "name": "Zumper, near UIUC",
@@ -43,5 +43,50 @@
   "name": "Acolyte Living, HERE Champaign guide",
   "url": "https://acolyteliving.com/post/here-champaign-illinois",
   "seen": "2026-12-09"
+ },
+ "GSR": {
+  "name": "Green Street Realty, campus properties",
+  "url": "https://www.greenstrealty.com/properties/search/student",
+  "seen": "2026-12-25"
+ },
+ "JSM": {
+  "name": "JSM Living, available units",
+  "url": "https://jsmliving.com/search-available-units",
+  "seen": "2026-12-25"
+ },
+ "RAM": {
+  "name": "RAM, current listings",
+  "url": "https://ram.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "SMI": {
+  "name": "Smile Student Living, current listings",
+  "url": "https://fairlawn.appfolio.com/listings/listings?page=2",
+  "seen": "2026-12-25"
+ },
+ "FAIR": {
+  "name": "Fairlawn, current listings",
+  "url": "https://fairlawn.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "CPM": {
+  "name": "CPM, current listings",
+  "url": "https://campuspm.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "WEI": {
+  "name": "Weiner Companies, current listings",
+  "url": "https://weinercompanies.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "RB": {
+  "name": "RentalSource, Royse + Brinkmeyer",
+  "url": "https://www.rentalsource.com/listed-by/royse-brinkmeyer-apartments/?area=champaign-il",
+  "seen": "2026-12-25"
+ },
+ "BLDG": {
+  "name": "The building's own listing page (linked on each listing)",
+  "url": "https://www.apartments.com/champaign-il/",
+  "seen": "2026-12-25"
  }
 }

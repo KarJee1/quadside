@@ -3,6 +3,10 @@
 Student apartment search, starting with the University of Illinois Urbana-Champaign.
 
 - **Apartments**: every listed property within 5 miles of the Main Quad, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
+- **Monthly cost**: tick a car, a pet or required utility fees and every price adds the published fees, naming any the listing leaves out.
+- **Compare**: two to four saved places side by side. Every listing also has its own link (`#apartments/<id>`).
+- **Bus to campus**: direct weekday buses from nearby stops, from the MTD schedule in `data/uiuc/transit.json`.
+- **Report wrong info**: saved to the `listing_reports` table, readable only in the Supabase dashboard.
 - **Deals**: current specials grouped by management company.
 - **Roommates**: a board only verified students can read or post to. Sign-in is a one-time email link, and only `@illinois.edu` addresses are accepted (enforced in the database, not just the page).
 - **Honest data**: every price and deal shows its source and the date it was seen; prices older than 45 days are flagged on the card, and a weekly GitHub Action lists them.
@@ -19,12 +23,11 @@ Listings work without any setup. The roommate board needs Supabase (below).
 
 ## Go live
 
-1. **Supabase** (free tier): create a project at supabase.com.
-   - SQL editor: run `supabase/schema.sql`.
-   - Authentication > Hooks: add a *Before User Created* hook pointing at `public.hook_require_student_email` (blocks non-student sign-ups).
-   - Authentication > URL Configuration: set Site URL to your live URL and add it to Redirect URLs.
-   - Authentication > SMTP: add a real email sender (for example Resend or Postmark). Supabase's built-in sender is limited to a few emails an hour and is only for testing.
-   - Project Settings > API: copy the Project URL and the anon public key into `config.js`.
+1. **Supabase**: the project and `supabase/schema.sql` are already set up, and `config.js` has the public URL and key. (For a new project, run the schema in the SQL editor and replace those two values.) Still to do in the dashboard:
+   - Authentication > URL Configuration: set Site URL to your live address and add `https://YOUR-ADDRESS/**` to Redirect URLs. Sign-in links return to `/?signin=1`.
+   - Authentication > Emails > SMTP: add a real email sender. The built-in one only reaches members of your Supabase team, two messages an hour.
+   - Authentication > Email templates > Magic link: add `{{ .Token }}` so the email also shows a code. Some university mail filters open links before the student does, which uses them up; the code still works.
+   - Authentication > Hooks: add a *Before User Created* hook pointing at `public.hook_require_student_email` (blocks non-student sign-ups; the database rules already keep non-students out of the board).
 2. **Hosting**: import this repo into Vercel, Netlify or Cloudflare Pages as a static site (no build command, output directory = repo root). Each push to `main` redeploys.
 
 ## Update the data

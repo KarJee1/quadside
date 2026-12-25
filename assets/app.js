@@ -71,21 +71,32 @@ const PLANS = [['studio', 'Studio', 1], ['br1', '1BR', 1], ['br2', '2BR', 2], ['
 const BEDS = Object.fromEntries(PLANS.map(p => [p[0], p[2]]));
 const AMEN = [['furnished', 'Furnished'], ['pets', 'Pets allowed'], ['inUnitLaundry', 'In-unit laundry'], ['utilitiesIncluded', 'Utilities included'],
   ['parking', 'Parking'], ['gym', 'Gym'], ['pool', 'Pool'], ['privateBath', 'Private bath per bedroom']];
-const DEF = { q: '', types: [], price: 3000, dist: 5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, sort: 'dist' };
+const DEF = { q: '', types: [], price: 3000, dist: 5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, car: false, pet: false, util: false, sort: 'dist' };
 const HUES = [18, 205, 265, 160, 330, 45, 120, 230, 290, 0];
 
-let campus, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
+let campus, BUS = null, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
 /* The point distances are measured from: the campus center unless the visitor moves it. Kept in this browser only. */
 let origin = null, PLACES = [], picking = false;
 const from = () => origin || campus.center, fromName = () => origin ? origin.label : 'the ' + campus.center.label;
 let view = { lat: 0, lng: 0, r: 0.9 };
 
 const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / BEDS[k] : p.prices[k]);
+/* Monthly costs on top of rent. In the data, fees.carMo and petMo are per car and pet, and utilMo is per person
+   (one number, or one per floor plan). Only published amounts are added; "missing" names what the listing does not say. */
+const COSTS = [['car', 'I have a car', 'parking'], ['pet', 'I have a pet', 'pet rent'], ['util', 'Add required utility fees', 'utility fee']];
+const costsOn = () => F.car || F.pet || F.util;
+function extras(p, k) {
+  const f = p.fees || {}, util = typeof f.utilMo === 'object' ? f.utilMo?.[k] : f.utilMo, parts = [], missing = [], no = p.amenitiesNo || [];
+  if (F.car) f.carMo != null ? parts.push(['Parking', f.carMo]) : missing.push(no.includes('parking') ? 'no parking on site' : 'parking price not listed');
+  if (F.pet) f.petMo != null ? parts.push(['Pet rent', f.petMo]) : missing.push(p.amenities.includes('pets') ? 'pet rent not listed' : 'pet policy not listed');
+  if (F.util) { if (util != null) parts.push(['Required utility fee', util]); else if (!p.amenities.includes('utilitiesIncluded')) missing.push('utility costs not listed'); }
+  return { parts, missing, sum: parts.reduce((a, x) => a + x[1], 0) };
+}
 function bestPP(p) {
   const ks = F.types.length ? F.types : Object.keys(p.prices); let best = null;
-  for (const k of ks) { const v = perPerson(p, k); if (v != null && (best == null || v < best)) best = v; }
-  if (best == null && F.types.length && p.prices.anyPlan != null) return { v: p.prices.anyPlan, unk: true };
-  return best == null ? null : { v: best, unk: false };
+  for (const k of ks) { const v = perPerson(p, k); if (v == null) continue; const t = v + extras(p, k).sum; if (best == null || t < best.v) best = { v: t, rent: v, k, unk: false }; }
+  if (best == null && F.types.length && p.prices.anyPlan != null) return { v: p.prices.anyPlan + extras(p, 'anyPlan').sum, rent: p.prices.anyPlan, k: 'anyPlan', unk: true };
+  return best;
 }
 function match(p) {
   if (F.q) { const s = [p.name, p.address, p.manager, p.neighborhood].join(' ').toLowerCase(); if (!F.q.toLowerCase().split(/\s+/).every(w => s.includes(w))) return false; }
@@ -95,6 +106,7 @@ function match(p) {
   if (F.f27 && p.leaseStart !== '2027-08') return false;
   if (F.dealOnly && !p.deals.length) return false;
   if (F.savedOnly && !saved.has(p.id)) return false;
+  if (F.pet && (p.amenitiesNo || []).includes('pets')) return false;
   const b = bestPP(p); if (b == null || (b.unk && !F.unk) || b.v > F.price) return false;
   for (const a of F.amen) if ((p.amenitiesNo || []).includes(a) || (!p.amenities.includes(a) && !F.unk)) return false;
   return true;
@@ -116,23 +128,39 @@ function thumb(p, size = 64) {
    Best available, in order: a photo we have permission to use (p.photo), Google Street View when config.js has a key,
    the public-domain aerial of the block, then the drawn icon. A picture that fails to load steps down to the next. */
 const inline = window.QUADSIDE_DATA, asset = path => inline ? inline.files?.[path] || '' : path;
+// Buildings without their own aerial get their block cut from the bundled satellite image of campus.
+const CROP_M = 330; let cropImg = null;
+function cropOf(p) {
+  const g = campus.map?.satellite?.images.find(x => x.z >= 16); if (!g) return null;
+  const x = (p.lng - g.w) / (g.e - g.w), y = (g.n - p.lat) / (g.n - g.s), w = CROP_M / ((g.e - g.w) * 111320 * Math.cos(p.lat * Math.PI / 180));
+  return x > w / 2 && x < 1 - w / 2 && y > w / 2 && y < 1 - w / 2 ? { g, x, y, w } : null;
+}
+function paintCrops() {
+  const todo = [...document.querySelectorAll('canvas[data-crop]')]; if (!todo.length) return;
+  if (!cropImg) { cropImg = new Image(); cropImg.onload = paintCrops; cropImg.src = asset(campus.map.satellite.images.find(x => x.z >= 16).src); return; }
+  if (!cropImg.complete || !cropImg.naturalWidth) return;
+  for (const c of todo) { const p = P.find(q => q.id === c.dataset.crop), o = p && cropOf(p); delete c.dataset.crop; if (!o) continue;
+    const W = cropImg.naturalWidth, H = cropImg.naturalHeight, w = o.w * W, h = w * c.height / c.width; c.getContext('2d').drawImage(cropImg, o.x * W - w / 2, o.y * H - h / 2, w, h, 0, 0, c.width, c.height); }
+}
 function pictures(p) {
   const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, out = [];
   if (p.photo?.url) out.push({ src: p.photo.url, alt: `${p.name}`, credit: p.photo.credit || '' });
   if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', IL')}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Street View' });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
+  else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
   return out;
 }
 function picHTML(p, i = 0) {
   const x = pictures(p)[i]; if (!x) return thumb(p);
+  if (x.crop) return `<canvas data-crop="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
   return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}<span class="credit">${esc(x.credit)}</span>`;
 }
-document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); }, true);
+document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); paintCrops(); } }, true);
 
 /* ---------- Filters (pills + popover) ---------- */
 const PILLS = [
   ['types', () => F.types.length ? PLANS.filter(p => F.types.includes(p[0])).map(p => p[1]).join(' · ') : 'Floor plan', () => F.types.length],
-  ['price', () => F.price < 3000 ? 'Under ' + money(F.price) : 'Price', () => F.price < 3000],
+  ['price', () => (F.price < 3000 ? 'Under ' + money(F.price) : 'Price') + (costsOn() ? ' with fees' : ''), () => F.price < 3000 || costsOn()],
   ['dist', () => F.dist < 5 ? `Within ${F.dist} mi` : 'Distance', () => F.dist < 5],
   ['hoods', () => F.hoods.length ? F.hoods[0] + (F.hoods.length > 1 ? ' +' + (F.hoods.length - 1) : '') : 'Neighborhood', () => F.hoods.length],
   ['lease', () => [F.lease === 'perPerson' ? 'By the bed' : F.lease === 'perUnit' ? 'Whole unit' : '', F.f27 ? 'Fall 2027' : ''].filter(Boolean).join(' · ') || 'Lease', () => F.lease || F.f27],
@@ -145,13 +173,14 @@ function drawPills() {
     + '<span class="vsep"></span>'
     + `<button type="button" class="pill${F.dealOnly ? ' on' : ''}" data-flag="dealOnly" aria-pressed="${F.dealOnly}">Deals</button>`
     + `<button type="button" class="pill${F.savedOnly ? ' on' : ''}" data-flag="savedOnly" aria-pressed="${F.savedOnly}">♡ Saved${saved.size ? ' · ' + saved.size : ''}</button>`
+    + (saved.size > 1 ? '<button type="button" class="pill" data-compare>Compare saved</button>' : '')
     + (any ? '<button type="button" class="pill clear" id="clearAll">Clear all</button>' : '');
 }
 let popKey = null;
 function popBody(k) {
   const foot = `<div class="foot"><button type="button" class="btn link" data-reset="${k}">Clear</button><button type="button" class="btn" data-close>Done</button></div>`;
   if (k === 'types') return `<h3>Floor plan</h3><div class="chips">${chipHTML(PLANS, v => F.types.includes(v), 't')}</div><p class="hint">Prices on each listing highlight the plans you pick.</p>${foot}`;
-  if (k === 'price') return `<h3>Max rent per person</h3><div class="rangeout"><b id="pOut"></b><span class="hint" style="margin:0">a month</span></div><input type="range" id="price" min="400" max="3000" step="25" value="${F.price}" aria-label="Max rent per person"><p class="hint">Whole-unit rent is split evenly by bedrooms so every listing compares fairly.</p>${foot}`;
+  if (k === 'price') return `<h3>Max rent per person</h3><div class="rangeout"><b id="pOut"></b><span class="hint" style="margin:0">a month</span></div><input type="range" id="price" min="400" max="3000" step="25" value="${F.price}" aria-label="Max rent per person"><p class="hint">Whole-unit rent is split evenly by bedrooms so every listing compares fairly.</p><h3 style="margin-top:16px">Monthly cost with fees</h3>${costTicks()}<p class="hint">Adds published fees to every price here and on the map, and says so when a listing doesn't give the amount. With a pet, places that don't allow pets are hidden.</p>${foot}`;
   if (k === 'dist') return `<h3>Distance from ${esc(fromName())}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance. <button type="button" class="tlink" data-from>Measure from somewhere else</button></p>${foot}`;
   if (k === 'from') return fromBody();
   if (k === 'hoods') return `<h3>Neighborhood</h3><div class="chips">${chipHTML(campus.neighborhoods.map(h => [h, h]), v => F.hoods.includes(v), 'h')}</div>${foot}`;
@@ -159,6 +188,7 @@ function popBody(k) {
   if (k === 'amen') return `<h3>Must have</h3>${AMEN.map(([a, l]) => `<label class="ck"><input type="checkbox" data-a="${a}" ${F.amen.includes(a) ? 'checked' : ''}> ${l}</label>`).join('')}${foot}`;
   if (k === 'more') return `<h3>More options</h3><label class="ck"><input type="checkbox" data-c="unk" ${F.unk ? 'checked' : ''}> Include unknowns</label><p class="hint">Sources often skip amenities or give one price for every plan. Turn this on to keep those listings instead of hiding them.</p>${foot}`;
 }
+const costTicks = () => COSTS.map(([k, l]) => `<label class="ck"><input type="checkbox" data-c="${k}" ${F[k] ? 'checked' : ''}> ${l}</label>`).join('');
 function syncOuts() {
   if ($('pOut')) $('pOut').textContent = F.price >= 3000 ? 'Any price' : money(F.price);
   if ($('dOut')) { $('dOut').textContent = F.dist >= 5 ? 'Any distance' : F.dist + ' mi'; $('dWalk').textContent = F.dist >= 5 ? '' : `about ${Math.round(F.dist * 25)} min walk`; }
@@ -174,6 +204,7 @@ function apply() { store.set('filters', F); drawPills(); render(); }
 $('pills').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'clearAll') { F = Object.assign({}, DEF, { sort: F.sort }); $('q').value = $('q2').value = ''; closePop(); return apply(); }
+  if (b.dataset.compare != null) { location.hash = 'compare'; return; }
   if (b.dataset.flag) { F[b.dataset.flag] = !F[b.dataset.flag]; return apply(); }
   if (b.dataset.pop) { e.stopPropagation(); openPop(b.dataset.pop, b); }
 });
@@ -181,8 +212,9 @@ $('pop').addEventListener('click', e => {
   e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.close != null) return closePop();
   if (b.dataset.from != null) { const at = $('pop').getBoundingClientRect(); popKey = null; return openPop('from', { getBoundingClientRect: () => ({ bottom: at.top - 8, left: at.left }) }); }
+  if (b.dataset.open) { closePop(); if (matchMedia('(max-width:860px)').matches) toggleMap(false); return openDetail(b.dataset.open); }
   if (popKey === 'from') return fromClick(b);
-  if (b.dataset.reset) { const k = b.dataset.reset; if (k === 'lease') { F.lease = ''; F.f27 = false; } else if (k === 'more') F.unk = false; else F[k] = Array.isArray(DEF[k]) ? [] : DEF[k]; }
+  if (b.dataset.reset) { const k = b.dataset.reset; if (k === 'lease') { F.lease = ''; F.f27 = false; } else if (k === 'more') F.unk = false; else if (k === 'price') { F.price = DEF.price; F.car = F.pet = F.util = false; } else F[k] = Array.isArray(DEF[k]) ? [] : DEF[k]; }
   else if (b.dataset.t) F.types = tog(F.types, b.dataset.t); else if (b.dataset.h) F.hoods = tog(F.hoods, b.dataset.h); else if (b.dataset.l) F.lease = F.lease === b.dataset.l ? '' : b.dataset.l; else return;
   $('pop').innerHTML = popBody(popKey); syncOuts(); apply();
 });
@@ -247,17 +279,27 @@ function rungs(p) {
   if (p.prices.anyPlan != null) r.push(`<span class="rung">Any plan from <b>${money(p.prices.anyPlan)}</b></span>`);
   return r.join('');
 }
+function costLine(p, b) {
+  if (!costsOn() || !b) return ''; const x = extras(p, b.k), l = PLANS.find(q => q[0] === b.k)?.[1];
+  return `<div class="costl">${x.parts.length ? `<b>${money(b.v)}</b> a month per person${l ? ` in a ${l === 'Studio' ? 'studio' : l}` : ''}, with ${x.parts.map(q => q[0].toLowerCase()).join(' and ')}` : ''}${x.missing.length ? `<span>${x.parts.length ? ' · ' : ''}${x.missing.join(', ')}</span>` : ''}${!x.parts.length && !x.missing.length ? 'Utilities included in rent' : ''}</div>`;
+}
+function setSaved(id) {
+  saved.has(id) ? saved.delete(id) : saved.add(id); store.set('saved', [...saved]); const on = saved.has(id);
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => { b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', on); });
+  drawPills(); if (F.savedOnly) render();
+}
 function rowHTML(p) {
   const age = ageDays(p.seen), real = p.deals.find(d => d.kind !== 'flag'), b = bestPP(p);
   const badges = [real ? `<span class="badge deal">${esc(real.text)}</span>` : p.deals.length ? '<span class="badge deal">Special advertised</span>' : '',
     `<span class="badge">${p.priceBasis === 'perPerson' ? 'By the bed' : 'Whole unit'}</span>`,
     ...AMEN.filter(([k]) => p.amenities.includes(k)).slice(0, 3).map(a => `<span class="badge">${a[1]}</span>`),
+    p.bus?.[0] && p.quadWalk > 12 ? `<span class="badge">Bus ${p.bus[0].ride} min</span>` : '',
     age > STALE ? `<span class="badge stale">Price seen ${age} days ago</span>` : ''].join('');
   return `<article class="row${hot === p.id ? ' hot' : ''}" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}">
-   <div class="thumb">${picHTML(p)}</div>
+   <div class="thumb">${picHTML(p)}<button type="button" class="rheart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.name)}">${saved.has(p.id) ? '♥' : '♡'}</button></div>
    <div><h3>${esc(p.name)}<span>${p.d.toFixed(1)} mi · ${p.walk} min walk</span></h3>
    <div class="where">${esc(p.neighborhood)}${p.manager ? ' · ' + esc(p.manager) : ''}${b && p.priceBasis === 'perUnit' && F.types.some(t => BEDS[t] > 1) ? ` · from ${money(b.v)}/person split` : ''}</div>
-   <div class="ladder">${rungs(p)}</div><div class="badges">${badges}</div></div></article>`;
+   <div class="ladder">${rungs(p)}</div>${costLine(p, b)}<div class="badges">${badges}</div></div></article>`;
 }
 function render() {
   shown = P.filter(match);
@@ -268,20 +310,60 @@ function render() {
   $('sort').value = F.sort; syncMenus();
   $('count').textContent = shown.length === P.length ? `${P.length} places near ${campus.short}` : `${shown.length} of ${P.length} places`;
   const prices = shown.map(p => bestPP(p)?.v).filter(v => v != null);
-  $('countSub').textContent = prices.length ? `From ${money(Math.min(...prices))} a month per person · prices by floor plan` : '';
+  $('countSub').textContent = prices.length ? `From ${money(Math.min(...prices))} a month per person${costsOn() ? ', with the fees you picked' : ' · prices by floor plan'}` : '';
   $('list').innerHTML = shown.length ? shown.map(rowHTML).join('')
     : `<div class="empty"><b>Nothing matches all of that.</b><br>Try a higher price, a wider distance, or turn on "Include unknowns" under More.<br><br><button class="btn" type="button" id="reset2">Clear filters</button></div>`;
-  drawMap();
+  paintCrops(); drawMap();
 }
 $('list').addEventListener('click', e => {
+  const h = e.target.closest('[data-save]'); if (h) return setSaved(h.dataset.save);
   if (e.target.id === 'reset2') { F = Object.assign({}, DEF); $('q').value = $('q2').value = ''; return apply(); }
   const r = e.target.closest('.row'); if (r) openDetail(r.dataset.id);
 });
-$('list').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('.row'); if (r) openDetail(r.dataset.id); } });
+$('list').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('button')) { const r = e.target.closest('.row'); if (r) openDetail(r.dataset.id); } });
 $('list').addEventListener('mouseover', e => { const id = e.target.closest('.row')?.dataset.id || null; if (id !== hot) { hot = id; drawMap(); } });
 $('list').addEventListener('mouseleave', () => { hot = null; drawMap(); });
 $('sort').addEventListener('change', e => { F.sort = e.target.value; apply(); });
-for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (location.hash.slice(1) !== 'apartments' && id === 'q') location.hash = 'apartments'; apply(); });
+for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (!location.hash.startsWith('#apartments') && id === 'q') location.hash = 'apartments'; apply(); });
+
+/* ---------- Bus to campus ----------
+   Direct weekday buses from stops within an 8 minute walk, from the transit district's published schedule. */
+function busFor(p) {
+  if (!BUS) return []; const best = {};
+  for (const s of BUS.stops) { const walk = Math.max(1, Math.round(miles(p, s) * 25)); if (walk > 8) continue;
+    for (const [n, name, ride, trips] of s.routes) { const x = { n, name, stop: s.name, walk, ride: Math.max(1, ride), every: Math.max(5, Math.round(720 / trips / 5) * 5) }; x.t = walk + x.ride + x.every / 2; if (!best[n] || x.t < best[n].t) best[n] = x; } }
+  return Object.values(best).sort((a, b) => a.t - b.t).slice(0, 3);
+}
+function busHTML(p) {
+  if (!BUS) return '';
+  const rows = p.bus.map(b => `<li><b class="route">${esc(b.n)}</b><div><b>${esc(b.name)}</b> from ${esc(b.stop)}<small>${b.walk} min walk to the stop, ${b.ride} min ride, about every ${b.every} min</small></div></li>`).join('');
+  return `<h3 class="dh">Bus to the ${esc(campus.center.label)}</h3>${rows ? `<ul class="bus">${rows}</ul>` : '<p class="quiet">No direct weekday bus found from a stop within an 8 minute walk.</p>'}<p class="quiet">${p.quadWalk <= 12 ? `Walking takes about ${p.quadWalk} min, so you may not need the bus. ` : ''}${esc(BUS.schedule)}; check <a href="${esc(BUS.url)}" target="_blank" rel="noopener">mtd.org</a> for the current one. ${esc(BUS.credit)}.</p>`;
+}
+function costHTML(p) {
+  const b = bestPP(p); if (!b) return ''; const x = extras(p, b.k), f = p.fees || {}, l = PLANS.find(q => q[0] === b.k)?.[1] || 'Any plan';
+  const row = (a, v) => `<tr><td>${a}</td><td class="n">${v}</td></tr>`;
+  return `<h3 class="dh">Your monthly cost</h3><div class="ticks" id="dCosts">${costTicks()}</div><table class="ptable"><tbody>${row(`${l} rent, per person`, money(b.rent))}${x.parts.map(q => row(q[0], q[1] ? money(q[1]) : 'Included')).join('')}${x.missing.map(m => row(m[0].toUpperCase() + m.slice(1), 'Ask')).join('')}${costsOn() ? row('<b>Total a month</b>', money(b.v) + (x.missing.length ? '+' : '')) : ''}</tbody></table>${F.pet && f.petOnce ? `<p class="quiet">Plus a one-time pet fee of ${money(f.petOnce)}.</p>` : ''}${F.pet && (p.amenitiesNo || []).includes('pets') ? '<p class="quiet">This place does not allow pets.</p>' : ''}`;
+}
+/* ---------- Report wrong info ---------- */
+const REPORT = [['price', 'Price'], ['amenities', 'Amenities or fees'], ['location', 'Location'], ['deal', 'Deal'], ['closed', 'Not available'], ['other', 'Something else']];
+let rField = 'price';
+const reportHTML = () => `<form class="report" id="reportForm"><b>What is wrong?</b><div class="chips" id="repChips">${chipHTML(REPORT, v => v === rField, 'r')}</div><label class="vh" for="repText">Details</label><textarea id="repText" rows="3" minlength="3" maxlength="600" required placeholder="What should it say? A link helps. Please leave out personal details."></textarea><div class="inline"><button type="submit" class="btn sm">Send report</button><span class="note" id="repMsg" role="status"></span></div></form>`;
+async function sendReport() {
+  const cfg = window.QUADSIDE_CONFIG || {}, msg = $('repMsg'), details = $('repText').value.trim(); if (details.length < 3) { msg.textContent = 'Add a few words first.'; return; }
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { msg.textContent = 'Reports can only be sent from the live site, not this preview.'; return; }
+  msg.textContent = 'Sending…';
+  try {
+    const res = await fetch(cfg.supabaseUrl + '/rest/v1/listing_reports', { method: 'POST', headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ campus: campus.id, listing: selected, field: rField, details }) });
+    if (!res.ok) throw new Error(res.status);
+    $('reportBox').innerHTML = '<p class="quiet" role="status">Thank you. We will check it against the leasing office.</p>';
+  } catch (err) { if ($('repMsg')) msg.textContent = 'That did not send. Your text is still here, so try again in a minute.'; }
+}
+async function shareListing(btn) {
+  if (inline) { btn.textContent = 'Works on the live site'; return; }
+  const url = location.origin + location.pathname + '#apartments/' + encodeURIComponent(selected);
+  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: document.title, url }); await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+  catch (e) { if (e.name !== 'AbortError') btn.textContent = 'Copy it from the address bar'; }
+}
 
 /* ---------- Detail panel ---------- */
 const NOT = { furnished: 'Unfurnished', pets: 'No pets', inUnitLaundry: 'No in-unit laundry', utilitiesIncluded: 'Utilities not included', parking: 'No on-site parking', gym: 'No gym', pool: 'No pool', privateBath: 'Shared bathrooms' };
@@ -294,31 +376,44 @@ function amenHTML(p) {
   }).join('');
   return `${rows ? `<ul class="amen">${rows}</ul>` : ''}${quiet.length ? `<p class="quiet">Not mentioned by the listing: ${quiet.join(', ')}.</p>` : ''}`;
 }
+// The address bar follows the open listing: opening adds a step for the Back button, switching listings replaces it.
+function setURL(id) {
+  const want = '#apartments' + (id ? '/' + encodeURIComponent(id) : ''); if (location.hash === want || !location.hash.startsWith('#apartments')) return;
+  try { history[id && location.hash === '#apartments' ? 'pushState' : 'replaceState'](null, '', want); } catch (e) {}
+}
 function openDetail(id) {
-  const p = P.find(x => x.id === id); if (!p) return; selected = id;
+  const p = P.find(x => x.id === id); if (!p) return; selected = id; setURL(id);
   const s = SRC[p.source] || { name: 'Source', url: '#' }, age = ageDays(p.seen);
   const rows = PLANS.filter(([k]) => p.prices[k] != null).map(([k, l]) => {
     const pp = perPerson(p, k);
     return `<tr><td>${l}</td><td class="n">${money(p.prices[k])}</td><td class="s">${p.priceBasis === 'perPerson' ? (BEDS[k] > 1 ? 'per person' : 'a month') : (BEDS[k] > 1 ? `≈${money(pp)} per person` : 'a month')}</td></tr>`;
   }).join('') + (p.prices.anyPlan != null ? `<tr><td>Any plan</td><td class="n">${money(p.prices.anyPlan)}</td><td class="s">${p.priceBasis === 'perPerson' ? 'per person' : 'a month'}</td></tr>` : '');
   const d = $('detail');
-  d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><button type="button" class="heart" id="dSave" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></div>
+  d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><span class="inline"><button type="button" class="btn ghost" id="dShare">Copy link</button><button type="button" class="heart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></span></div>
    <div class="heroes"><div class="hero pic">${picHTML(p)}</div><div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div></div>
    <h2>${esc(p.name)}</h2><div class="where" style="font-size:15px;margin-top:4px">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div>
    <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> from ${esc(fromName())}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
    ${p.deals.map(x => `<div class="dealbox">${esc(x.text)}</div>`).join('')}
    <table class="ptable"><thead><tr><th>Floor plan</th><th style="text-align:right">From</th><th style="text-align:right">Basis</th></tr></thead><tbody>${rows}</tbody></table>
-   ${amenHTML(p)}
+   ${costHTML(p)}
+   <h3 class="dh">Amenities</h3>${amenHTML(p)}
+   ${busHTML(p)}
    ${p.note ? `<p style="margin:0 0 18px">${esc(p.note)}</p>` : ''}
-   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div>`;
+   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div><div id="reportBox"><button type="button" class="tlink" id="dReport">Report wrong info</button></div>`;
   d.hidden = false; d.scrollTop = 0;
-  drawMini(p); drawMap();
+  drawMini(p); paintCrops(); drawMap();
 }
-function closeDetail() { const id = selected; selected = null; $('detail').hidden = true; drawMap(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
+function closeDetail() { const id = selected; selected = null; setURL(null); $('detail').hidden = true; drawMap(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
 $('detail').addEventListener('click', e => {
   if (e.target.closest('#dBack')) return closeDetail();
-  const h = e.target.closest('#dSave'); if (h) { saved.has(selected) ? saved.delete(selected) : saved.add(selected); store.set('saved', [...saved]); h.textContent = saved.has(selected) ? '♥' : '♡'; h.setAttribute('aria-pressed', saved.has(selected)); drawPills(); if (F.savedOnly) render(); }
+  const h = e.target.closest('[data-save]'); if (h) return setSaved(h.dataset.save);
+  const sh = e.target.closest('#dShare'); if (sh) return shareListing(sh);
+  if (e.target.closest('#dReport')) { rField = 'price'; $('reportBox').innerHTML = reportHTML(); $('repText').focus({ preventScroll: true }); $('reportBox').scrollIntoView({ block: 'nearest' }); return; }
+  const c = e.target.closest('[data-r]'); if (c) { rField = c.dataset.r; $('repChips').innerHTML = chipHTML(REPORT, v => v === rField, 'r'); }
 });
+
+$('detail').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'reportForm') sendReport(); });
+$('detail').addEventListener('change', e => { const k = e.target.dataset.c; if (!k) return; F[k] = e.target.checked; const top = $('detail').scrollTop; apply(); openDetail(selected); $('detail').scrollTop = top; document.querySelector(`#dCosts [data-c="${k}"]`)?.focus({ preventScroll: true }); });
 
 /* ---------- Map ---------- */
 const msvg = $('msvg'), mapEl = $('map');
@@ -394,6 +489,16 @@ const noteMap = () => { $('mapnote').textContent = (sat() ? campus.map.satellite
 document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => setBasemap(b.dataset.base)));
 // Dragging and zooming redraw at most once per frame.
 let frame = 0; const queueMap = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; drawMap(); }); };
+let pinGroups = [];
+// Clicking a shared pin zooms until its places separate; places on the same spot are listed instead.
+function openGroup(ids, x, y) {
+  const ps = ids.map(i => P.find(p => p.id === i)).filter(Boolean), la = ps.map(p => p.lat), ln = ps.map(p => p.lng), lo = Math.min, hi = Math.max;
+  const spread = hi((hi(...la) - lo(...la)) * 69, (hi(...ln) - lo(...ln)) * 53);
+  if (spread > .03 && view.r > .2) { view = { lat: (hi(...la) + lo(...la)) / 2, lng: (hi(...ln) + lo(...ln)) / 2, r: clampR(hi(.16, lo(view.r * .6, spread * .75))) }; unpress(); return drawMap(); }
+  closeAllMenus(); popKey = 'group'; const pop = $('pop');
+  pop.innerHTML = `<h3>${ps.length} places here</h3><div class="flist">${ps.map(p => `<button type="button" class="fopt" data-open="${esc(p.id)}"><b>${esc(p.name)}</b><small>${bestPP(p) ? 'From ' + money(bestPP(p).v) + ' per person · ' : ''}${esc(p.address)}</small></button>`).join('')}</div>`;
+  pop.hidden = false; pop.style.left = hi(12, lo(x - 60, innerWidth - pop.offsetWidth - 12)) + 'px'; pop.style.top = hi(12, lo(y + 10, innerHeight - pop.offsetHeight - 12)) + 'px';
+}
 function drawMap() {
   if (!campus) return;
   const W = msvg.clientWidth, H = msvg.clientHeight; if (!W || !H) return;
@@ -402,21 +507,23 @@ function drawMap() {
   for (const p of P) if (!on.has(p.id)) { const x = X(p.lng), y = Y(p.lat); if (x > -5 && y > -5 && x < W + 5 && y < H + 5) s += `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--mute)" opacity=".35"/>`; }
   const pri = p => (p.id === selected || p.id === hot ? -2 : 0) + (p.deals.some(d => d.kind !== 'flag') ? -1 : 0);
   const order = shown.slice().sort((a, b) => pri(a) - pri(b) || (bestPP(a)?.v ?? 1e9) - (bestPP(b)?.v ?? 1e9));
-  const placed = [], dots = [], pins = [];
+  const groups = [], dots = [], pins = [], hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const tag = (x, y, txt, dark, act, attr, title) => { const w = txt.length * 7.4 + 18;
+    pins.push(`<g class="tagpin" ${attr}><title>${esc(title)}</title><path d="M${x - w / 2 + 13} ${y - 31}h${w - 26}a13 13 0 0 1 0 26h${-((w - 26) / 2 - 5)}l-5 5-5-5h${-((w - 26) / 2 - 5)}a13 13 0 0 1 0-26z" fill="${dark ? 'var(--ink)' : 'var(--card)'}" stroke="${act ? 'var(--bg)' : dark ? 'var(--ink)' : 'var(--line)'}" stroke-width="${act ? 3 : 1}" style="filter:drop-shadow(0 ${act ? 6 : 1}px ${act ? 10 : 2}px rgba(0,0,0,${act ? .35 : .15}))"/><text x="${x}" y="${y - 13.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${dark ? 'var(--bg)' : 'var(--ink)'}">${txt}</text></g>`); };
   for (const p of order) {
     const x = X(p.lng), y = Y(p.lat); if (x < -40 || y < -20 || x > W + 40 || y > H + 20) continue;
     const act = p.id === selected || p.id === hot, deal = p.deals.length > 0;
-    if (tags) {
-      const b = bestPP(p), txt = b ? money(b.v) : '?', w = txt.length * 7.4 + 18, box = [x - w / 2, y - 31, x + w / 2, y - 4];
-      const clash = !act && placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]);
-      if (!clash) { placed.push(box);
-        const fill = act || deal ? 'var(--ink)' : 'var(--card)', ink = act || deal ? 'var(--bg)' : 'var(--ink)';
-        pins.push(`<g class="tagpin" data-id="${esc(p.id)}"><title>${esc(p.name)}</title><path d="M${x - w / 2 + 13} ${y - 31}h${w - 26}a13 13 0 0 1 0 26h${-((w - 26) / 2 - 5)}l-5 5-5-5h${-((w - 26) / 2 - 5)}a13 13 0 0 1 0-26z" fill="${fill}" stroke="${act ? 'var(--bg)' : deal ? 'var(--ink)' : 'var(--line)'}" stroke-width="${act ? 3 : 1}" style="filter:drop-shadow(0 ${act ? 6 : 1}px ${act ? 10 : 2}px rgba(0,0,0,${act ? .35 : .15}))"/><text x="${x}" y="${y - 13.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${ink}">${txt}</text></g>`);
-        continue; }
-    }
-    dots.push(`<circle class="tagpin" data-id="${esc(p.id)}" cx="${x}" cy="${y}" r="${act ? 8 : 6}" fill="${act || deal ? 'var(--ink)' : 'var(--card)'}" stroke="${act || deal ? 'var(--bg)' : 'var(--ink)'}" stroke-width="2"><title>${esc(p.name)}</title></circle>`);
+    if (!tags) { dots.push(`<circle class="tagpin" data-id="${esc(p.id)}" cx="${x}" cy="${y}" r="${act ? 8 : 6}" fill="${act || deal ? 'var(--ink)' : 'var(--card)'}" stroke="${act || deal ? 'var(--bg)' : 'var(--ink)'}" stroke-width="2"><title>${esc(p.name)}</title></circle>`); continue; }
+    // Overlapping places share one pin. The open or hovered place always keeps its own.
+    const box = [x - 41, y - 32, x + 41, y - 3], g = !act && groups.find(q => hit(box, q.box));
+    if (g) g.ps.push(p); else if (!act) groups.push({ x, y, box, ps: [p] });
   }
-  s += dots.join('') + pins.reverse().join('');
+  pinGroups = groups.map(g => g.ps.map(p => p.id));
+  groups.forEach((g, i) => { const p = g.ps[0], b = bestPP(p);
+    if (g.ps.length === 1) tag(g.x, g.y, b ? money(b.v) : '?', p.deals.length > 0, false, `data-id="${esc(p.id)}"`, p.name);
+    else tag(g.x, g.y, g.ps.length + ' places', false, false, `data-group="${i}"`, g.ps.length + ' places here. Click to see them.'); });
+  for (const p of tags ? order : []) if (p.id === selected || p.id === hot) { const b = bestPP(p); tag(X(p.lng), Y(p.lat), b ? money(b.v) : '?', true, true, `data-id="${esc(p.id)}"`, p.name); }
+  s += dots.join('') + pins.join('');
   // Drawn last so it can always be grabbed.
   const ox = X(from().lng), oy = Y(from().lat);
   s += `<g class="origin"><title>Distances are measured from ${esc(fromName())}. Drag to move.</title><circle cx="${ox}" cy="${oy}" r="22" fill="transparent"/><circle cx="${ox}" cy="${oy}" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${ox}" cy="${oy}" r="5" fill="var(--ink)"/>${origin ? `<text x="${ox}" y="${oy + 29}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(origin.label === 'your point' ? 'Your point' : origin.label)}</text>` : ''}</g>`;
@@ -451,7 +558,7 @@ mapEl.addEventListener('mousedown', e => { if (e.target.closest('button')) retur
 mapEl.addEventListener('selectstart', e => e.preventDefault()); mapEl.addEventListener('dragstart', e => e.preventDefault());
 mapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.button > 0) return; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); mapEl.setPointerCapture(e.pointerId);
   if (fingers.size === 2) { if (drag?.point && drag.moved) setOrigin(origin); drag = null; pinch = span().d; return; }
-  drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id, point: !!e.target.closest('.origin'), at: from() }; });
+  drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id, group: e.target.closest('[data-group]')?.dataset.group, point: !!e.target.closest('.origin'), at: from() }; });
 mapEl.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (fingers.size === 2) { const s = span(); zoomAt(s.x, s.y, pinch / s.d); pinch = s.d; return; }
   if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; mapEl.classList.add('drag'); }
@@ -462,6 +569,7 @@ mapEl.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) finge
 mapEl.addEventListener('pointerup', e => { fingers.delete(e.pointerId);
   if (drag && drag.point && drag.moved) setOrigin(origin);
   else if (drag && !drag.moved && picking) { const b = msvg.getBoundingClientRect(); setPicking(false); setOrigin({ ...proj(b.width, b.height, view).inv(e.clientX - b.left, e.clientY - b.top), label: 'your point' }); drag = null; }
+  if (drag && !drag.moved && drag.group != null) { const ids = pinGroups[drag.group]; if (ids) setTimeout(() => openGroup(ids, e.clientX, e.clientY), 20); }
   if (drag && !drag.moved && drag.id) { const id = drag.id; if (matchMedia('(max-width:860px)').matches) toggleMap(false); openDetail(id); document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); }
   drag = null; mapEl.classList.remove('drag'); });
 mapEl.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); if (drag?.point && drag.moved) setOrigin(drag.at === campus.center ? null : drag.at); drag = null; mapEl.classList.remove('drag'); });
@@ -484,8 +592,34 @@ function drawDeals() {
     : '<div class="empty">No deals of this kind right now.</div>';
 }
 $('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if (k) { dealKind = k; drawDeals(); } });
-const goListing = id => { location.hash = 'apartments'; setTimeout(() => openDetail(id), 30); };
+const goListing = id => { location.hash = 'apartments/' + encodeURIComponent(id); };
 $('dealList').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
+
+/* ---------- Compare ---------- */
+let cmp = [];
+function drawCompare() {
+  const have = [...saved].filter(id => P.some(p => p.id === id)); cmp = cmp.filter(id => P.some(p => p.id === id)).slice(0, 4); if (!cmp.length) cmp = have.slice(0, 4);
+  const pick = [...new Set([...cmp, ...have])], ps = cmp.map(id => P.find(p => p.id === id));
+  $('cmpPick').innerHTML = pick.length ? chipHTML(pick.map(id => [id, P.find(p => p.id === id).name]), v => cmp.includes(v), 'cmp') : '';
+  $('cmpCosts').innerHTML = ps.length ? costTicks() : '';
+  if (ps.length < 2) { $('cmpTable').innerHTML = `<div class="empty">${pick.length > 1 ? 'Pick at least two places above.' : 'Save two or more places with the heart, then compare them here.'}<br><br><a class="btn" href="#apartments">Browse apartments</a></div>`; return; }
+  const low = f => { const v = ps.map(f).filter(x => x != null); return v.length > 1 && Math.min(...v) !== Math.max(...v) ? Math.min(...v) : null; };
+  const num = (label, f, show) => { const m = low(f); return [label, ps.map(p => { const v = f(p); return v == null ? '<span class="na">–</span>' : v === m ? `<b class="best">${show(v, p)}</b>` : show(v, p); })]; };
+  const rows = [
+    ...PLANS.filter(([k]) => ps.some(p => p.prices[k] != null)).map(([k, l]) => num(l + ', per person', p => perPerson(p, k), v => money(v))),
+    ...(ps.some(p => p.prices.anyPlan != null) ? [['Any plan', ps.map(p => p.prices.anyPlan != null ? money(p.prices.anyPlan) : '<span class="na">–</span>')]] : []),
+    ...(costsOn() ? [num('Cheapest plan with fees', p => bestPP(p)?.v, (v, p) => { const x = extras(p, bestPP(p).k); return money(v) + (x.missing.length ? `<small>${x.missing.join(', ')}</small>` : ''); })] : []),
+    num('Distance from ' + esc(fromName()), p => +p.d.toFixed(1), (v, p) => `${v.toFixed(1)} mi<small>${p.walk} min walk</small>`),
+    ...(BUS ? [['Best bus to campus', ps.map(p => p.bus[0] ? `${esc(p.bus[0].n)} ${esc(p.bus[0].name)}<small>${p.bus[0].ride} min ride, about every ${p.bus[0].every} min</small>` : 'None within 8 min walk')]] : []),
+    ['Lease', ps.map(p => (p.priceBasis === 'perPerson' ? 'By the bed' : 'Whole unit') + (p.leaseStart === '2027-08' ? '<small>Leasing for Fall 2027</small>' : ''))],
+    ...AMEN.map(([k, l]) => [l, ps.map(p => { const i = (p.amenityInfo || {})[k]; return (p.amenities.includes(k) ? 'Yes' : (p.amenitiesNo || []).includes(k) ? 'No' : '<span class="na">Not listed</span>') + (i ? `<small>${esc(i)}</small>` : ''); })]),
+    ['Deal', ps.map(p => p.deals.length ? esc(p.deals[0].text) : '<span class="na">None listed</span>')],
+    ['Price seen', ps.map(p => { const a = ageDays(p.seen); return ageText(a) + (a > STALE ? '<small>May be out of date</small>' : ''); })]];
+  $('cmpTable').innerHTML = `<div class="cmpwrap"><table class="cmp" style="--n:${ps.length}"><thead><tr><td></td>${ps.map(p => `<th scope="col"><div class="thumb">${picHTML(p)}</div><a href="#apartments/${encodeURIComponent(p.id)}">${esc(p.name)}</a><small>${esc(p.neighborhood)}</small></th>`).join('')}</tr></thead><tbody>${rows.map(([l, c]) => `<tr><th scope="row">${l}</th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  paintCrops();
+}
+$('cmpPick').addEventListener('click', e => { const id = e.target.dataset.cmp; if (!id) return; if (cmp.includes(id)) { if (cmp.length > 1) cmp = cmp.filter(x => x !== id); } else { if (cmp.length === 4) cmp = cmp.slice(1); cmp = [...cmp, id]; } drawCompare(); });
+$('cmpCosts').addEventListener('change', e => { const k = e.target.dataset.c; if (k) { F[k] = e.target.checked; apply(); drawCompare(); } });
 
 /* ---------- Home ---------- */
 $('hsearch').addEventListener('submit', e => {
@@ -546,10 +680,13 @@ function supabaseBackend(cfg) {
     $('signedOut').hidden = !!ok; $('signedIn').hidden = !ok; $('rmArea').hidden = !ok; me = ok ? u.id : null;
     if (u && !ok) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
     if (ok) { $('whoami').textContent = u.email; $('rmStatus').textContent = statusReady; load(); } };
-  sb.auth.getSession().then(({ data }) => onSession(data.session));
+  // The emailed link returns here with ?signin=1. Read any error, then tidy the address and show the board.
+  const back = new URLSearchParams(location.search).has('signin'), fail = new URLSearchParams(location.hash.slice(1)).get('error_description');
+  sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', location.pathname + '#roommates'); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
   sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
   return {
-    async signIn(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '#roommates' } }); return error?.message; },
+    async signIn(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '?signin=1' } }); return error?.message; },
+    async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
     async signOut() { await sb.auth.signOut(); onSession(null); },
     async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) load(); return error?.message; },
     async remove() { const { error } = await sb.from('roommate_posts').delete().eq('user_id', me); if (!error) load(); return error?.message; }
@@ -579,8 +716,10 @@ $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
   if (!allowed(email)) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
   $('authMsg').textContent = 'Sending…'; const err = await backend.signIn(email);
-  $('authMsg').textContent = err ? 'Could not send the link: ' + err : 'Check ' + email + ' for a sign-in link. It may take a minute.';
+  $('authMsg').textContent = err ? 'Could not send the link: ' + err : 'Check ' + email + ' for a sign-in link. It may take a minute. If the email shows a code, you can type it here instead.';
+  $('codeForm').hidden = !!err;
 });
+$('codeForm').addEventListener('submit', async e => { e.preventDefault(); $('authMsg').textContent = 'Checking…'; const err = await backend.verify($('authEmail').value.trim(), $('authCode').value.trim()); $('authMsg').textContent = err ? 'That code did not work: ' + err : ''; });
 $('signOut').addEventListener('click', () => backend?.signOut?.());
 $('rAreas').addEventListener('click', e => { const v = e.target.dataset.ra; if (v) { rSel.areas = tog(rSel.areas, v); drawRChips(); drawPosts(); } });
 $('rTags').addEventListener('click', e => { const v = e.target.dataset.rt; if (v) { rSel.tags = tog(rSel.tags, v); drawRChips(); drawPosts(); } });
@@ -600,13 +739,14 @@ $('rDel').addEventListener('click', async () => {
 });
 
 /* ---------- Routing ---------- */
-const VIEWS = ['home', 'apartments', 'deals', 'roommates', 'about'];
+const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about'];
 function route() {
-  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'home';
+  const [h, arg] = location.hash.slice(1).split('/'), v = VIEWS.includes(h) ? h : 'home', id = arg ? decodeURIComponent(arg) : null;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'apartments') requestAnimationFrame(drawMap); else scrollTo(0, 0);
+  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare();
+  if (v === 'apartments') { if (id && id !== selected) openDetail(id); else if (!id && selected) closeDetail(); requestAnimationFrame(drawMap); } else scrollTo(0, 0);
 }
 for (let i = 0; i < 18; i++) { const d = new Date(today.getFullYear(), today.getMonth() + i, 1); addMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 $('rMove').value = '2027-08'; if (!$('rMove').value) $('rMove').selectedIndex = 0;
@@ -618,14 +758,16 @@ route();
 const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
   : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
-  const [L, D, S, streets, places] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (f === 'streets' || f === 'places') return null; throw e; })));
+  const [L, D, S, streets, places, transit] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places', 'transit'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (['streets', 'places', 'transit'].includes(f)) return null; throw e; })));
   setStreets(streets); PLACES = places || [];
   const o = store.get('origin.' + id, null); origin = o && Number.isFinite(o.lat) && Number.isFinite(o.lng) && o.label ? o : null; setPicking(false);
-  SRC = S; DEALS = D;
-  P = L.filter(p => miles(campus.center, p) <= (campus.radiusMiles || 5)).map(p => ({ ...p, deals: D.filter(x => x.listing === p.id) })); measure(); showFrom();
+  SRC = S; DEALS = D; BUS = transit;
+  P = L.filter(p => miles(campus.center, p) <= (campus.radiusMiles || 5)).map(p => ({ ...p, deals: D.filter(x => x.listing === p.id) }));
+  for (const p of P) { p.quadWalk = Math.round(miles(campus.center, p) * 25); p.bus = busFor(p); }
+  measure(); showFrom();
   $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
   F = Object.assign({}, DEF, store.get('filters', {})); F.dist = Math.min(5, F.dist); F.hoods = F.hoods.filter(h => campus.neighborhoods.includes(h)); $('q').value = $('q2').value = F.q;
-  setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates();
+  setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates(); route();
 }
 getJSON('data/campuses.json').then(list => {
   $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';
