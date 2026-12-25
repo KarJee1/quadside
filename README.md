@@ -60,6 +60,6 @@ Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, 
 
 ## Known gaps
 
-- Coverage is what public listing sites showed on 9 Dec 2026: 69 properties. Houses, sublets and small private landlords are not yet included.
+- Coverage is what landlords' own listing pages and public listing sites showed in December 2026: 272 properties. Houses, sublets and many small private landlords are not included.
 - Bathroom counts, lease lengths and many amenities are often missing from sources.
 - "Rent special advertised" deals come from a listing site's specials filter without details.
