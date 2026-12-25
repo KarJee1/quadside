@@ -22,6 +22,51 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } })
   .observe(document, { childList: true, subtree: true });
 
+/* ---------- Custom dropdowns ----------
+   Every <select> keeps its value and change events; a styled button and listbox stand in for the system menu. */
+const menus = [];
+function closeAllMenus(except) { for (const m of menus) if (m !== except) m.close(); }
+function dropdown(sel) {
+  const wrap = document.createElement('div'); wrap.className = 'dd'; sel.before(wrap); wrap.append(sel);
+  const btn = document.createElement('button'), list = document.createElement('div'), id = 'dd-' + (sel.id || menus.length);
+  btn.type = 'button'; btn.className = 'dd-btn'; btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id);
+  const name = sel.getAttribute('aria-label') || sel.closest('label')?.firstChild?.textContent?.trim() || ''; 
+  btn.innerHTML = '<span class="dd-val"></span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  list.className = 'dd-list'; list.id = id; list.hidden = true; list.setAttribute('role', 'listbox'); if (name) list.setAttribute('aria-label', name);
+  wrap.prepend(btn, list); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  let act = -1, typed = '', typedAt = 0;
+  const opts = () => [...sel.options].filter(o => !o.disabled);
+  const mark = i => { act = i; [...list.children].forEach((c, k) => c.classList.toggle('act', k === i)); const c = list.children[i]; if (c) { btn.setAttribute('aria-activedescendant', c.id); c.scrollIntoView({ block: 'nearest' }); } };
+  const m = {
+    sync() { const t = sel.options[sel.selectedIndex]?.textContent || ''; if (btn.firstChild.textContent !== t) btn.firstChild.textContent = t; if (name) btn.setAttribute('aria-label', name + ': ' + t); },
+    open() { closeAllMenus(m); closePop();
+      list.innerHTML = opts().map((o, i) => `<div class="dd-opt" role="option" id="${id}-${i}" data-i="${i}" aria-selected="${o.selected}">${esc(o.textContent)}</div>`).join('');
+      list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      list.classList.remove('up', 'right'); list.style.maxHeight = '';
+      const r = list.getBoundingClientRect(), below = innerHeight - r.top - 12, above = btn.getBoundingClientRect().top - 20;
+      if (below < Math.min(200, r.height) && above > below) list.classList.add('up'); else if (r.height > below) list.style.maxHeight = Math.max(160, below) + 'px';
+      if (r.right > innerWidth - 8) list.classList.add('right');
+      mark(opts().findIndex(o => o.selected)); },
+    close() { if (list.hidden) return; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant'); }
+  };
+  const pick = i => { const o = opts()[i]; m.close(); if (!o || o.selected) return; sel.value = o.value; m.sync(); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  btn.addEventListener('click', e => { e.stopPropagation(); list.hidden ? m.open() : m.close(); });
+  btn.addEventListener('keydown', e => {
+    const n = opts().length, closed = list.hidden;
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) { e.preventDefault(); if (closed) return m.open(); mark(e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : Math.max(0, Math.min(n - 1, act + (e.key === 'ArrowDown' ? 1 : -1)))); }
+    else if ((e.key === 'Enter' || e.key === ' ') && !closed) { e.preventDefault(); pick(act); }
+    else if (e.key === 'Escape' && !closed) { e.stopPropagation(); m.close(); }
+    else if (e.key === 'Tab') m.close();
+    else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) { if (closed) m.open(); const now = Date.now(); typed = now - typedAt > 700 ? e.key : typed + e.key; typedAt = now; const i = opts().findIndex(o => o.textContent.toLowerCase().startsWith(typed.toLowerCase())); if (i >= 0) mark(i); }
+  });
+  list.addEventListener('mousemove', e => { const o = e.target.closest('.dd-opt'); if (o && +o.dataset.i !== act) mark(+o.dataset.i); });
+  // preventDefault keeps an enclosing <label> from re-opening the menu
+  list.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const o = e.target.closest('.dd-opt'); if (o) pick(+o.dataset.i); });
+  menus.push(m); m.sync();
+}
+const syncMenus = () => menus.forEach(m => m.sync());
+document.addEventListener('click', () => closeAllMenus());
+
 const PLANS = [['studio', 'Studio', 1], ['br1', '1BR', 1], ['br2', '2BR', 2], ['br3', '3BR', 3], ['br4plus', '4BR+', 4]];
 const BEDS = Object.fromEntries(PLANS.map(p => [p[0], p[2]]));
 const AMEN = [['furnished', 'Furnished'], ['pets', 'Pets allowed'], ['inUnitLaundry', 'In-unit laundry'], ['utilitiesIncluded', 'Utilities included'],
@@ -76,7 +121,7 @@ const PILLS = [
 ];
 function drawPills() {
   const any = JSON.stringify({ ...F, sort: 'dist' }) !== JSON.stringify({ ...DEF });
-  $('pills').innerHTML = PILLS.map(([k, label, on]) => `<button type="button" class="pill${on() ? ' on' : ''}" data-pop="${k}" aria-haspopup="dialog">${esc(label())} <span class="car">▼</span></button>`).join('')
+  $('pills').innerHTML = PILLS.map(([k, label, on]) => `<button type="button" class="pill${on() ? ' on' : ''}" data-pop="${k}" aria-haspopup="dialog">${esc(label())} <svg class="car" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')
     + '<span class="vsep"></span>'
     + `<button type="button" class="pill${F.dealOnly ? ' on' : ''}" data-flag="dealOnly" aria-pressed="${F.dealOnly}">Deals</button>`
     + `<button type="button" class="pill${F.savedOnly ? ' on' : ''}" data-flag="savedOnly" aria-pressed="${F.savedOnly}">♡ Saved${saved.size ? ' · ' + saved.size : ''}</button>`
@@ -98,6 +143,7 @@ function syncOuts() {
   if ($('dOut')) { $('dOut').textContent = F.dist >= 5.5 ? 'Any distance' : F.dist + ' mi'; $('dWalk').textContent = F.dist >= 5.5 ? '' : `about ${Math.round(F.dist * 25)} min walk`; }
 }
 function openPop(k, btn) {
+  closeAllMenus();
   if (popKey === k) return closePop();
   popKey = k; const pop = $('pop'); pop.innerHTML = popBody(k); pop.hidden = false; syncOuts();
   const r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(12, Math.min(r.left, innerWidth - pop.offsetWidth - 12)) + 'px';
@@ -147,7 +193,7 @@ function render() {
   const key = { dist: (a, b) => a.d - b.d, price: (a, b) => (bestPP(a)?.v ?? 1e9) - (bestPP(b)?.v ?? 1e9),
     deal: (a, b) => real(b) - real(a) || b.deals.length - a.deals.length || a.d - b.d, name: (a, b) => a.name.localeCompare(b.name) }[F.sort];
   shown.sort(key);
-  $('sort').value = F.sort;
+  $('sort').value = F.sort; syncMenus();
   $('count').textContent = shown.length === P.length ? `${P.length} places near ${campus.short}` : `${shown.length} of ${P.length} places`;
   const prices = shown.map(p => bestPP(p)?.v).filter(v => v != null);
   $('countSub').textContent = prices.length ? `From ${money(Math.min(...prices))} a month per person · prices by floor plan` : '';
@@ -287,39 +333,19 @@ $('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if 
 const goListing = id => { location.hash = 'apartments'; setTimeout(() => openDetail(id), 30); };
 $('dealList').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
 
-/* ---------- Landing ---------- */
-const heroSvg = $('heroMap');
-function drawHome() {
-  if (!campus || $('v-home').hidden) return;
-  const W = heroSvg.clientWidth, H = heroSvg.clientHeight; if (!W || !H) return;
-  const v = { lat: campus.center.lat + 0.0015, lng: campus.center.lng - 0.004, r: 1.05 };
-  const { s, X, Y } = baseLayer(W, H, v, true); let pins = '', placed = [];
-  const list = P.slice().sort((a, b) => (b.deals.length > 0) - (a.deals.length > 0) || a.d - b.d);
-  for (const p of list) { const x = X(p.lng), y = Y(p.lat); if (x < 30 || y < 40 || x > W - 30 || y > H - 10) continue;
-    const pp = Object.keys(p.prices).map(k => perPerson(p, k)).filter(n => n != null); if (!pp.length) continue;
-    const txt = money(Math.min(...pp)), w = txt.length * 7.4 + 18, box = [x - w / 2, y - 31, x + w / 2, y - 4];
-    if (placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) { pins = `<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)" opacity=".5"/>` + pins; continue; }
-    placed.push(box); const dk = p.deals.length > 0;
-    pins += `<path d="M${x - w / 2 + 13} ${y - 31}h${w - 26}a13 13 0 0 1 0 26h${-((w - 26) / 2 - 5)}l-5 5-5-5h${-((w - 26) / 2 - 5)}a13 13 0 0 1 0-26z" fill="${dk ? 'var(--ink)' : 'var(--card)'}" stroke="${dk ? 'var(--ink)' : 'var(--line)'}" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))"/><text x="${x}" y="${y - 13.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${dk ? 'var(--bg)' : 'var(--ink)'}">${txt}</text>`; }
-  heroSvg.innerHTML = s + pins;
-}
-const heroRO = new ResizeObserver(drawHome); heroRO.observe(heroSvg);
+/* ---------- Home ---------- */
+$('hsearch').addEventListener('submit', e => {
+  e.preventDefault(); const t = $('hType').value, n = $('hHood').value;
+  F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value, hoods: n ? [n] : [] });
+  $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); apply();
+  if (selected) { selected = null; $('detail').hidden = true; }
+  const go = () => { $('v-home').classList.remove('leaving'); const s = $('split'); s.classList.add('enter'); setTimeout(() => s.classList.remove('enter'), 900); location.hash = 'apartments'; };
+  if (reduced) { location.hash = 'apartments'; return; }
+  $('v-home').classList.add('leaving'); setTimeout(go, 560);
+});
 function buildHome() {
-  const mgrs = new Set(P.map(p => p.manager).filter(Boolean)), real = DEALS.filter(d => d.kind !== 'flag');
-  const all = P.flatMap(p => Object.keys(p.prices).map(k => perPerson(p, k))).filter(n => n != null);
-  $('stats').innerHTML = [[P.length, 'places within five miles'], [money(Math.min(...all)), 'lowest rent per person'], [DEALS.length, 'specials advertised'], [Math.round(P.reduce((a, p) => a + p.walk, 0) / P.length) + ' min', 'average walk to the Quad']]
-    .map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-  $('rail').innerHTML = real.map(d => { const p = P.find(x => x.id === d.listing); if (!p) return '';
-    return `<button type="button" class="dcard" data-go="${esc(p.id)}"><span class="dmt">${esc(p.manager || p.neighborhood)}</span><span class="dtx">${esc(d.text)}</span><span class="dnm">${esc(p.name)}</span><span class="dmt">${p.d.toFixed(1)} mi · seen ${ageText(ageDays(d.seen))}</span></button>`; }).join('');
-  $('hoodGrid').innerHTML = campus.neighborhoods.map(h => { const ps = P.filter(p => p.neighborhood === h); if (!ps.length) return '';
-    const lo = Math.min(...ps.flatMap(p => Object.keys(p.prices).map(k => perPerson(p, k))).filter(n => n != null));
-    return `<button type="button" class="hood" data-hood="${esc(h)}"><b>${esc(h)}</b><span>${ps.length} ${ps.length === 1 ? 'place' : 'places'} · from ${money(lo)} per person</span></button>`; }).join('');
-  drawHome();
+  $('hHood').innerHTML = '<option value="">All</option>' + campus.neighborhoods.filter(n => P.some(p => p.neighborhood === n)).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
 }
-$('rail').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
-$('hoodGrid').addEventListener('click', e => { const h = e.target.closest('[data-hood]')?.dataset.hood; if (!h) return; F = Object.assign({}, DEF, { hoods: [h] }); $('q').value = $('q2').value = ''; apply(); location.hash = 'apartments'; });
-$('hsearch').addEventListener('submit', e => { e.preventDefault(); const t = $('hType').value;
-  F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value }); $('q').value = $('q2').value = ''; apply(); location.hash = 'apartments'; });
 
 /* ---------- Hide map ---------- */
 function setMapHidden(on) { $('split').classList.toggle('nomap', on); $('mapTog').textContent = on ? 'Show map' : 'Hide map'; $('mapTog').setAttribute('aria-pressed', on); store.set('nomap', on); if (!on) setTimeout(drawMap, 460); }
@@ -349,10 +375,11 @@ function drawPosts() {
    <div class="badges">${[...(p.areas || []), ...(p.tags || [])].map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div><div class="note">Reach out: <b style="color:var(--ink)">${esc(p.contact)}</b></div></div>`).join('')
     : '<div class="empty">No other posts yet. Share the site with classmates so they can add theirs.</div>';
 }
+function addMonth(ym) { const [y, m] = ym.split('-').map(Number); $('rMove').add(new Option(new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), ym)); }
 function fillForm(p) {
-  if (!p) return; $('rName').value = p.name || ''; $('rYear').value = p.year || 'Junior'; $('rBudget').value = p.budget || 900; $('rMove').value = p.move || '';
+  if (!p) return; $('rName').value = p.name || ''; $('rYear').value = p.year || 'Junior'; $('rBudget').value = p.budget || 900; if (p.move && ![...$('rMove').options].some(o => o.value === p.move)) addMonth(p.move); if (p.move) $('rMove').value = p.move;
   $('rKind').value = p.kind || 'need'; $('rAbout').value = p.about || ''; $('rContact').value = p.contact || ''; rSel = { areas: p.areas || [], tags: p.tags || [] };
-  drawRChips(); $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)';
+  drawRChips(); syncMenus(); $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)';
 }
 const allowed = email => (campus.emailDomains || []).some(d => email.toLowerCase().endsWith('@' + d));
 const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
@@ -425,8 +452,11 @@ function route() {
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  closePop(); if (v === 'apartments') requestAnimationFrame(drawMap); else { scrollTo(0, 0); if (v === 'home') requestAnimationFrame(drawHome); }
+  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'apartments') requestAnimationFrame(drawMap); else scrollTo(0, 0);
 }
+for (let i = 0; i < 18; i++) { const d = new Date(today.getFullYear(), today.getMonth() + i, 1); addMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
+$('rMove').value = '2027-08'; if (!$('rMove').value) $('rMove').selectedIndex = 0;
+document.querySelectorAll('select').forEach(dropdown);
 window.addEventListener('hashchange', route);
 route();
 
@@ -441,7 +471,7 @@ async function loadCampus(id) {
        .filter(p => p.d <= (campus.radiusMiles || 5) + 0.5);
   $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
   F = Object.assign({}, DEF, store.get('filters', {})); $('q').value = $('q2').value = F.q;
-  setZoom('campus'); drawPills(); drawDeals(); render(); buildHome(); initRoommates();
+  setZoom('campus'); drawPills(); drawDeals(); render(); buildHome(); syncMenus(); initRoommates();
 }
 getJSON('data/campuses.json').then(list => {
   $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';
