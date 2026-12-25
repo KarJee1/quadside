@@ -4,8 +4,8 @@
   "name": "Hub Champaign",
   "address": "812 S 6th St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1059,
-  "lng": -88.231,
+  "lat": 40.1089,
+  "lng": -88.23029,
   "manager": "Core Spaces",
   "priceBasis": "perPerson",
   "prices": {
@@ -17,46 +17,64 @@
   "amenities": [
    "furnished",
    "pets",
+   "parking",
+   "gym",
    "pool",
    "privateBath"
   ],
   "leaseStart": "2027-08",
-  "note": "12 stories, built 2021. 2x2 and 4x4 plans have a bath per bedroom. Pets up to 30 lb.",
+  "note": "12 stories, built 2021. 2x2 and 4x4 plans have a bath per bedroom.",
   "source": "HUB",
   "seen": "2026-12-08",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "$300 fee plus $35/mo; breed and weight limits",
+   "parking": "Garage, from $225/mo",
+   "pool": "Rooftop"
+  },
+  "listingUrl": "https://amberstudent.com/places/hub-on-campus-champaign-2308074745210"
  },
  {
   "id": "here",
   "name": "HERE Champaign",
   "address": "308 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1102,
-  "lng": -88.2352,
-  "manager": "Core Spaces",
+  "lat": 40.1103,
+  "lng": -88.23517,
+  "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 899
   },
   "amenities": [
    "furnished",
-   "gym",
-   "utilitiesIncluded"
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
   "note": "2BR and 4BR bi-level units. Internet, cable, water, sewer and trash included plus a $40 electric credit.",
   "source": "ACO",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Water, sewer, trash, internet and cable",
+   "parking": "Covered garage, limited spaces"
+  },
+  "listingUrl": "https://amberstudent.com/places/here-champaign-champaign-2401050327391",
+  "aerial": "assets/aerial/here.jpg"
  },
  {
   "id": "itower",
   "name": "Illini Tower",
   "address": "409 E Chalmers St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1061,
-  "lng": -88.2345,
-  "manager": null,
+  "lat": 40.10676,
+  "lng": -88.23329,
+  "manager": "B-HOM Student Living",
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 1315
@@ -64,21 +82,31 @@
   "amenities": [
    "furnished",
    "pets",
+   "parking",
    "gym"
   ],
   "leaseStart": null,
   "note": "Private certified housing with a dining hall (meal plan about $607/mo). Pets $50/mo. All plans showed no availability.",
   "source": "IT",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "$50/mo",
+   "inUnitLaundry": "Free shared laundry on site",
+   "parking": "Garage"
+  },
+  "listingUrl": "https://certified.housing.illinois.edu/property/illini-tower/",
+  "aerial": "assets/aerial/itower.jpg"
  },
  {
   "id": "octave",
   "name": "Octave",
-  "address": "201 E Green St, Champaign",
+  "address": "210 S 4th St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1102,
-  "lng": -88.237,
+  "lat": 40.11482,
+  "lng": -88.23345,
   "manager": "Asset Living",
   "priceBasis": "perPerson",
   "prices": {
@@ -88,23 +116,30 @@
    "furnished",
    "pets",
    "inUnitLaundry",
-   "pool",
+   "utilitiesIncluded",
    "gym",
+   "pool",
    "privateBath"
   ],
   "leaseStart": null,
   "note": "Private bed and bath, resort pool, rooftop terrace. Cable with HBO included.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Up to 2, 50 lb limit",
+   "utilitiesIncluded": "Water, sewer, trash, internet and cable"
+  },
+  "listingUrl": "https://amberstudent.com/places/octave-champaign-2307299884826",
+  "aerial": "assets/aerial/octave.jpg"
  },
  {
   "id": "g309",
   "name": "309 Green",
   "address": "309 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.11,
-  "lng": -88.235,
+  "lat": 40.11019,
+  "lng": -88.23517,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -112,44 +147,67 @@
   },
   "amenities": [
    "inUnitLaundry",
-   "pool",
-   "gym"
+   "parking",
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": "Rooftop terrace and pool.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "2-bedroom units",
+   "utilitiesIncluded": "Internet and trash only",
+   "parking": "Reserved garage, $80/mo",
+   "pool": "Rooftop"
+  },
+  "listingUrl": "https://amberstudent.com/places/309-green-champaign-2307318978622",
+  "aerial": "assets/aerial/g309.jpg"
  },
  {
   "id": "tower3",
   "name": "The Tower at Third",
   "address": "302 E John St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1088,
-  "lng": -88.2356,
-  "manager": null,
+  "lat": 40.10909,
+  "lng": -88.23526,
+  "manager": "American Campus Communities",
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 889
   },
   "amenities": [
-   "gym",
-   "parking"
+   "furnished",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
-  "note": "Garage and study areas.",
+  "note": "Study areas.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Electricity, trash and internet",
+   "parking": "Covered $80, surface $60",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://americancampus.com/student-apartments/il/champaign/tower-at-3rd",
+  "aerial": "assets/aerial/tower3.jpg"
  },
  {
   "id": "suites3",
   "name": "The Suites at Third",
   "address": "302 E John St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1087,
-  "lng": -88.2358,
+  "lat": 40.10909,
+  "lng": -88.23526,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -158,23 +216,32 @@
   "amenities": [
    "furnished",
    "pets",
-   "gym",
-   "parking"
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
   "note": "Student only, study pods.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Electricity, water, trash and internet",
+   "parking": "Reserved garage, $100/mo",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://amberstudent.com/places/suites-at-third-champaign-2304199110905",
+  "aerial": "assets/aerial/suites3.jpg"
  },
  {
   "id": "burnham",
   "name": "Burnham 310",
   "address": "310 E Springfield Ave, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1126,
-  "lng": -88.2355,
-  "manager": null,
+  "lat": 40.11272,
+  "lng": -88.23516,
+  "manager": "Yugo",
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1864,
@@ -185,21 +252,31 @@
   "amenities": [
    "furnished",
    "pets",
-   "parking"
+   "inUnitLaundry",
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
   "note": "Grocery store on site.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "$200 fee plus $50/mo, 50 lb limit",
+   "parking": "On site"
+  },
+  "listingUrl": "https://www.apartments.com/burnham-310-champaign-il/5g3k2lm",
+  "aerial": "assets/aerial/burnham.jpg"
  },
  {
   "id": "pacifica",
   "name": "Pacifica on Green",
   "address": "28 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1102,
-  "lng": -88.2387,
+  "lat": 40.11026,
+  "lng": -88.24138,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -209,42 +286,66 @@
    "furnished",
    "pets",
    "inUnitLaundry",
-   "parking"
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
   "note": "Individual leases; working professionals allowed.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "1 dog and 1 cat at most"
+  },
+  "listingUrl": "https://www.apartments.com/pacifica-on-green-champaign-il/qdf14jw",
+  "aerial": "assets/aerial/pacifica.jpg"
  },
  {
   "id": "latitude",
   "name": "Latitude",
   "address": "608 E University Ave, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1163,
-  "lng": -88.231,
-  "manager": null,
+  "lat": 40.11642,
+  "lng": -88.23026,
+  "manager": "The Scion Group",
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1348,
    "br2": 998,
    "br4plus": 829
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym",
+   "pool"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Up to 2, $350 fee plus $50/mo",
+   "utilitiesIncluded": "Water, sewer, trash and internet",
+   "parking": "Garage or lot, extra monthly fee",
+   "pool": "Heated"
+  },
+  "listingUrl": "https://amberstudent.com/places/live-latitude-champaign-2308034842114",
+  "aerial": "assets/aerial/latitude.jpg"
  },
  {
   "id": "yugo3",
   "name": "Yugo South 3rd Lofts",
   "address": "512 S 3rd St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1098,
-  "lng": -88.2359,
+  "lat": 40.11247,
+  "lng": -88.23532,
   "manager": "Yugo",
   "priceBasis": "perPerson",
   "prices": {
@@ -254,44 +355,71 @@
    "br4plus": 834
   },
   "amenities": [
-   "gym",
-   "parking"
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
   ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "$200 deposit plus $30/mo, 60 lb limit",
+   "utilitiesIncluded": "All, with a cap on electric",
+   "parking": "Heated underground, $75/mo"
+  },
+  "listingUrl": "https://www.apartments.com/south-3rd-lofts-champaign-il/v90x0te",
+  "aerial": "assets/aerial/yugo3.jpg"
  },
  {
   "id": "dean",
   "name": "The Dean Campustown",
   "address": "708 S 6th St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1073,
-  "lng": -88.231,
-  "manager": null,
+  "lat": 40.10975,
+  "lng": -88.2303,
+  "manager": "GMH Associates",
   "priceBasis": "perPerson",
   "prices": {
    "br2": 1465,
    "br4plus": 1170,
    "studio": 1735
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "parking",
+   "gym",
+   "pool"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Breed and weight limits may apply",
+   "utilitiesIncluded": "Trash and internet only",
+   "parking": "Garage, $90 tandem or $125 single",
+   "pool": "Rooftop"
+  },
+  "listingUrl": "https://www.apartments.com/the-dean-campustown-champaign-il/lvrmgtd/"
  },
  {
   "id": "station",
   "name": "The Station @ 505 S Fifth",
   "address": "505 S 5th St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1099,
-  "lng": -88.2327,
-  "manager": null,
+  "lat": 40.11199,
+  "lng": -88.23214,
+  "manager": "JSM Living",
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1925,
@@ -299,20 +427,29 @@
    "br4plus": 1144,
    "studio": 1820
   },
-  "amenities": [],
+  "amenities": [
+   "gym"
+  ],
   "leaseStart": null,
   "note": "Brand new building.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "parking"
+  ],
+  "amenityInfo": {
+   "parking": "None on site; covered parking nearby"
+  },
+  "listingUrl": "https://www.forrent.com/il/champaign/brand-new-the-station-505-s-fifth/115zd57"
  },
  {
   "id": "legacy",
   "name": "Legacy202",
   "address": "202 E Daniel St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1075,
-  "lng": -88.237,
+  "lat": 40.10798,
+  "lng": -88.23692,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -320,59 +457,101 @@
    "br2": 1275,
    "br4plus": 1060
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Trash and internet only",
+   "parking": "$100 to $150/mo",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://www.apartments.com/legacy202-champaign-il/bct4hpc",
+  "aerial": "assets/aerial/legacy.jpg"
  },
  {
   "id": "maywood",
   "name": "Maywood Apartments",
   "address": "51 E John St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1088,
-  "lng": -88.2383,
+  "lat": 40.10894,
+  "lng": -88.24013,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "br2": 999,
    "br4plus": 995
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Cats $200 plus $40/mo, 50 lb limit",
+   "utilitiesIncluded": "Trash and internet only"
+  },
+  "listingUrl": "https://www.apartments.com/maywood-apartments-champaign-il/jcvk767",
+  "aerial": "assets/aerial/maywood.jpg"
  },
  {
   "id": "alcove",
   "name": "The Alcove @ Second & John",
   "address": "202 E John St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1088,
-  "lng": -88.2371,
+  "lat": 40.10908,
+  "lng": -88.23692,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 625
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "parking"
+  ],
   "leaseStart": null,
   "note": "1 to 6 bedrooms, $625 to $1,400.",
   "source": "ACOM",
   "seen": "2026-09-29",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "parking": "Assigned lot, $90/mo"
+  },
+  "listingUrl": "https://www.apartments.com/the-alcove-second-john-champaign-il/fv2vltr/",
+  "aerial": "assets/aerial/alcove.jpg"
  },
  {
   "id": "b509",
   "name": "509 E. Green St",
   "address": "509 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1102,
-  "lng": -88.2325,
+  "lat": 40.11023,
+  "lng": -88.23186,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
@@ -382,138 +561,229 @@
   "amenities": [
    "furnished",
    "inUnitLaundry",
-   "gym",
    "utilitiesIncluded",
+   "parking",
+   "gym",
    "privateBath"
   ],
   "leaseStart": null,
   "note": "Total monthly price includes electric, trash and sewer.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Electric, trash and sewer",
+   "parking": "$100 to $175/mo"
+  },
+  "listingUrl": "https://www.apartments.com/509-e-green-st-by-bankier-apartments-champaign-il/wb3k2dh",
+  "aerial": "assets/aerial/b509.jpg"
  },
  {
   "id": "b519",
   "name": "519 E. Green St",
   "address": "519 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1101,
-  "lng": -88.2322,
+  "lat": 40.11023,
+  "lng": -88.2317,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 1175
+   "br2": 1175,
+   "br3": 1200
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym",
+   "privateBath"
+  ],
   "leaseStart": null,
-  "note": "2 to 3 bedrooms, $1,175 to $1,300 total monthly.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Heat, trash, sewer and internet",
+   "parking": "On site"
+  },
+  "listingUrl": "https://www.apartments.com/519-e-green-st-by-bankier-apartments-champaign-il/910ywt6/",
+  "aerial": "assets/aerial/b519.jpg"
  },
  {
   "id": "b410",
   "name": "410 E. Green St",
   "address": "410 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1103,
-  "lng": -88.234,
+  "lat": 40.11032,
+  "lng": -88.23333,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 930
+   "studio": 1350,
+   "br1": 1700,
+   "br2": 995,
+   "br3": 930
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
-  "note": "1 to 3 bedrooms, $930 to $1,700.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Heat, trash, sewer and internet",
+   "parking": "Covered, $110 to $125/mo"
+  },
+  "listingUrl": "https://www.apartments.com/410-e-green-st-by-bankier-apartments-champaign-il/pf0recs",
+  "aerial": "assets/aerial/b410.jpg"
  },
  {
   "id": "b202",
   "name": "202 E. Green St",
   "address": "202 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1103,
-  "lng": -88.2371,
+  "lat": 40.11029,
+  "lng": -88.23694,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 900
+   "br1": 1590,
+   "br2": 1050,
+   "br4plus": 900
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
-  "note": "1 to 4 bedrooms, $900 to $1,590.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Heat, trash, sewer and internet",
+   "parking": "Assigned garage, $95 to $125/mo"
+  },
+  "listingUrl": "https://www.apartments.com/202-e-green-st-by-bankier-apartments-champaign-il/vn1k7tf/",
+  "aerial": "assets/aerial/b202.jpg"
  },
  {
   "id": "b112",
   "name": "112 E. Green St",
   "address": "112 E Green St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1103,
-  "lng": -88.2381,
+  "lat": 40.11028,
+  "lng": -88.23844,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
-   "anyPlan": 875
+   "br2": 950,
+   "br4plus": 875
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
-  "note": "2 to 4 bedrooms, $875 to $975.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {},
+  "listingUrl": "https://www.apartments.com/112-e-green-st-by-bankier-apartments-champaign-il/7yrs9vx",
+  "aerial": "assets/aerial/b112.jpg"
  },
  {
   "id": "b1107",
   "name": "1107 S. Second St",
   "address": "1107 S 2nd St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1022,
-  "lng": -88.2375,
+  "lat": 40.10526,
+  "lng": -88.23768,
   "manager": "Bankier Apartments",
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 845
   },
-  "amenities": [],
+  "amenities": [
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": null,
   "note": "1 to 4 bedrooms, $845 to $3,300 total monthly. 12-month lease.",
   "source": "BANK",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "utilitiesIncluded": "Gas, water, electricity, heat, trash and internet",
+   "parking": "Assigned covered, $75 to $125/mo"
+  },
+  "listingUrl": "https://www.apartments.com/1107-s-second-st-by-bankier-apartments-champaign-il/hm8yzs0",
+  "aerial": "assets/aerial/b1107.jpg"
  },
  {
   "id": "lancaster",
   "name": "Lancaster Apartments",
   "address": "112 E Chalmers St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1061,
-  "lng": -88.238,
+  "lat": 40.10659,
+  "lng": -88.2384,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "br3": 945,
    "br4plus": 945
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "$200 fee plus $40/mo, 50 lb limit",
+   "inUnitLaundry": "Some units; shared laundry too",
+   "utilitiesIncluded": "Trash and internet only",
+   "parking": "Secured garage, $135/mo"
+  },
+  "listingUrl": "https://www.apartments.com/lancaster-apartments-champaign-il/7jkpfzy/",
+  "aerial": "assets/aerial/lancaster.jpg"
  },
  {
   "id": "s306",
   "name": "306 S Second",
   "address": "306 S 2nd St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1125,
-  "lng": -88.2375,
+  "lat": 40.1143,
+  "lng": -88.23699,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -522,40 +792,59 @@
    "br3": 1000,
    "studio": 1495
   },
-  "amenities": [],
+  "amenities": [
+   "gym"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "listingUrl": "https://amberstudent.com/places/306-s-second-st-champaign-2612074181596",
+  "aerial": "assets/aerial/s306.jpg"
  },
  {
   "id": "s705",
   "name": "705 S 1st St",
   "address": "705 S 1st St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1073,
-  "lng": -88.2391,
+  "lat": 40.11011,
+  "lng": -88.23877,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "br3": 695,
    "br4plus": 630
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Many units; shared laundry too",
+   "utilitiesIncluded": "Trash and sewer only",
+   "parking": "$50/mo, 1 car"
+  },
+  "listingUrl": "https://www.apartments.com/705-s-1st-st-champaign-il/ek8q17q",
+  "aerial": "assets/aerial/s705.jpg"
  },
  {
   "id": "clark302",
   "name": "302 E Clark",
   "address": "302 E Clark St, Champaign",
   "neighborhood": "Campustown",
-  "lat": 40.1152,
-  "lng": -88.2356,
+  "lat": 40.11543,
+  "lng": -88.23531,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -563,21 +852,30 @@
   },
   "amenities": [
    "furnished",
+   "pets",
    "inUnitLaundry"
   ],
   "leaseStart": null,
   "note": "No security deposit.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Cats and small dogs",
+   "utilitiesIncluded": "$100/mo fee covers water, sewer, trash and internet"
+  },
+  "listingUrl": "https://www.zillow.com/apartments/champaign-il/302-e-clark/5XwPqJ",
+  "aerial": "assets/aerial/clark302.jpg"
  },
  {
   "id": "alley",
   "name": "Alley Lofts at The Pilot",
   "address": "312 S Prairie St, Champaign",
   "neighborhood": "Downtown Champaign",
-  "lat": 40.1124,
-  "lng": -88.2485,
+  "lat": 40.11411,
+  "lng": -88.24838,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -585,23 +883,30 @@
    "studio": 1475
   },
   "amenities": [
-   "pets",
-   "inUnitLaundry"
+   "inUnitLaundry",
+   "parking"
   ],
   "leaseStart": null,
-  "note": "Smoke-free, pet friendly.",
+  "note": "Smoke-free.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Sources disagree; ask the office"
+  },
+  "listingUrl": "https://www.apartments.com/alley-lofts-at-the-pilot-champaign-il/m83pnvh/",
+  "aerial": "assets/aerial/alley.jpg"
  },
  {
   "id": "prairie",
   "name": "Prairie Townhomes at The Pilot",
   "address": "308 S Prairie St, Champaign",
   "neighborhood": "Downtown Champaign",
-  "lat": 40.1125,
-  "lng": -88.2485,
-  "manager": null,
+  "lat": 40.11417,
+  "lng": -88.24838,
+  "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "br2": 2085
@@ -615,158 +920,240 @@
   "note": "Garage parking, fiber internet included.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "$250 deposit, $150 fee plus $35/mo",
+   "utilitiesIncluded": "Fiber internet only",
+   "parking": "One-car garage in most units"
+  },
+  "listingUrl": "https://www.apartments.com/prairie-townhomes-champaign-il/4ce6pzj/",
+  "aerial": "assets/aerial/prairie.jpg"
  },
  {
   "id": "inman",
   "name": "The Inman",
   "address": "17 E University Ave, Champaign",
   "neighborhood": "Downtown Champaign",
-  "lat": 40.1163,
-  "lng": -88.2388,
+  "lat": 40.11625,
+  "lng": -88.24259,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "anyPlan": 935
   },
   "amenities": [
+   "furnished",
    "pets"
   ],
   "leaseStart": null,
   "note": "Studio to 2BR, $935 to $1,380. Elevator, concierge.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "furnished": "Optional, $100/mo extra",
+   "utilitiesIncluded": "Cable and fiber internet only"
+  },
+  "listingUrl": "https://www.apartments.com/the-inman-by-royse-brinkmeyer-champaign-il/r1klpj0/",
+  "aerial": "assets/aerial/inman.jpg"
  },
  {
   "id": "quarters",
   "name": "The Quarters",
   "address": "11 E Columbia Ave, Champaign",
-  "neighborhood": "Downtown Champaign",
-  "lat": 40.12,
-  "lng": -88.2389,
+  "neighborhood": "North Champaign",
+  "lat": 40.12113,
+  "lng": -88.23367,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1250,
    "br2": 1450
   },
-  "amenities": [],
+  "amenities": [
+   "inUnitLaundry",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Sewer only",
+   "parking": "Covered, 1 car"
+  },
+  "listingUrl": "https://www.apartments.com/the-quarters-champaign-il/w7dm2dj",
+  "aerial": "assets/aerial/quarters.jpg"
  },
  {
   "id": "neil520",
   "name": "520 Neil",
   "address": "520 N Neil St, Champaign",
   "neighborhood": "Downtown Champaign",
-  "lat": 40.1235,
-  "lng": -88.2436,
-  "manager": null,
+  "lat": 40.12039,
+  "lng": -88.24345,
+  "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1700,
    "br2": 1750
   },
   "amenities": [
-   "inUnitLaundry"
+   "pets",
+   "inUnitLaundry",
+   "gym"
   ],
   "leaseStart": null,
   "note": "Condo units, fiber internet.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Internet only"
+  },
+  "listingUrl": "https://www.zillow.com/apartments/champaign-il/520-neil/CjryYn",
+  "aerial": "assets/aerial/neil520.jpg"
  },
  {
   "id": "neil217",
   "name": "217 Neil",
   "address": "217 S Neil St, Champaign",
   "neighborhood": "Downtown Champaign",
-  "lat": 40.1137,
-  "lng": -88.2436,
+  "lat": 40.11513,
+  "lng": -88.24358,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br2": 1995
   },
   "amenities": [
+   "pets",
    "inUnitLaundry"
   ],
   "leaseStart": null,
   "note": "Total monthly price.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats; ask about dogs"
+  },
+  "listingUrl": "https://www.apartments.com/listing/1ss3km6/",
+  "aerial": "assets/aerial/neil217.jpg"
  },
  {
   "id": "state611",
   "name": "611 S State St",
   "address": "611 S State St, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.1086,
-  "lng": -88.2466,
+  "lat": 40.10999,
+  "lng": -88.24685,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1575,
    "br2": 1675
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": "2027-08",
   "note": "Leasing for August 2027.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Terms negotiable",
+   "utilitiesIncluded": "Gas, water, trash, sewer and internet; a $50/mo charge is also listed",
+   "parking": "$60 to $70/mo"
+  },
+  "listingUrl": "https://www.apartments.com/611-s-state-st-champaign-il/m3g2hyk",
+  "aerial": "assets/aerial/state611.jpg"
  },
  {
   "id": "state314",
   "name": "314 S State St",
   "address": "314 S State St, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.1124,
-  "lng": -88.2466,
+  "lat": 40.11408,
+  "lng": -88.24673,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1495,
    "br2": 1875
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Terms negotiable",
+   "utilitiesIncluded": "Gas, water, trash, sewer and internet",
+   "parking": "Assigned lot, $70/mo"
+  },
+  "listingUrl": "https://www.apartments.com/314-s-state-st-champaign-il/c74n4wf",
+  "aerial": "assets/aerial/state314.jpg"
  },
  {
   "id": "spr509",
   "name": "509 W Springfield",
   "address": "509 W Springfield Ave, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.1126,
-  "lng": -88.2471,
-  "manager": null,
+  "lat": 40.11256,
+  "lng": -88.25028,
+  "manager": "Sharp Pad Properties",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1595
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry"
+  ],
   "leaseStart": null,
   "note": "Includes about $100 in monthly fees.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "furnished": "Optional",
+   "pets": "1 dog and 1 cat at most"
+  },
+  "listingUrl": "https://www.padmapper.com/buildings/p1722067/apartments-at-509-w-springfield-ave-champaign-il-61820",
+  "aerial": "assets/aerial/spr509.jpg"
  },
  {
   "id": "castle",
   "name": "503 S Lynn St",
   "address": "503 S Lynn St, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.11,
-  "lng": -88.252,
+  "lat": 40.11158,
+  "lng": -88.25181,
   "manager": "Castle Property Services",
   "priceBasis": "perPerson",
   "prices": {
@@ -774,20 +1161,35 @@
    "br2": 750,
    "studio": 1150
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "furnished": "Optional, extra fee",
+   "pets": "1 dog up to 55 lb, or 1 cat",
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Units 1, 3 and 6 only",
+   "parking": "Free"
+  },
+  "listingUrl": "https://www.apartments.com/castle-property-services-champaign-il/zcp0gtx/",
+  "aerial": "assets/aerial/castle.jpg"
  },
  {
   "id": "spr211",
   "name": "211 Springfield",
   "address": "211 W Springfield Ave, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.1126,
-  "lng": -88.2423,
+  "lat": 40.11255,
+  "lng": -88.24626,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
@@ -801,34 +1203,59 @@
   "note": "Fiber internet included.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Fiber internet only",
+   "parking": "Lot"
+  },
+  "listingUrl": "https://edge.apartmentiq.io/champaign-il/211-springfield-by-royse-brinkmeyer",
+  "aerial": "assets/aerial/spr211.jpg"
  },
  {
   "id": "healey",
   "name": "Healey Gardens",
   "address": "611 W Healey St, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.1114,
-  "lng": -88.2487,
+  "lat": 40.11161,
+  "lng": -88.25204,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "br2": 750
   },
-  "amenities": [],
+  "amenities": [
+   "pets",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "ZUM",
-  "seen": "2026-11-02",
-  "coordsApprox": true
+  "seen": "2026-12-25",
+  "amenitiesNo": [
+   "furnished",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "Dogs to 80 lb and cats, $300 deposit",
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "The listing contradicts itself; ask the office",
+   "parking": "Free, assigned"
+  },
+  "listingUrl": "https://apartments.com/healey-gardens-champaign-il/q0yfrxz",
+  "aerial": "assets/aerial/healey.jpg"
  },
  {
   "id": "elm201",
   "name": "201 S Elm St",
   "address": "201 S Elm St, Champaign",
   "neighborhood": "West Champaign",
-  "lat": 40.114,
-  "lng": -88.25,
+  "lat": 40.11525,
+  "lng": -88.25018,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -836,40 +1263,65 @@
   },
   "amenities": [
    "pets",
-   "utilitiesIncluded"
+   "utilitiesIncluded",
+   "parking"
   ],
   "leaseStart": null,
   "note": "Utilities included except electric. Pets $60/mo.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "$60/mo",
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Water and trash; not electric",
+   "parking": "Garage and street"
+  },
+  "listingUrl": "https://hotpads.com/201el-champaign-il-61820-249eywt/pad",
+  "aerial": "assets/aerial/elm201.jpg"
  },
  {
   "id": "coaks",
   "name": "Campus Oaks",
   "address": "502 W Green St, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1102,
-  "lng": -88.216,
+  "lat": 40.11072,
+  "lng": -88.21327,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
    "br4plus": 700
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "parking"
+  ],
   "leaseStart": null,
   "note": "12-month lease. Utilities vary.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Interview required, no extra fee",
+   "utilitiesIncluded": "Trash, sewer and internet only",
+   "parking": "Covered or lot, $50/mo"
+  },
+  "listingUrl": "https://www.apartments.com/campus-oaks-urbana-il/l1ydpfg/",
+  "aerial": "assets/aerial/coaks.jpg"
  },
  {
   "id": "bailey",
   "name": "Bailey Student Apartments",
   "address": "911 W Springfield Ave, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1126,
-  "lng": -88.223,
+  "lat": 40.11275,
+  "lng": -88.21953,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -878,100 +1330,173 @@
    "br3": 1620,
    "br4plus": 1300
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "parking"
+  ],
   "leaseStart": "2027-08",
   "note": "Available 2027.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the building",
+   "utilitiesIncluded": "Trash only",
+   "parking": "Lot, $50/mo"
+  },
+  "listingUrl": "https://www.apartments.com/bailey-student-apartments-urbana-il/dq87hfk/",
+  "aerial": "assets/aerial/bailey.jpg"
  },
  {
   "id": "spr1002",
   "name": "1002 W Springfield Ave",
   "address": "1002 W Springfield Ave, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1126,
-  "lng": -88.2245,
+  "lat": 40.11285,
+  "lng": -88.22078,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br2": 1250
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry in the basement",
+   "utilitiesIncluded": "Water, trash, sewer and cable; not electric or gas",
+   "parking": "One free spot"
+  },
+  "listingUrl": "https://www.apartments.com/1002-springfield-ave-urbana-il/n7hn8lm",
+  "aerial": "assets/aerial/spr1002.jpg"
  },
  {
   "id": "spr707",
   "name": "707 W Springfield Ave",
   "address": "707 W Springfield Ave, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1126,
-  "lng": -88.2195,
-  "manager": null,
+  "lat": 40.11274,
+  "lng": -88.21626,
+  "manager": "JSJ Property Management",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1500,
    "br2": 1850
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Gas, water, trash and sewer",
+   "parking": "Assigned lot, $65/mo"
+  },
+  "listingUrl": "https://www.apartments.com/707-w-springfield-ave-urbana-il/4tmjqqj/",
+  "aerial": "assets/aerial/spr707.jpg"
  },
  {
   "id": "harvey",
   "name": "208 N Harvey",
   "address": "208 N Harvey St, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1185,
-  "lng": -88.2263,
-  "manager": null,
+  "lat": 40.11367,
+  "lng": -88.22225,
+  "manager": "JSJ Property Management",
   "priceBasis": "perUnit",
   "prices": {
    "br2": 1450,
    "br3": 1845
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "utilitiesIncluded",
+   "parking"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "Cats; ask about dogs",
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Gas, trash, sewer and internet",
+   "parking": "Covered, assigned, $65/mo"
+  },
+  "listingUrl": "https://www.apartments.com/208-n-harvey-st-urbana-il/g0bttqw",
+  "aerial": "assets/aerial/harvey.jpg"
  },
  {
   "id": "ccircle",
   "name": "Campus Circle",
   "address": "1010 W University Ave, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1163,
-  "lng": -88.2246,
-  "manager": null,
+  "lat": 40.11647,
+  "lng": -88.22096,
+  "manager": "Horizon Realty Advisors",
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1769,
    "br2": 1079,
    "br4plus": 929
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym",
+   "pool",
+   "privateBath"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "$250 fee plus $50/mo",
+   "utilitiesIncluded": "Water, trash, sewer and internet",
+   "parking": "Garage, $225/mo",
+   "pool": "Heated"
+  },
+  "listingUrl": "https://www.apartments.com/campus-circle-urbana-il/ss0vss7",
+  "aerial": "assets/aerial/ccircle.jpg"
  },
  {
   "id": "busey",
   "name": "Busey Court",
   "address": "805 W Green St, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1102,
-  "lng": -88.2212,
+  "lat": 40.11055,
+  "lng": -88.21786,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -979,22 +1504,31 @@
   },
   "amenities": [
    "furnished",
+   "pets",
    "inUnitLaundry",
+   "parking",
    "gym"
   ],
   "leaseStart": null,
   "note": "Income requirement waived for UIUC students.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Up to 2, $250 fee plus $25/mo",
+   "parking": "Leased spaces",
+   "gym": "Access to a nearby gym"
+  },
+  "listingUrl": "https://apartments.com/busey-court-urbana-il/m1xs2dk",
+  "aerial": "assets/aerial/busey.jpg"
  },
  {
   "id": "oregon905",
   "name": "905 W Oregon",
   "address": "905 W Oregon St, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1088,
-  "lng": -88.2229,
+  "lat": 40.10695,
+  "lng": -88.21937,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -1002,21 +1536,34 @@
   },
   "amenities": [
    "furnished",
+   "pets",
+   "utilitiesIncluded",
+   "parking",
    "gym"
   ],
   "leaseStart": null,
   "note": "1 to 4 bedrooms, $399 to $1,167. Income requirement waived for UIUC students.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Water, sewer, trash and internet",
+   "parking": "Covered underground, leased",
+   "gym": "Access to a nearby gym"
+  },
+  "listingUrl": "https://www.apartments.com/905-w-oregon-urbana-il/qjrdgqx",
+  "aerial": "assets/aerial/oregon905.jpg"
  },
  {
   "id": "yugourb",
   "name": "Yugo Urbana Illinois",
   "address": "410 N Lincoln Ave, Urbana",
   "neighborhood": "Urbana near campus",
-  "lat": 40.1185,
-  "lng": -88.2195,
+  "lat": 40.11598,
+  "lng": -88.21929,
   "manager": "Yugo",
   "priceBasis": "perPerson",
   "prices": {
@@ -1025,20 +1572,34 @@
    "br4plus": 785,
    "studio": 1359
   },
-  "amenities": [],
+  "amenities": [
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "$200 deposit plus $30/mo, dogs to 70 lb",
+   "utilitiesIncluded": "Gas, water, heat, sewer and internet",
+   "parking": "$69/mo"
+  },
+  "listingUrl": "https://apartments.com/yugo-urbana-illinois-urbana-il/5dhexwm",
+  "aerial": "assets/aerial/yugourb.jpg"
  },
  {
   "id": "elm504",
   "name": "504 W. Elm",
   "address": "504 W Elm St, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.1125,
-  "lng": -88.216,
+  "lat": 40.11156,
+  "lng": -88.21331,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1052,36 +1613,50 @@
   "note": "Most utilities and WiFi included; electric extra.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Gas, water, sewer, trash and internet; not electric"
+  },
+  "listingUrl": "https://www.zillow.com/apartments/urbana-il/504-w.-elm/9SBkCS",
+  "aerial": "assets/aerial/elm504.jpg"
  },
  {
   "id": "wash115",
   "name": "115 Washington",
   "address": "115 W Washington St, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.106,
-  "lng": -88.2095,
-  "manager": null,
+  "lat": 40.10552,
+  "lng": -88.20894,
+  "manager": "JSJ Property Management",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 895
   },
   "amenities": [
-   "utilitiesIncluded"
+   "utilitiesIncluded",
+   "parking"
   ],
   "leaseStart": null,
   "note": "Water, gas and trash included.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "parking": "Free"
+  },
+  "listingUrl": "https://www.padmapper.com/buildings/p1183205/apartments-at-115-w-washington-st-urbana-il-61801",
+  "aerial": "assets/aerial/wash115.jpg"
  },
  {
   "id": "silver",
   "name": "1305 Silver St",
   "address": "1305 Silver St, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.0985,
-  "lng": -88.196,
+  "lat": 40.09142,
+  "lng": -88.19293,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1093,15 +1668,15 @@
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "aerial": "assets/aerial/silver.jpg"
  },
  {
   "id": "vawter",
   "name": "2008 S Vawter St",
   "address": "2008 S Vawter St, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.095,
-  "lng": -88.205,
+  "lat": 40.09301,
+  "lng": -88.19177,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1109,20 +1684,32 @@
    "br3": 1035,
    "br4plus": 1195
   },
-  "amenities": [],
+  "amenities": [
+   "pets",
+   "utilitiesIncluded"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "Cats, $250 fee plus $25/mo",
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Most; electric is extra"
+  },
+  "listingUrl": "https://www.forrent.com/il/urbana/2008-s-vawter-st/43n0h6j",
+  "aerial": "assets/aerial/vawter.jpg"
  },
  {
   "id": "fairlawn",
   "name": "300 E. Fairlawn",
   "address": "300 E Fairlawn Dr, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.095,
-  "lng": -88.2035,
+  "lat": 40.10381,
+  "lng": -88.20491,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1130,6 +1717,7 @@
    "br2": 1584
   },
   "amenities": [
+   "pets",
    "inUnitLaundry",
    "parking"
   ],
@@ -1137,38 +1725,51 @@
   "note": "$75/mo fee covers internet, trash and snow removal.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Up to 2, any breed, $350 fee plus $40/mo",
+   "utilitiesIncluded": "Trash and sewer; $65 to $75/mo fee covers internet",
+   "parking": "Lot $13.50/mo; garages extra"
+  },
+  "listingUrl": "https://www.apartments.com/fairlawn-village-urbana-il/09kcqy1/",
+  "aerial": "assets/aerial/fairlawn.jpg"
  },
  {
   "id": "colorado",
   "name": "1102 E Colorado",
   "address": "1102 E Colorado Ave, Urbana",
   "neighborhood": "Urbana south & east",
-  "lat": 40.092,
-  "lng": -88.192,
+  "lat": 40.09477,
+  "lng": -88.19472,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br2": 995
   },
   "amenities": [
-   "pets",
    "inUnitLaundry"
   ],
   "leaseStart": null,
   "note": "2 to 4 bedrooms, $995 to $1,350. Small dogs and cats.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "The listing contradicts itself; ask the office"
+  },
+  "listingUrl": "https://www.rentler.com/places-for-rent/il/urbana/1102-e-colorado-ave/12317836",
+  "aerial": "assets/aerial/colorado.jpg"
  },
  {
   "id": "forge",
   "name": "The Forge on Lincoln",
   "address": "1321 N Lincoln Ave, Urbana",
   "neighborhood": "North Lincoln Ave",
-  "lat": 40.1305,
-  "lng": -88.2195,
-  "manager": null,
+  "lat": 40.12401,
+  "lng": -88.21955,
+  "manager": "B-HOM Student Living",
   "priceBasis": "perPerson",
   "prices": {
    "br1": 1610,
@@ -1176,21 +1777,34 @@
    "br4plus": 595
   },
   "amenities": [
-   "gym"
+   "furnished",
+   "pets",
+   "inUnitLaundry",
+   "utilitiesIncluded",
+   "parking",
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "$350 fee plus $35/mo, 100 lb limit",
+   "utilitiesIncluded": "Water, sewer, trash and WiFi; not electric",
+   "parking": "Included in rent"
+  },
+  "listingUrl": "https://www.apartments.com/listing/r66bf70/",
+  "aerial": "assets/aerial/forge.jpg"
  },
  {
   "id": "foundry",
   "name": "The Foundry",
   "address": "1601 N Lincoln Ave, Urbana",
   "neighborhood": "North Lincoln Ave",
-  "lat": 40.134,
-  "lng": -88.2195,
+  "lat": 40.12743,
+  "lng": -88.2196,
   "manager": null,
   "priceBasis": "perPerson",
   "prices": {
@@ -1200,23 +1814,31 @@
   },
   "amenities": [
    "furnished",
-   "pool",
-   "gym"
+   "pets",
+   "parking",
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": "Basketball court.",
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats and small animals; ask about dogs",
+   "parking": "Included in rent"
+  },
+  "listingUrl": "https://www.forrent.com/il/urbana/the-foundry/plf7ext",
+  "aerial": "assets/aerial/foundry.jpg"
  },
  {
   "id": "capstone",
   "name": "Capstone Quarters",
   "address": "1901 N Lincoln Ave, Urbana",
   "neighborhood": "North Lincoln Ave",
-  "lat": 40.138,
-  "lng": -88.2195,
-  "manager": null,
+  "lat": 40.13078,
+  "lng": -88.21961,
+  "manager": "Ramshaw Real Estate",
   "priceBasis": "perPerson",
   "prices": {
    "anyPlan": 515
@@ -1224,23 +1846,34 @@
   "amenities": [
    "furnished",
    "inUnitLaundry",
-   "pool",
-   "gym"
+   "parking",
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": "2 to 4 bedrooms, $515 to $660. Movie theater.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Trash, sewer and basic internet only",
+   "parking": "Free lot",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://www.apartments.com/capstone-quarters-urbana-il/wxelksh/",
+  "aerial": "assets/aerial/capstone.jpg"
  },
  {
   "id": "willow1605",
   "name": "1605 N Willow Rd",
   "address": "1605 N Willow Rd, Urbana",
-  "neighborhood": "North Lincoln Ave",
-  "lat": 40.129,
-  "lng": -88.21,
-  "manager": null,
+  "neighborhood": "Northeast Urbana",
+  "lat": 40.12749,
+  "lng": -88.20066,
+  "manager": "CU Property Management",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 850,
@@ -1250,80 +1883,121 @@
    "pets"
   ],
   "leaseStart": null,
-  "note": "Cats OK. Shared washer and dryer.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Cats",
+   "inUnitLaundry": "Sources disagree; ask the office"
+  },
+  "listingUrl": "https://apartments.com/1605-n-willow-rd-urbana-il/bhtdkec",
+  "aerial": "assets/aerial/willow1605.jpg"
  },
  {
   "id": "eastland",
   "name": "Eastland Building B",
   "address": "1905 N Cunningham Ave, Urbana",
-  "neighborhood": "North Lincoln Ave",
-  "lat": 40.138,
-  "lng": -88.199,
-  "manager": null,
+  "neighborhood": "Northeast Urbana",
+  "lat": 40.12958,
+  "lng": -88.19822,
+  "manager": "Ramshaw Real Estate",
   "priceBasis": "perUnit",
   "prices": {
    "br2": 1595
   },
   "amenities": [
+   "pets",
    "inUnitLaundry",
-   "pool",
-   "gym"
+   "parking",
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": null,
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Up to 40 lb, $60/mo",
+   "utilitiesIncluded": "Trash only",
+   "parking": "Free"
+  },
+  "listingUrl": "https://www.apartments.com/eastland-apartments-urbana-il/5y9mhqq/",
+  "aerial": "assets/aerial/eastland.jpg"
  },
  {
   "id": "towncountry",
   "name": "Town & Country Apartments",
   "address": "1032 Kerr Ave E, Urbana",
-  "neighborhood": "North Lincoln Ave",
-  "lat": 40.123,
-  "lng": -88.193,
-  "manager": null,
+  "neighborhood": "Northeast Urbana",
+  "lat": 40.12214,
+  "lng": -88.19568,
+  "manager": "Peak Management",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 917,
    "br2": 981
   },
-  "amenities": [],
+  "amenities": [
+   "pets",
+   "inUnitLaundry",
+   "parking",
+   "pool"
+  ],
   "leaseStart": null,
   "note": null,
   "source": "AF",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "$250 fee plus $25/mo, dogs to 75 lb",
+   "inUnitLaundry": "Listed; shared laundry too",
+   "gym": "Listed as coming soon"
+  },
+  "listingUrl": "https://www.apartments.com/town-country-apartments-urbana-il/g2zhk4y/",
+  "aerial": "assets/aerial/towncountry.jpg"
  },
  {
   "id": "anthony",
   "name": "Anthony Drive",
   "address": "1500 W Anthony Dr, Champaign",
   "neighborhood": "North Champaign",
-  "lat": 40.14,
-  "lng": -88.265,
+  "lat": 40.138,
+  "lng": -88.27,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 760
   },
-  "amenities": [],
+  "amenities": [
+   "pets",
+   "utilitiesIncluded"
+  ],
   "leaseStart": null,
   "note": "Fixed-rate water.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "coordsApprox": true,
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "inUnitLaundry": "Shared laundry on site",
+   "utilitiesIncluded": "Gas and electric up to $180/mo; water at a fixed rate"
+  },
+  "listingUrl": "https://hotpads.com/anthony-drive-by-royse-brinkmeyer-champaign-il-61821-247b9vv/pad"
  },
  {
   "id": "copper",
   "name": "Copper View Apartments",
   "address": "2002 W Bradley Ave, Champaign",
   "neighborhood": "North Champaign",
-  "lat": 40.132,
-  "lng": -88.27,
+  "lat": 40.12752,
+  "lng": -88.28027,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1332,67 +2006,29 @@
   "amenities": [
    "pets",
    "inUnitLaundry",
-   "pool",
-   "gym"
+   "gym",
+   "pool"
   ],
   "leaseStart": null,
   "note": "1 to 3 bedrooms up to $1,595. Dog park.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
- },
- {
-  "id": "legends",
-  "name": "The Legends Apartments",
-  "address": "4422 Nicklaus Dr, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.088,
-  "lng": -88.315,
-  "manager": null,
-  "priceBasis": "perUnit",
-  "prices": {
-   "br1": 1425,
-   "br2": 1725,
-   "br3": 1920
-  },
-  "amenities": [],
-  "leaseStart": null,
-  "note": null,
-  "source": "AF",
-  "seen": "2026-12-09",
-  "coordsApprox": true
- },
- {
-  "id": "landing",
-  "name": "The Landing at Legends",
-  "address": "4503 Legends Dr, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.086,
-  "lng": -88.317,
-  "manager": null,
-  "priceBasis": "perUnit",
-  "prices": {
-   "br1": 1849,
-   "br2": 1934
-  },
-  "amenities": [],
-  "leaseStart": null,
-  "note": null,
-  "source": "AF",
-  "seen": "2026-12-09",
-  "coordsApprox": true
+  "amenitiesNo": [],
+  "amenityInfo": {},
+  "listingUrl": "https://www.zillow.com/apartments/champaign-il/copper-view/5XqrQf/",
+  "aerial": "assets/aerial/copper.jpg"
  },
  {
   "id": "crowwood",
   "name": "Crowwood Pointe",
   "address": "3901 Crowwood Dr, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.085,
-  "lng": -88.295,
+  "neighborhood": "Far west Champaign",
+  "lat": 40.10753,
+  "lng": -88.30991,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
-   "br2": 1340
+   "br2": 1330
   },
   "amenities": [
    "pets",
@@ -1402,35 +2038,52 @@
   "leaseStart": null,
   "note": "Optional garages.",
   "source": "ZUM",
-  "seen": "2026-11-02",
-  "coordsApprox": true
+  "seen": "2026-12-25",
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "inUnitLaundry": "Some units; hookups in others",
+   "parking": "Open parking, optional garage"
+  },
+  "listingUrl": "https://www.apartments.com/crowwood-pointe-champaign-il/wsv52gl/",
+  "aerial": "assets/aerial/crowwood.jpg"
  },
  {
   "id": "westwood",
   "name": "Westwood Village",
   "address": "3303 W Kirby Ave, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.0975,
-  "lng": -88.3,
+  "neighborhood": "Far west Champaign",
+  "lat": 40.09847,
+  "lng": -88.30005,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1015
   },
-  "amenities": [],
+  "amenities": [
+   "inUnitLaundry",
+   "parking"
+  ],
   "leaseStart": null,
   "note": "Duplex.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "Trash only",
+   "parking": "Private driveways"
+  },
+  "listingUrl": "https://www.apartments.com/westwood-village-champaign-il/tef5g8c/",
+  "aerial": "assets/aerial/westwood.jpg"
  },
  {
   "id": "ginger",
   "name": "Ginger Creek",
   "address": "410 Ginger Bend Dr, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.07,
-  "lng": -88.285,
+  "neighborhood": "Far west Champaign",
+  "lat": 40.11275,
+  "lng": -88.29215,
   "manager": "Royse + Brinkmeyer",
   "priceBasis": "perUnit",
   "prices": {
@@ -1438,43 +2091,58 @@
   },
   "amenities": [
    "pets",
-   "inUnitLaundry",
    "parking"
   ],
   "leaseStart": null,
   "note": "1 to 2 bedrooms up to $1,505. Fireplaces.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "pets": "Breed and weight limits may apply",
+   "inUnitLaundry": "Washer and dryer hookups in some units"
+  },
+  "listingUrl": "https://www.apartments.com/ginger-creek-champaign-il/tktcgk8/",
+  "aerial": "assets/aerial/ginger.jpg"
  },
  {
   "id": "willowpond",
   "name": "Willow on the Pond",
   "address": "502 Kenwood Rd, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.1095,
-  "lng": -88.278,
+  "neighborhood": "Far west Champaign",
+  "lat": 40.11199,
+  "lng": -88.286,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "br1": 1500
   },
   "amenities": [
-   "inUnitLaundry"
+   "inUnitLaundry",
+   "pool"
   ],
   "leaseStart": null,
   "note": "1 to 2 bedrooms up to $1,999.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "pets",
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {},
+  "listingUrl": "https://www.apartments.com/willow-on-the-pond-champaign-il/pqznx1t/",
+  "aerial": "assets/aerial/willowpond.jpg"
  },
  {
   "id": "hessel",
   "name": "136 Hessel on the Park",
   "address": "1862 Valley Rd, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.0975,
-  "lng": -88.262,
+  "neighborhood": "South Champaign",
+  "lat": 40.095,
+  "lng": -88.24925,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
@@ -1483,36 +2151,55 @@
   "amenities": [
    "pets",
    "inUnitLaundry",
-   "pool",
+   "parking",
    "gym",
-   "parking"
+   "pool"
   ],
   "leaseStart": null,
   "note": "2BR $1,025 to $1,550.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "utilitiesIncluded"
+  ],
+  "amenityInfo": {
+   "utilitiesIncluded": "$75/mo fee covers water, sewer and trash",
+   "parking": "Free",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://apartments.com/hessel-on-the-park-champaign-il/l9shtee",
+  "aerial": "assets/aerial/hessel.jpg"
  },
  {
   "id": "parker",
   "name": "Parker Glen",
   "address": "2605 J T Coffman Dr, Champaign",
-  "neighborhood": "Southwest Champaign",
-  "lat": 40.102,
-  "lng": -88.293,
+  "neighborhood": "North Champaign",
+  "lat": 40.14739,
+  "lng": -88.24996,
   "manager": null,
   "priceBasis": "perUnit",
   "prices": {
    "anyPlan": 445
   },
   "amenities": [
-   "pets"
+   "pets",
+   "utilitiesIncluded"
   ],
   "leaseStart": null,
   "note": "1 to 3 bedrooms, $445 to $1,370.",
   "source": "ZUM",
   "seen": "2026-11-02",
-  "coordsApprox": true
+  "amenitiesNo": [
+   "inUnitLaundry"
+  ],
+  "amenityInfo": {
+   "pets": "$300 deposit, up to 25 lb",
+   "inUnitLaundry": "Hookups in the unit; shared laundry on site",
+   "utilitiesIncluded": "Water, sewer and trash"
+  },
+  "listingUrl": "https://parkerglen.wodagroup.com/apartments/il/champaign/amenities",
+  "aerial": "assets/aerial/parker.jpg"
  },
  {
   "id": "colbert",
@@ -1528,14 +2215,25 @@
   },
   "amenities": [
    "furnished",
-   "pool",
+   "pets",
+   "inUnitLaundry",
+   "parking",
    "gym",
-   "parking"
+   "pool",
+   "privateBath"
   ],
   "leaseStart": null,
   "note": "Fully furnished, international guarantor accepted.",
   "source": "UL",
   "seen": "2026-12-09",
-  "coordsApprox": true
+  "coordsApprox": true,
+  "amenitiesNo": [],
+  "amenityInfo": {
+   "pets": "Breed limits apply",
+   "utilitiesIncluded": "Internet included; other utilities not stated",
+   "parking": "Free",
+   "gym": "24 hours"
+  },
+  "listingUrl": "https://villagecp.com/faqs/"
  }
 ]

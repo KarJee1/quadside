@@ -71,7 +71,7 @@ const PLANS = [['studio', 'Studio', 1], ['br1', '1BR', 1], ['br2', '2BR', 2], ['
 const BEDS = Object.fromEntries(PLANS.map(p => [p[0], p[2]]));
 const AMEN = [['furnished', 'Furnished'], ['pets', 'Pets allowed'], ['inUnitLaundry', 'In-unit laundry'], ['utilitiesIncluded', 'Utilities included'],
   ['parking', 'Parking'], ['gym', 'Gym'], ['pool', 'Pool'], ['privateBath', 'Private bath per bedroom']];
-const DEF = { q: '', types: [], price: 3000, dist: 5.5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, sort: 'dist' };
+const DEF = { q: '', types: [], price: 3000, dist: 5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, sort: 'dist' };
 const HUES = [18, 205, 265, 160, 330, 45, 120, 230, 290, 0];
 
 let campus, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
@@ -93,7 +93,7 @@ function match(p) {
   if (F.dealOnly && !p.deals.length) return false;
   if (F.savedOnly && !saved.has(p.id)) return false;
   const b = bestPP(p); if (b == null || (b.unk && !F.unk) || b.v > F.price) return false;
-  for (const a of F.amen) if (!p.amenities.includes(a) && !F.unk) return false;
+  for (const a of F.amen) if ((p.amenitiesNo || []).includes(a) || (!p.amenities.includes(a) && !F.unk)) return false;
   return true;
 }
 const seed = id => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -109,11 +109,28 @@ function thumb(p, size = 64) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect width="64" height="64" fill="${bg}"/>${body}<rect x="0" y="56" width="64" height="8" fill="${fg}" opacity=".08"/></svg>`;
 }
 
+/* ---------- Building pictures ----------
+   Best available, in order: a photo we have permission to use (p.photo), Google Street View when config.js has a key,
+   the public-domain aerial of the block, then the drawn icon. A picture that fails to load steps down to the next. */
+const inline = window.QUADSIDE_DATA, asset = path => inline ? inline.files?.[path] || '' : path;
+function pictures(p) {
+  const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, out = [];
+  if (p.photo?.url) out.push({ src: p.photo.url, alt: `${p.name}`, credit: p.photo.credit || '' });
+  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', IL')}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Street View' });
+  if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
+  return out;
+}
+function picHTML(p, i = 0) {
+  const x = pictures(p)[i]; if (!x) return thumb(p);
+  return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}<span class="credit">${esc(x.credit)}</span>`;
+}
+document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); }, true);
+
 /* ---------- Filters (pills + popover) ---------- */
 const PILLS = [
   ['types', () => F.types.length ? PLANS.filter(p => F.types.includes(p[0])).map(p => p[1]).join(' · ') : 'Floor plan', () => F.types.length],
   ['price', () => F.price < 3000 ? 'Under ' + money(F.price) : 'Price', () => F.price < 3000],
-  ['dist', () => F.dist < 5.5 ? `Within ${F.dist} mi` : 'Distance', () => F.dist < 5.5],
+  ['dist', () => F.dist < 5 ? `Within ${F.dist} mi` : 'Distance', () => F.dist < 5],
   ['hoods', () => F.hoods.length ? F.hoods[0] + (F.hoods.length > 1 ? ' +' + (F.hoods.length - 1) : '') : 'Neighborhood', () => F.hoods.length],
   ['lease', () => [F.lease === 'perPerson' ? 'By the bed' : F.lease === 'perUnit' ? 'Whole unit' : '', F.f27 ? 'Fall 2027' : ''].filter(Boolean).join(' · ') || 'Lease', () => F.lease || F.f27],
   ['amen', () => F.amen.length ? `Amenities · ${F.amen.length}` : 'Amenities', () => F.amen.length],
@@ -132,7 +149,7 @@ function popBody(k) {
   const foot = `<div class="foot"><button type="button" class="btn link" data-reset="${k}">Clear</button><button type="button" class="btn" data-close>Done</button></div>`;
   if (k === 'types') return `<h3>Floor plan</h3><div class="chips">${chipHTML(PLANS, v => F.types.includes(v), 't')}</div><p class="hint">Prices on each listing highlight the plans you pick.</p>${foot}`;
   if (k === 'price') return `<h3>Max rent per person</h3><div class="rangeout"><b id="pOut"></b><span class="hint" style="margin:0">a month</span></div><input type="range" id="price" min="400" max="3000" step="25" value="${F.price}" aria-label="Max rent per person"><p class="hint">Whole-unit rent is split evenly by bedrooms so every listing compares fairly.</p>${foot}`;
-  if (k === 'dist') return `<h3>Distance to the ${esc(campus.center.label)}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5.5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance from the center of the Quad.</p>${foot}`;
+  if (k === 'dist') return `<h3>Distance to the ${esc(campus.center.label)}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance from the center of the Quad.</p>${foot}`;
   if (k === 'hoods') return `<h3>Neighborhood</h3><div class="chips">${chipHTML(campus.neighborhoods.map(h => [h, h]), v => F.hoods.includes(v), 'h')}</div>${foot}`;
   if (k === 'lease') return `<h3>Lease</h3><div class="chips">${chipHTML([['perPerson', 'By the bed'], ['perUnit', 'Whole unit']], v => F.lease === v, 'l')}</div><p class="hint">By the bed: your own lease and rent, roommates assigned or chosen. Whole unit: one lease for the group.</p><label class="ck" style="margin-top:8px"><input type="checkbox" data-c="f27" ${F.f27 ? 'checked' : ''}> Confirmed leasing for Fall 2027</label>${foot}`;
   if (k === 'amen') return `<h3>Must have</h3>${AMEN.map(([a, l]) => `<label class="ck"><input type="checkbox" data-a="${a}" ${F.amen.includes(a) ? 'checked' : ''}> ${l}</label>`).join('')}${foot}`;
@@ -140,7 +157,7 @@ function popBody(k) {
 }
 function syncOuts() {
   if ($('pOut')) $('pOut').textContent = F.price >= 3000 ? 'Any price' : money(F.price);
-  if ($('dOut')) { $('dOut').textContent = F.dist >= 5.5 ? 'Any distance' : F.dist + ' mi'; $('dWalk').textContent = F.dist >= 5.5 ? '' : `about ${Math.round(F.dist * 25)} min walk`; }
+  if ($('dOut')) { $('dOut').textContent = F.dist >= 5 ? 'Any distance' : F.dist + ' mi'; $('dWalk').textContent = F.dist >= 5 ? '' : `about ${Math.round(F.dist * 25)} min walk`; }
 }
 function openPop(k, btn) {
   closeAllMenus();
@@ -182,7 +199,7 @@ function rowHTML(p) {
     ...AMEN.filter(([k]) => p.amenities.includes(k)).slice(0, 3).map(a => `<span class="badge">${a[1]}</span>`),
     age > STALE ? `<span class="badge stale">Price seen ${age} days ago</span>` : ''].join('');
   return `<article class="row${hot === p.id ? ' hot' : ''}" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}">
-   <div class="thumb">${thumb(p)}</div>
+   <div class="thumb">${picHTML(p)}</div>
    <div><h3>${esc(p.name)}<span>${p.d.toFixed(1)} mi · ${p.walk} min walk</span></h3>
    <div class="where">${esc(p.neighborhood)}${p.manager ? ' · ' + esc(p.manager) : ''}${b && p.priceBasis === 'perUnit' && F.types.some(t => BEDS[t] > 1) ? ` · from ${money(b.v)}/person split` : ''}</div>
    <div class="ladder">${rungs(p)}</div><div class="badges">${badges}</div></div></article>`;
@@ -212,6 +229,16 @@ $('sort').addEventListener('change', e => { F.sort = e.target.value; apply(); })
 for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (location.hash.slice(1) !== 'apartments' && id === 'q') location.hash = 'apartments'; apply(); });
 
 /* ---------- Detail panel ---------- */
+const NOT = { furnished: 'Unfurnished', pets: 'No pets', inUnitLaundry: 'No in-unit laundry', utilitiesIncluded: 'Utilities not included', parking: 'No on-site parking', gym: 'No gym', pool: 'No pool', privateBath: 'Shared bathrooms' };
+function amenHTML(p) {
+  const no = p.amenitiesNo || [], info = p.amenityInfo || {}, quiet = [];
+  const rows = AMEN.map(([k, l]) => {
+    const st = p.amenities.includes(k) ? 'y' : no.includes(k) ? 'x' : info[k] ? 'q' : null;
+    if (!st) { quiet.push(l.toLowerCase()); return ''; }
+    return `<li class="${st}">${st === 'q' ? '<span class="vh">Unclear: </span>' : ''}<b>${st === 'x' ? NOT[k] : l}</b>${info[k] ? `<small>${esc(info[k])}</small>` : ''}</li>`;
+  }).join('');
+  return `${rows ? `<ul class="amen">${rows}</ul>` : ''}${quiet.length ? `<p class="quiet">Not mentioned by the listing: ${quiet.join(', ')}.</p>` : ''}`;
+}
 function openDetail(id) {
   const p = P.find(x => x.id === id); if (!p) return; selected = id;
   const s = SRC[p.source] || { name: 'Source', url: '#' }, age = ageDays(p.seen);
@@ -221,14 +248,14 @@ function openDetail(id) {
   }).join('') + (p.prices.anyPlan != null ? `<tr><td>Any plan</td><td class="n">${money(p.prices.anyPlan)}</td><td class="s">${p.priceBasis === 'perPerson' ? 'per person' : 'a month'}</td></tr>` : '');
   const d = $('detail');
   d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><button type="button" class="heart" id="dSave" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></div>
-   <div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div>
+   <div class="heroes"><div class="hero pic">${picHTML(p)}</div><div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div></div>
    <h2>${esc(p.name)}</h2><div class="where" style="font-size:15px;margin-top:4px">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div>
    <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> to the ${esc(campus.center.label)}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
    ${p.deals.map(x => `<div class="dealbox">${esc(x.text)}</div>`).join('')}
    <table class="ptable"><thead><tr><th>Floor plan</th><th style="text-align:right">From</th><th style="text-align:right">Basis</th></tr></thead><tbody>${rows}</tbody></table>
-   <ul class="amen">${AMEN.map(([k, l]) => `<li class="${p.amenities.includes(k) ? 'y' : 'n'}">${l}</li>`).join('')}</ul>
+   ${amenHTML(p)}
    ${p.note ? `<p style="margin:0 0 18px">${esc(p.note)}</p>` : ''}
-   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ✓ means the source lists it; ? means the source doesn't say. Confirm prices with the leasing office.</div>`;
+   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div>`;
   d.hidden = false; d.scrollTop = 0;
   drawMini(p); drawMap();
 }
@@ -242,30 +269,77 @@ $('detail').addEventListener('click', e => {
 const msvg = $('msvg'), mapEl = $('map');
 function proj(W, H, v) { const ppm = Math.min(W, H) / 2 / v.r, kx = Math.cos(v.lat * Math.PI / 180) * 69.17;
   return { ppm, X: lng => W / 2 + (lng - v.lng) * kx * ppm, Y: lat => H / 2 - (lat - v.lat) * 69 * ppm, inv: (x, y) => ({ lng: v.lng + (x - W / 2) / (kx * ppm), lat: v.lat - (y - H / 2) / (69 * ppm) }) }; }
-function baseLayer(W, H, v, labels = true) {
-  const { ppm, X, Y } = proj(W, H, v), m = campus.map || {}; let s = `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
-  for (const a of m.areas || []) s += `<rect x="${X(a.lng[0])}" y="${Y(a.lat[1])}" width="${X(a.lng[1]) - X(a.lng[0])}" height="${Y(a.lat[0]) - Y(a.lat[1])}" rx="${Math.min(14, ppm * 0.03)}" fill="var(--${a.kind})"/>`;
-  const C = campus.center;
-  const roads = (m.roads || []).filter(r => !r.minor || v.r < 1.4);
-  const seg = r => r.lat != null ? [X(r.from), Y(r.lat), X(r.to), Y(r.lat)] : [X(r.lng), Y(r.from), X(r.lng), Y(r.to)];
-  const wid = r => (r.major ? 7 : r.minor ? 3.5 : 5) * Math.max(0.7, Math.min(1.4, 1.2 / Math.sqrt(v.r)));
-  for (const r of roads) { const [a, b, c, d] = seg(r); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--roadline)" stroke-width="${wid(r) + 2}" stroke-linecap="round"/>`; }
-  for (const r of roads) { const [a, b, c, d] = seg(r); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--road)" stroke-width="${wid(r)}" stroke-linecap="round"/>`; }
-  for (const rr of [0.5, 1, 2, 3, 5]) { if (rr * ppm < 30 || rr > v.r * 2.2) continue; s += `<circle cx="${X(C.lng)}" cy="${Y(C.lat)}" r="${rr * ppm}" fill="none" stroke="var(--acc)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 5"/><text x="${X(C.lng) + rr * ppm * 0.707 + 4}" y="${Y(C.lat) - rr * ppm * 0.707 - 4}" font-size="11" font-weight="700" fill="var(--acc)" opacity=".8">${rr} mi</text>`; }
+let STREETS = null, basemap = store.get('basemap', 'map');
+// Real street lines from the US Census. Each street is {n, k, pts:[[lat,lng],…], box}.
+function setStreets(j) {
+  STREETS = []; if (!j) return;
+  for (const [k, w] of [['local', 0], ['art', 1], ['major', 2]]) for (const [n, lines] of j[k] || []) for (const pts of lines) {
+    const la = pts.map(p => p[0]), ln = pts.map(p => p[1]);
+    STREETS.push({ n: n.replace(/^[NSEW] /, ''), k: w, pts, box: [Math.min(...la), Math.min(...ln), Math.max(...la), Math.max(...ln)] });
+  }
+}
+function baseLayer(W, H, v, labels = true, sat = false) {
+  const { ppm, X, Y, inv } = proj(W, H, v), m = campus.map || {}, C = campus.center; let s = sat ? '' : `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
+  const halo = sat ? 'fill="#fff" paint-order="stroke" stroke="#000" stroke-opacity=".7" stroke-width="3.5"' : 'fill="var(--mute)" paint-order="stroke" stroke="var(--land)" stroke-width="3"';
+  if (!sat) for (const a of m.areas || []) s += `<rect x="${X(a.lng[0])}" y="${Y(a.lat[1])}" width="${X(a.lng[1]) - X(a.lng[0])}" height="${Y(a.lat[0]) - Y(a.lat[1])}" rx="${Math.min(14, ppm * 0.03)}" fill="var(--${a.kind})"/>`;
+  const nw = inv(0, 0), se = inv(W, H), vis = (STREETS || []).filter(r => (r.k || v.r < 1.4) && r.box[0] < nw.lat && r.box[2] > se.lat && r.box[1] < se.lng && r.box[3] > nw.lng);
+  const wid = [3.5, 5, 7].map(w => w * Math.max(0.55, Math.min(1.5, 1.15 / Math.sqrt(v.r))));
+  if (!sat) {
+    const d = ['', '', '']; for (const r of vis) d[r.k] += 'M' + r.pts.map(p => X(p[1]).toFixed(1) + ' ' + Y(p[0]).toFixed(1)).join('L');
+    const line = (k, c, w) => d[k] ? `<path d="${d[k]}" fill="none" stroke="var(--${c})" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+    s += [0, 1, 2].map(k => line(k, 'roadline', wid[k] + 2)).join('') + [0, 1, 2].map(k => line(k, 'road', wid[k])).join('');
+  }
+  const ink = sat ? '#fff' : 'var(--acc)';
+  for (const rr of [0.5, 1, 2, 3, 5]) { if (rr * ppm < 30 || rr > v.r * 2.2) continue; s += `<circle cx="${X(C.lng)}" cy="${Y(C.lat)}" r="${rr * ppm}" fill="none" stroke="${ink}" stroke-opacity="${sat ? .7 : .35}" stroke-width="1.2" stroke-dasharray="3 5"/><text x="${X(C.lng) + rr * ppm * 0.707 + 4}" y="${Y(C.lat) - rr * ppm * 0.707 - 4}" font-size="11" font-weight="700" ${sat ? halo : 'fill="var(--acc)" opacity=".8"'}>${rr} mi</text>`; }
   if (labels) {
-    for (const r of roads) { if (!r.label || (r.minor && v.r > 1)) continue; const [a, b, c, d] = seg(r);
-      if (r.lat != null) { const x = Math.max(a, 8) + 10, y = b - wid(r) / 2 - 4; if (y > 10 && y < H - 4 && x < Math.min(c, W) - 60) s += `<text x="${x}" y="${y}" font-size="11" fill="var(--mute)" font-weight="600">${esc(r.label)}</text>`; }
-      else { const x = a + wid(r) / 2 + 4, y = Math.max(d, 0) + 70; if (x > 4 && x < W - 30 && y < Math.min(b, H) - 10) s += `<text x="${x}" y="${y}" font-size="11" fill="var(--mute)" font-weight="600" transform="rotate(90 ${x} ${y})">${esc(r.label)}</text>`; } }
-    for (const t of m.places || []) { if (t.minR && v.r < t.minR) continue; const x = X(t.lng), y = Y(t.lat); if (x > 30 && x < W - 30 && y > 20 && y < H - 20) s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${t.big ? 15 : 12}" font-weight="800" letter-spacing=".12em" fill="var(--mute)" opacity=".55">${esc(t.label)}</text>`; }
+    // One label per street name, on its longest visible straight piece, skipping any that would overlap.
+    const best = {}, boxes = [];
+    for (const r of vis) { if (!r.n || (!r.k && v.r > 0.55) || (r.k === 1 && v.r > 2.6)) continue;
+      for (let i = 1; i < r.pts.length; i++) {
+        let x1 = X(r.pts[i - 1][1]), y1 = Y(r.pts[i - 1][0]), x2 = X(r.pts[i][1]), y2 = Y(r.pts[i][0]);
+        const cl = (x, a, b) => Math.max(a, Math.min(b, x)); if (Math.max(x1, x2) < 20 || Math.min(x1, x2) > W - 20 || Math.max(y1, y2) < 20 || Math.min(y1, y2) > H - 20) continue;
+        const t = Math.abs(x2 - x1) > Math.abs(y2 - y1) ? [cl(x1, 20, W - 20), cl(x2, 20, W - 20)].map(x => (x - x1) / (x2 - x1)) : [cl(y1, 20, H - 20), cl(y2, 20, H - 20)].map(y => (y - y1) / (y2 - y1));
+        const q = t.map(u => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u]), len = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
+        if (!best[r.n] || len > best[r.n].len) best[r.n] = { len, k: r.k, x: (q[0][0] + q[1][0]) / 2, y: (q[0][1] + q[1][1]) / 2, a: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI };
+      } }
+    for (const [n, b] of Object.entries(best).sort((p, q) => q[1].k - p[1].k || q[1].len - p[1].len)) {
+      const w = n.length * 6.2, a = b.a > 90 ? b.a - 180 : b.a < -90 ? b.a + 180 : b.a; if (b.len < Math.min(w * .6, 45) || b.x < 14 || b.x > W - 14 || b.y < 14 || b.y > H - 14) continue;
+      const c = Math.abs(Math.cos(a * Math.PI / 180)), z = Math.abs(Math.sin(a * Math.PI / 180)), hw = (w * c + 12 * z) / 2 + 6, hh = (w * z + 12 * c) / 2 + 6, bx = [b.x - hw, b.y - hh, b.x + hw, b.y + hh];
+      if (boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) continue; boxes.push(bx);
+      s += `<text x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" dy=".35em" text-anchor="middle" font-size="11" font-weight="600" ${halo} transform="rotate(${a.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)})">${esc(n)}</text>`;
+    }
+    for (const t of m.places || []) { if (t.minR && v.r < t.minR) continue; const x = X(t.lng), y = Y(t.lat); if (x > 30 && x < W - 30 && y > 20 && y < H - 20) s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${t.big ? 15 : 12}" font-weight="800" letter-spacing=".12em" ${sat ? halo : 'fill="var(--mute)" opacity=".55"'}>${esc(t.label)}</text>`; }
   }
   const qx = X(C.lng), qy = Y(C.lat), qr = Math.max(6, ppm * 0.03);
-  s += `<circle cx="${qx}" cy="${qy}" r="${qr}" fill="var(--quad)" stroke="var(--bg)" stroke-width="2"/>${labels ? `<text x="${qx}" y="${qy + qr + 15}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4">${esc(C.label)}</text>` : ''}`;
+  s += `<circle cx="${qx}" cy="${qy}" r="${sat ? 6 : qr}" fill="${sat ? '#fff' : 'var(--quad)'}" stroke="${sat ? '#000' : 'var(--bg)'}" stroke-width="2"/>${labels ? `<text x="${qx}" y="${qy + (sat ? 6 : qr) + 15}" text-anchor="middle" font-size="12" font-weight="800" ${sat ? halo : 'fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4"'}>${esc(C.label)}</text>` : ''}`;
   return { s, X, Y, ppm };
 }
+/* Satellite: bundled USGS images under the pins, plus sharper live tiles from USGS outside the campus image when zoomed in. */
+const satEl = $('sat'), satCache = new Map(), sat = () => basemap === 'sat' && !!campus.map?.satellite;
+function satPic(key, src) { let i = satCache.get(key); if (!i) { i = new Image(); i.alt = ''; i.draggable = false; i.onerror = () => { i.style.visibility = 'hidden'; }; i.src = src; satCache.set(key, i); satEl.append(i); } return i; }
+function drawSat(W, H, v) {
+  satEl.hidden = !sat(); if (satEl.hidden) return;
+  const c = campus.map.satellite, { X, Y, inv } = proj(W, H, v), keep = new Set();
+  const put = (key, src, n, w, s, e, z) => { const i = satPic(key, src), x = X(w), y = Y(n); keep.add(key); i.hidden = false; i.style.cssText += `;left:${x}px;top:${y}px;width:${X(e) - x + .6}px;height:${Y(s) - y + .6}px;z-index:${z}`; };
+  for (const g of c.images) if (g.z < 15 || v.r < 3) put(g.src, asset(g.src), g.n, g.w, g.s, g.e, g.z);
+  if (c.tiles && !inline && v.r < 1.7) {
+    const z = c.maxZoom, N = 2 ** z, tx = l => (l + 180) / 360 * N, ty = a => (1 - Math.asinh(Math.tan(a * Math.PI / 180)) / Math.PI) / 2 * N, ln = x => x / N * 360 - 180, la = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N))) * 180 / Math.PI;
+    const a = inv(0, 0), b = inv(W, H), hi = c.images.find(g => g.z >= z);
+    for (let x = Math.floor(tx(a.lng)); x <= tx(b.lng); x++) for (let y = Math.floor(ty(a.lat)); y <= ty(b.lat); y++) {
+      const n = la(y), s = la(y + 1), w = ln(x), e = ln(x + 1); if (hi && n <= hi.n && s >= hi.s && w >= hi.w && e <= hi.e) continue;
+      put(`${x}/${y}`, c.tiles.replace('{z}', z).replace('{x}', x).replace('{y}', y), n, w, s, e, 15);
+    }
+  }
+  for (const [k, i] of satCache) if (!keep.has(k)) { i.hidden = true; if (satCache.size > 250 && k.includes('/') && !k.includes('.')) { i.remove(); satCache.delete(k); } }
+}
+function setBasemap(b) { basemap = b; store.set('basemap', b); document.querySelectorAll('[data-base]').forEach(x => x.setAttribute('aria-pressed', x.dataset.base === b)); mapEl.classList.toggle('sat', sat()); $('mapnote').textContent = sat() ? campus.map.satellite.credit : 'Streets: US Census · rings at ½, 1, 2, 3 and 5 mi from the ' + campus.center.label; drawMap(); }
+document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => setBasemap(b.dataset.base)));
+// Dragging and zooming redraw at most once per frame.
+let frame = 0; const queueMap = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; drawMap(); }); };
 function drawMap() {
   if (!campus) return;
   const W = msvg.clientWidth, H = msvg.clientHeight; if (!W || !H) return;
-  const { s: base, X, Y } = baseLayer(W, H, view); let s = base;
+  drawSat(W, H, view); const { s: base, X, Y } = baseLayer(W, H, view, true, sat()); let s = base;
   const on = new Set(shown.map(p => p.id)), tags = view.r <= 1.6;
   for (const p of P) if (!on.has(p.id)) { const x = X(p.lng), y = Y(p.lat); if (x > -5 && y > -5 && x < W + 5 && y < H + 5) s += `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--mute)" opacity=".35"/>`; }
   const pri = p => (p.id === selected || p.id === hot ? -2 : 0) + (p.deals.some(d => d.kind !== 'flag') ? -1 : 0);
@@ -297,20 +371,35 @@ const mapRO = new ResizeObserver(drawMap); mapRO.observe(msvg);
 const unpress = () => document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', false));
 const setZoom = name => { view = { lat: campus.center.lat, lng: campus.center.lng, r: name === 'all' ? 5.3 : 0.9 }; document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === name)); drawMap(); };
 document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => setZoom(b.dataset.z)));
-const zoomBy = f => { view.r = Math.max(0.2, Math.min(7, view.r * f)); unpress(); drawMap(); };
+const clampR = r => Math.max(0.12, Math.min(7, r));
+const zoomBy = f => { view.r = clampR(view.r * f); unpress(); drawMap(); };
+// Zoom about a point on screen so the spot under the cursor (or fingers) stays put.
+function zoomAt(cx, cy, f) {
+  const b = msvg.getBoundingClientRect(), x = cx - b.left, y = cy - b.top, before = proj(b.width, b.height, view).inv(x, y);
+  view.r = clampR(view.r * f); const after = proj(b.width, b.height, view).inv(x, y);
+  view.lat += before.lat - after.lat; view.lng += before.lng - after.lng; unpress(); queueMap();
+}
 $('zin').addEventListener('click', () => zoomBy(1 / 1.5)); $('zout').addEventListener('click', () => zoomBy(1.5));
-mapEl.addEventListener('wheel', e => { e.preventDefault(); const rect = msvg.getBoundingClientRect(), W = rect.width, H = rect.height, x = e.clientX - rect.left, y = e.clientY - rect.top;
-  const before = proj(W, H, view).inv(x, y); view.r = Math.max(0.2, Math.min(7, view.r * Math.exp(e.deltaY * 0.0015))); const after = proj(W, H, view).inv(x, y);
-  view.lat += before.lat - after.lat; view.lng += before.lng - after.lng; unpress(); drawMap(); }, { passive: false });
-let drag = null;
-mapEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id }; mapEl.setPointerCapture(e.pointerId); });
-mapEl.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; mapEl.classList.add('drag'); }
+// Trackpad scrolls send many small steps, pinches smaller ones still (with ctrlKey set), mouse wheels a few big ones.
+mapEl.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+  zoomAt(e.clientX, e.clientY, Math.exp(Math.max(-90, Math.min(90, d * (e.ctrlKey ? 3 : 1))) * 0.005)); }, { passive: false });
+let drag = null, pinch = 0; const fingers = new Map();
+const span = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+// Stop the browser from starting a text or image selection while the map is dragged.
+mapEl.addEventListener('mousedown', e => { if (e.target.closest('button')) return; e.preventDefault(); const a = document.activeElement; if (a && a !== document.body) a.blur(); });
+mapEl.addEventListener('selectstart', e => e.preventDefault()); mapEl.addEventListener('dragstart', e => e.preventDefault());
+mapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.button > 0) return; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); mapEl.setPointerCapture(e.pointerId);
+  if (fingers.size === 2) { drag = null; pinch = span().d; return; }
+  drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id }; });
+mapEl.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (fingers.size === 2) { const s = span(); zoomAt(s.x, s.y, pinch / s.d); pinch = s.d; return; }
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; mapEl.classList.add('drag'); }
   if (!drag.moved) return; const { ppm } = proj(msvg.clientWidth, msvg.clientHeight, view), kx = Math.cos(view.lat * Math.PI / 180) * 69.17;
-  view.lng = drag.lng - dx / (kx * ppm); view.lat = drag.lat + dy / (69 * ppm); drawMap(); });
-mapEl.addEventListener('pointerup', () => {
+  view.lng = drag.lng - dx / (kx * ppm); view.lat = drag.lat + dy / (69 * ppm); unpress(); queueMap(); });
+mapEl.addEventListener('pointerup', e => { fingers.delete(e.pointerId);
   if (drag && !drag.moved && drag.id) { const id = drag.id; if (matchMedia('(max-width:860px)').matches) toggleMap(false); openDetail(id); document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); }
   drag = null; mapEl.classList.remove('drag'); });
-mapEl.addEventListener('pointercancel', () => { drag = null; mapEl.classList.remove('drag'); });
+mapEl.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); drag = null; mapEl.classList.remove('drag'); });
 mapEl.addEventListener('mousemove', e => { if (drag) return; const id = e.target.closest('.tagpin')?.dataset.id || null; if (id !== hot) { hot = id; drawMap();
   document.querySelectorAll('.row.hot').forEach(r => r.classList.remove('hot')); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.classList.add('hot'); } });
 function toggleMap(force) { const sp = $('split'), on = force ?? !sp.classList.contains('showmap'); sp.classList.toggle('showmap', on); $('mobtog').textContent = on ? 'Show list' : 'Show map'; if (on) requestAnimationFrame(drawMap); }
@@ -461,17 +550,17 @@ window.addEventListener('hashchange', route);
 route();
 
 /* ---------- Data ---------- */
-const inline = window.QUADSIDE_DATA;
 const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
   : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
-  const [L, D, S] = await Promise.all(['listings', 'deals', 'sources'].map(f => getJSON(`data/${id}/${f}.json`)));
+  const [L, D, S, streets] = await Promise.all(['listings', 'deals', 'sources', 'streets'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (f === 'streets') return null; throw e; })));
+  setStreets(streets);
   SRC = S; DEALS = D;
   P = L.map(p => { const d = miles(campus.center, p); return { ...p, d, walk: Math.round(d * 25), bike: Math.max(1, Math.round(d * 7.5)), deals: D.filter(x => x.listing === p.id) }; })
-       .filter(p => p.d <= (campus.radiusMiles || 5) + 0.5);
+       .filter(p => p.d <= (campus.radiusMiles || 5));
   $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
   F = Object.assign({}, DEF, store.get('filters', {})); $('q').value = $('q2').value = F.q;
-  setZoom('campus'); drawPills(); drawDeals(); render(); buildHome(); syncMenus(); initRoommates();
+  setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); buildHome(); syncMenus(); initRoommates();
 }
 getJSON('data/campuses.json').then(list => {
   $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';

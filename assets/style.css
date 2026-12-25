@@ -257,3 +257,29 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 .thumb{background:var(--soft)}
 .split.nomap .row h3 span{font-family:Inter,system-ui,sans-serif;font-size:13px}
 .split.nomap .thumb{padding-top:14px}
+
+/* Satellite layer, building pictures, amenity details */
+.map,.map *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.satl{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#20261d}
+.satl img{position:absolute;max-width:none;pointer-events:none}
+.mapview.base{top:auto;bottom:40px}
+.thumb,.hero.pic{position:relative;overflow:hidden}
+.thumb img,.hero.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.spot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 2px #fff}
+.credit{position:absolute;left:0;bottom:0;padding:3px 8px;font-size:11px;line-height:1.4;color:#fff;background:rgba(0,0,0,.6)}
+.thumb .credit{display:none}.thumb .spot{width:10px;height:10px;margin:-5px;border-width:2px;box-shadow:0 0 0 1.5px #fff}
+.row{grid-template-columns:96px minmax(0,1fr)}.thumb{width:96px;height:96px;border-radius:4px}
+.split.nomap .thumb{height:190px;padding-top:0}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amen{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 18px}
+.amen li{position:relative;padding-left:22px;line-height:1.35}
+.amen li b{font-weight:600}.amen li small{display:block;font-size:13px;color:var(--mute)}
+.amen li::before{position:absolute;left:0;top:0;font-weight:700}
+.amen li.y::before{content:"✓"}.amen li.x::before{content:"✕"}.amen li.q::before{content:"~"}
+.amen li.x,.amen li.x::before{color:var(--mute)}
+.quiet{margin:-4px 0 18px;font-size:13px;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:600px){.heroes{grid-template-columns:1fr}.row{grid-template-columns:76px minmax(0,1fr)}.thumb{width:76px;height:76px}.mapview.base{bottom:84px}}
+.hero.pic,.heroes .hero{height:210px;border-radius:4px}
+@media (max-width:600px){.heroes .hero:not(.pic){height:150px;margin-top:-6px}}
+.hero.pic svg{width:100%;height:100%}

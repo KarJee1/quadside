@@ -3,7 +3,9 @@
 import { readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
 const campuses = JSON.parse(read('data/campuses.json')), data = { campuses };
-for (const c of campuses) data[c.id] = Object.fromEntries(['listings', 'deals', 'sources'].map(f => [f, JSON.parse(read(`data/${c.id}/${f}.json`))]));
+for (const c of campuses) data[c.id] = Object.fromEntries(['listings', 'deals', 'sources', 'streets'].map(f => [f, JSON.parse(read(`data/${c.id}/${f}.json`))]));
+const files = [...campuses.flatMap(c => (c.map?.satellite?.images || []).map(i => i.src)), ...campuses.flatMap(c => data[c.id].listings.map(p => p.aerial).filter(Boolean))];
+data.files = Object.fromEntries(files.map(f => [f, 'data:image/jpeg;base64,' + readFileSync(new URL(f, root)).toString('base64')]));
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 let html = read('index.html')
   .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)

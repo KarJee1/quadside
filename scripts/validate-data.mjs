@@ -1,6 +1,6 @@
 // Checks every campus data file: required fields, sane prices, distance limit, sources, and stale prices.
 // Usage: node scripts/validate-data.mjs [--max-age-days 45]
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const maxAge = Number(process.argv[process.argv.indexOf('--max-age-days') + 1]) || 45;
 const read = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
 const miles = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r,
@@ -22,7 +22,10 @@ for (const c of read('data/campuses.json')) {
     for (const [k, v] of Object.entries(p.prices || {})) { if (!PLAN.has(k)) err(`${at}: unknown plan ${k}`); if (!(v >= 200 && v <= 10000)) err(`${at}: implausible price ${k}=${v}`); }
     if (!Object.keys(p.prices || {}).length) err(`${at}: no prices`);
     for (const a of p.amenities || []) if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`);
-    const d = miles(c.center, p); if (d > c.radiusMiles + 0.5) err(`${at}: ${d.toFixed(1)} mi from center, beyond ${c.radiusMiles} mi`);
+    for (const a of p.amenitiesNo || []) { if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`); if ((p.amenities || []).includes(a)) err(`${at}: ${a} is both yes and no`); }
+    for (const a of Object.keys(p.amenityInfo || {})) if (!AMEN.has(a)) err(`${at}: unknown amenityInfo ${a}`);
+    if (p.aerial && !existsSync(new URL('../' + p.aerial, import.meta.url))) err(`${at}: missing ${p.aerial}`);
+    const d = miles(c.center, p); if (d > c.radiusMiles) err(`${at}: ${d.toFixed(1)} mi from center, beyond ${c.radiusMiles} mi`);
     const age = Math.round((today - new Date(p.seen + 'T12:00:00')) / 864e5); if (age > maxAge) { stale++; console.warn(`STALE ${at}: price seen ${age} days ago`); }
   }
   for (const d of D) { if (!ids.has(d.listing)) err(`${c.id} deal: unknown listing ${d.listing}`); if (!S[d.source]) err(`${c.id} deal: unknown source ${d.source}`);

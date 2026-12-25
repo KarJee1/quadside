@@ -33,22 +33,28 @@ All listings live in `data/<campus>/`:
 
 | File | What it holds |
 |---|---|
-| `listings.json` | One object per property: address, neighborhood, approximate coordinates, manager, `priceBasis` (`perPerson` for by-the-bed leasing, `perUnit` for whole units), `prices` by plan (`studio`, `br1`, `br2`, `br3`, `br4plus`, or `anyPlan` when the source gives one starting price), `amenities`, `source` and `seen` date |
+| `listings.json` | One object per property: address, neighborhood, coordinates (US Census geocoder), manager, `priceBasis` (`perPerson` for by-the-bed leasing, `perUnit` for whole units), `prices` by plan (`studio`, `br1`, `br2`, `br3`, `br4plus`, or `anyPlan` when the source gives one starting price), `amenities` (confirmed yes), `amenitiesNo` (confirmed no), `amenityInfo` (fees and limits), `listingUrl` (page the amenities came from), `aerial` or `photo` picture, `source` and `seen` date |
 | `deals.json` | Specials: listing id, text, kind (`price`, `free`, `fee`, `flag`), source, seen date |
 | `sources.json` | Where data came from, with the date it was checked |
 
 When you change a price, update its `seen` date too. Run `node scripts/validate-data.mjs` before pushing; CI runs it on every push.
 
-Amenities a source does not mention are left out and treated as unknown, not as "no". Coordinates are hand-placed approximations (within about a tenth of a mile).
+Amenities a source does not mention are left out and treated as unknown, not as "no". `utilitiesIncluded` means water, heat or electricity is covered, not just trash and internet. Coordinates come from the [US Census geocoder](https://geocoding.geo.census.gov/) and can be off by a building or two; `coordsApprox` marks the two it could not match.
+
+`streets.json` holds street lines from Census TIGERweb. `assets/sat/` and `assets/aerial/` hold USDA/USGS imagery. All are public domain.
+
+## Building pictures
+
+Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, only for pictures you have permission to use), Google Street View if `googleMapsKey` is set in `config.js`, the aerial crop, then a drawn icon. Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static API, and set a daily quota, because Google bills above its free allowance.
 
 ## Add a campus
 
-1. Add an entry to `data/campuses.json` (center point, radius, neighborhoods, student email domains, map reference lines).
-2. Create `data/<id>/listings.json`, `deals.json`, `sources.json`.
+1. Add an entry to `data/campuses.json` (center point, radius, neighborhoods, student email domains, place labels, satellite images).
+2. Create `data/<id>/listings.json`, `deals.json`, `sources.json` and optionally `streets.json`.
 3. Extend `public.is_student()` and the sign-up hook in `supabase/schema.sql` with the new email domain.
 
 ## Known gaps
 
-- Coverage is what public listing sites showed on 9 Dec 2026: about 70 properties. Houses, sublets and small private landlords are not yet included.
+- Coverage is what public listing sites showed on 9 Dec 2026: 69 properties. Houses, sublets and small private landlords are not yet included.
 - Bathroom counts, lease lengths and many amenities are often missing from sources.
 - "Rent special advertised" deals come from a listing site's specials filter without details.
