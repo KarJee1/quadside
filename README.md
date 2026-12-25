@@ -41,6 +41,8 @@ When you change a price, update its `seen` date too. Run `node scripts/validate-
 
 Amenities a source does not mention are left out and treated as unknown, not as "no". `utilitiesIncluded` means water, heat or electricity is covered, not just trash and internet. Coordinates come from the [US Census geocoder](https://geocoding.geo.census.gov/) and can be off by a building or two; `coordsApprox` marks the two it could not match.
 
+`places.json` lists campus buildings people can measure distances from (locations © OpenStreetMap contributors, ODbL). Address lookup on the live site calls OpenStreetMap's public Nominatim service, only when someone submits a search; if traffic grows, switch to a paid geocoder, since that service is for light use.
+
 `streets.json` holds street lines from Census TIGERweb. `assets/sat/` and `assets/aerial/` hold USDA/USGS imagery. All are public domain.
 
 ## Building pictures
@@ -50,7 +52,7 @@ Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, 
 ## Add a campus
 
 1. Add an entry to `data/campuses.json` (center point, radius, neighborhoods, student email domains, place labels, satellite images).
-2. Create `data/<id>/listings.json`, `deals.json`, `sources.json` and optionally `streets.json`.
+2. Create `data/<id>/listings.json`, `deals.json`, `sources.json` and optionally `streets.json` and `places.json`.
 3. Extend `public.is_student()` and the sign-up hook in `supabase/schema.sql` with the new email domain.
 
 ## Known gaps

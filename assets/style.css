@@ -283,3 +283,17 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 .hero.pic,.heroes .hero{height:210px;border-radius:4px}
 @media (max-width:600px){.heroes .hero:not(.pic){height:150px;margin-top:-6px}}
 .hero.pic svg{width:100%;height:100%}
+
+/* Movable distance point */
+.origin{cursor:grab}.map.drag .origin{cursor:grabbing}.map.picking,.map.picking *{cursor:crosshair}.map.picking .origin{pointer-events:none}
+.tlink{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--mute);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.tlink:hover{color:var(--ink);text-decoration-color:currentColor}.tlink b{font-weight:600;color:var(--ink)}
+#fromBtn{margin-top:4px;padding:4px 0}
+.pickbar{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:8px 8px 8px 18px;border-radius:999px;box-shadow:var(--shadow)}
+.pickbar[hidden]{display:none}.pickbar button{border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font:inherit;padding:6px 14px;cursor:pointer}
+.ffind{display:flex;gap:8px;margin:0 0 8px}.ffind input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px;padding:0 16px;outline:0}.ffind input:focus{border-color:var(--ink);background:var(--bg)}
+.flist{max-height:260px;overflow-y:auto;margin:0 -8px}
+.fopt{display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer}.fopt:hover,.fopt:focus-visible{background:var(--soft)}
+.fopt b{display:block;font-size:15px;font-weight:500}.fopt small{display:block;font-size:12px;color:var(--mute)}
+.pop .btn:disabled{opacity:.4;cursor:default}
+input[type=search]::-webkit-search-cancel-button{appearance:none;-webkit-appearance:none}

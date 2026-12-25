@@ -1,0 +1,179 @@
+[
+ {
+  "name": "ECE Building",
+  "lat": 40.11493,
+  "lng": -88.22806,
+  "aka": "Electrical and Computer Engineering, ECEB"
+ },
+ {
+  "name": "Siebel Center for Computer Science",
+  "lat": 40.11402,
+  "lng": -88.22443,
+  "aka": "CS"
+ },
+ {
+  "name": "Siebel Center for Design",
+  "lat": 40.10272,
+  "lng": -88.23258,
+  "aka": "SCD"
+ },
+ {
+  "name": "Grainger Engineering Library",
+  "lat": 40.11247,
+  "lng": -88.22686
+ },
+ {
+  "name": "Campus Instructional Facility",
+  "lat": 40.11252,
+  "lng": -88.22828,
+  "aka": "CIF"
+ },
+ {
+  "name": "Lu Mechanical Engineering Building",
+  "lat": 40.11108,
+  "lng": -88.22509,
+  "aka": "MechSE, MEB, Sidney Lu"
+ },
+ {
+  "name": "Everitt Laboratory",
+  "lat": 40.11097,
+  "lng": -88.22826,
+  "aka": "Bioengineering"
+ },
+ {
+  "name": "Loomis Laboratory",
+  "lat": 40.11109,
+  "lng": -88.22323,
+  "aka": "Physics"
+ },
+ {
+  "name": "Illini Union",
+  "lat": 40.10939,
+  "lng": -88.22722
+ },
+ {
+  "name": "Altgeld Hall",
+  "lat": 40.10933,
+  "lng": -88.22833,
+  "aka": "Math"
+ },
+ {
+  "name": "Noyes Laboratory",
+  "lat": 40.1084,
+  "lng": -88.22609,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Roger Adams Laboratory",
+  "lat": 40.10748,
+  "lng": -88.2246,
+  "aka": "RAL, Chemistry"
+ },
+ {
+  "name": "Lincoln Hall",
+  "lat": 40.10657,
+  "lng": -88.22817,
+  "aka": "LAS"
+ },
+ {
+  "name": "Foellinger Auditorium",
+  "lat": 40.10596,
+  "lng": -88.22718
+ },
+ {
+  "name": "Main Library",
+  "lat": 40.10468,
+  "lng": -88.22899
+ },
+ {
+  "name": "Business Instructional Facility",
+  "lat": 40.10359,
+  "lng": -88.23061,
+  "aka": "BIF, Gies"
+ },
+ {
+  "name": "Wohlers Hall",
+  "lat": 40.10357,
+  "lng": -88.22974,
+  "aka": "Gies Business"
+ },
+ {
+  "name": "Temple Buell Hall",
+  "lat": 40.10209,
+  "lng": -88.22793,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Huff Hall",
+  "lat": 40.10345,
+  "lng": -88.23276,
+  "aka": "Kinesiology"
+ },
+ {
+  "name": "Armory",
+  "lat": 40.10476,
+  "lng": -88.23195,
+  "aka": "ROTC"
+ },
+ {
+  "name": "Krannert Center for the Performing Arts",
+  "lat": 40.10802,
+  "lng": -88.22254
+ },
+ {
+  "name": "ARC gym",
+  "lat": 40.10064,
+  "lng": -88.23605,
+  "aka": "Activities and Recreation Center"
+ },
+ {
+  "name": "CRCE gym",
+  "lat": 40.10476,
+  "lng": -88.22197,
+  "aka": "Campus Recreation Center East"
+ },
+ {
+  "name": "Ikenberry Commons",
+  "lat": 40.1023,
+  "lng": -88.23603,
+  "aka": "Ike dorms, dining"
+ },
+ {
+  "name": "McKinley Health Center",
+  "lat": 40.10274,
+  "lng": -88.21993
+ },
+ {
+  "name": "Memorial Stadium",
+  "lat": 40.09929,
+  "lng": -88.23596,
+  "aka": "Football"
+ },
+ {
+  "name": "State Farm Center",
+  "lat": 40.09629,
+  "lng": -88.2359,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Research Park",
+  "lat": 40.08948,
+  "lng": -88.23663
+ },
+ {
+  "name": "Illinois Terminal",
+  "lat": 40.11584,
+  "lng": -88.24113,
+  "aka": "Amtrak train, bus, MTD"
+ },
+ {
+  "name": "Carle Foundation Hospital",
+  "lat": 40.11711,
+  "lng": -88.21605
+ },
+ {
+  "name": "Parkland College",
+  "lat": 40.13369,
+  "lng": -88.29093
+ }
+]

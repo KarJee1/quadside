@@ -75,6 +75,9 @@ const DEF = { q: '', types: [], price: 3000, dist: 5, hoods: [], lease: '', f27:
 const HUES = [18, 205, 265, 160, 330, 45, 120, 230, 290, 0];
 
 let campus, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
+/* The point distances are measured from: the campus center unless the visitor moves it. Kept in this browser only. */
+let origin = null, PLACES = [], picking = false;
+const from = () => origin || campus.center, fromName = () => origin ? origin.label : 'the ' + campus.center.label;
 let view = { lat: 0, lng: 0, r: 0.9 };
 
 const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / BEDS[k] : p.prices[k]);
@@ -86,7 +89,7 @@ function bestPP(p) {
 }
 function match(p) {
   if (F.q) { const s = [p.name, p.address, p.manager, p.neighborhood].join(' ').toLowerCase(); if (!F.q.toLowerCase().split(/\s+/).every(w => s.includes(w))) return false; }
-  if (p.d > F.dist) return false;
+  if (F.dist < 5 && p.d > F.dist) return false;
   if (F.hoods.length && !F.hoods.includes(p.neighborhood)) return false;
   if (F.lease && p.priceBasis !== F.lease) return false;
   if (F.f27 && p.leaseStart !== '2027-08') return false;
@@ -149,7 +152,8 @@ function popBody(k) {
   const foot = `<div class="foot"><button type="button" class="btn link" data-reset="${k}">Clear</button><button type="button" class="btn" data-close>Done</button></div>`;
   if (k === 'types') return `<h3>Floor plan</h3><div class="chips">${chipHTML(PLANS, v => F.types.includes(v), 't')}</div><p class="hint">Prices on each listing highlight the plans you pick.</p>${foot}`;
   if (k === 'price') return `<h3>Max rent per person</h3><div class="rangeout"><b id="pOut"></b><span class="hint" style="margin:0">a month</span></div><input type="range" id="price" min="400" max="3000" step="25" value="${F.price}" aria-label="Max rent per person"><p class="hint">Whole-unit rent is split evenly by bedrooms so every listing compares fairly.</p>${foot}`;
-  if (k === 'dist') return `<h3>Distance to the ${esc(campus.center.label)}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance from the center of the Quad.</p>${foot}`;
+  if (k === 'dist') return `<h3>Distance from ${esc(fromName())}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance. <button type="button" class="tlink" data-from>Measure from somewhere else</button></p>${foot}`;
+  if (k === 'from') return fromBody();
   if (k === 'hoods') return `<h3>Neighborhood</h3><div class="chips">${chipHTML(campus.neighborhoods.map(h => [h, h]), v => F.hoods.includes(v), 'h')}</div>${foot}`;
   if (k === 'lease') return `<h3>Lease</h3><div class="chips">${chipHTML([['perPerson', 'By the bed'], ['perUnit', 'Whole unit']], v => F.lease === v, 'l')}</div><p class="hint">By the bed: your own lease and rent, roommates assigned or chosen. Whole unit: one lease for the group.</p><label class="ck" style="margin-top:8px"><input type="checkbox" data-c="f27" ${F.f27 ? 'checked' : ''}> Confirmed leasing for Fall 2027</label>${foot}`;
   if (k === 'amen') return `<h3>Must have</h3>${AMEN.map(([a, l]) => `<label class="ck"><input type="checkbox" data-a="${a}" ${F.amen.includes(a) ? 'checked' : ''}> ${l}</label>`).join('')}${foot}`;
@@ -176,6 +180,8 @@ $('pills').addEventListener('click', e => {
 $('pop').addEventListener('click', e => {
   e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.close != null) return closePop();
+  if (b.dataset.from != null) { const at = $('pop').getBoundingClientRect(); popKey = null; return openPop('from', { getBoundingClientRect: () => ({ bottom: at.top - 8, left: at.left }) }); }
+  if (popKey === 'from') return fromClick(b);
   if (b.dataset.reset) { const k = b.dataset.reset; if (k === 'lease') { F.lease = ''; F.f27 = false; } else if (k === 'more') F.unk = false; else F[k] = Array.isArray(DEF[k]) ? [] : DEF[k]; }
   else if (b.dataset.t) F.types = tog(F.types, b.dataset.t); else if (b.dataset.h) F.hoods = tog(F.hoods, b.dataset.h); else if (b.dataset.l) F.lease = F.lease === b.dataset.l ? '' : b.dataset.l; else return;
   $('pop').innerHTML = popBody(popKey); syncOuts(); apply();
@@ -183,7 +189,56 @@ $('pop').addEventListener('click', e => {
 $('pop').addEventListener('input', e => { const t = e.target; if (t.id === 'price') F.price = +t.value; else if (t.id === 'dist') F.dist = +t.value; else return; syncOuts(); apply(); });
 $('pop').addEventListener('change', e => { const t = e.target; if (t.dataset.a) F.amen = tog(F.amen, t.dataset.a); else if (t.dataset.c) F[t.dataset.c] = t.checked; else return; apply(); });
 document.addEventListener('click', () => { if (popKey) closePop(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (popKey) closePop(); else if (selected) closeDetail(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (picking) setPicking(false); else if (popKey) closePop(); else if (selected) closeDetail(); } });
+
+/* ---------- Distance point ---------- */
+const measure = () => { for (const p of P) { p.d = miles(from(), p); p.walk = Math.round(p.d * 25); p.bike = Math.max(1, Math.round(p.d * 7.5)); } };
+function setOrigin(o) {
+  origin = o; store.set('origin.' + campus.id, o); measure(); showFrom(); render(); drawDeals();
+  if (selected) { const top = $('detail').scrollTop; openDetail(selected); $('detail').scrollTop = top; }
+}
+function showFrom() { $('fromBtn').innerHTML = `Distances from <b>${esc(fromName())}</b>`; if (campus) noteMap(); }
+// Bring the point into view, without moving the map when it is already visible.
+function showPoint() { const W = msvg.clientWidth, H = msvg.clientHeight; if (!W || !H) return; const { X, Y } = proj(W, H, view), x = X(from().lng), y = Y(from().lat); if (x < 60 || y < 60 || x > W - 60 || y > H - 60) { view.lat = from().lat; view.lng = from().lng; unpress(); drawMap(); } }
+function setPicking(on) { picking = on; mapEl.classList.toggle('picking', on); $('pickbar').hidden = !on; }
+const canLookUp = !inline;
+function fromList(q) {
+  const w = q.toLowerCase().split(/\s+/).filter(Boolean), hit = t => w.every(x => t.toLowerCase().includes(x));
+  const a = PLACES.filter(x => hit(x.name + ' ' + (x.aka || ''))).map(x => [x.name, x.aka || 'Campus', x]);
+  const b = w.length ? P.filter(p => hit(p.name + ' ' + p.address)).map(p => [p.name, p.address, p]) : [];
+  const all = [...a, ...b].slice(0, w.length ? 12 : 40); fromHits = all;
+  return all.map(([n, sub], i) => `<button type="button" class="fopt" data-hit="${i}"><b>${esc(n)}</b><small>${esc(sub)}</small></button>`).join('')
+    || `<p class="hint">${canLookUp ? 'No match by name. Press Enter to look it up as an address.' : 'No match by name. Address lookup only works on the hosted site, so in this preview pick the spot on the map.'}</p>`;
+}
+let fromHits = [];
+function fromBody() {
+  return `<h3>Measure distances from</h3><form id="fromForm" class="ffind"><input type="search" id="fromQ" autocomplete="off" placeholder="${canLookUp ? 'Building, apartment or address' : 'Building or apartment'}" aria-label="Find a place to measure from">${canLookUp ? '<button type="submit" class="btn sm">Find</button>' : ''}</form>
+   <div class="flist" id="fromHits">${fromList('')}</div>
+   <p class="hint" id="fromMsg" role="status">${canLookUp ? 'Addresses are looked up with OpenStreetMap. Your point is only saved in this browser.' : 'Your point is only saved in this browser.'}</p>
+   <div class="foot"><button type="button" class="btn link" data-home ${origin ? '' : 'disabled'}>Back to the ${esc(campus.center.label)}</button><button type="button" class="btn" data-pick>Pick on map</button></div>`;
+}
+function fromClick(b) {
+  if (b.dataset.home != null) { closePop(); setOrigin(null); return showPoint(); }
+  if (b.dataset.pick != null) { closePop(); if ($('split').classList.contains('nomap')) setMapHidden(false); if (matchMedia('(max-width:860px)').matches) toggleMap(true); return setPicking(true); }
+  if (b.dataset.hit) { const [n, , o] = fromHits[+b.dataset.hit]; closePop(); setOrigin({ lat: o.lat, lng: o.lng, label: n }); showPoint(); }
+}
+$('fromBtn').addEventListener('click', e => { e.stopPropagation(); openPop('from', e.currentTarget); });
+$('pickbar').addEventListener('click', e => { if (e.target.closest('button')) setPicking(false); });
+$('pop').addEventListener('input', e => { if (e.target.id === 'fromQ') $('fromHits').innerHTML = fromList(e.target.value); });
+$('pop').addEventListener('submit', async e => {
+  e.preventDefault(); const q = $('fromQ').value.trim(), msg = $('fromMsg'); if (!q) return;
+  if (fromHits.length === 1 || !canLookUp) { if (fromHits.length) $('fromHits').querySelector('button').click(); return; }
+  msg.textContent = 'Looking that up…';
+  try {
+    const c = campus.center, dy = .15, dx = .2;
+    const j = await (await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&bounded=1&viewbox=' + [c.lng - dx, c.lat + dy, c.lng + dx, c.lat - dy].join(',') + '&q=' + encodeURIComponent(q))).json();
+    if (!$('fromQ')) return;
+    const seen = new Set(); fromHits = j.map(x => { const a = x.display_name.split(', '), n = /^\d+$/.test(a[0]) ? a[0] + ' ' + a[1] : a[0]; return [n, a.slice(/^\d+$/.test(a[0]) ? 2 : 1, 5).join(', '), { lat: +x.lat, lng: +x.lon }]; }).filter(h => { const k = h[0] + h[1]; return !seen.has(k) && seen.add(k); });
+    if (!fromHits.length) { msg.textContent = 'Nothing found near campus. Try adding the city, or pick the spot on the map.'; return; }
+    msg.textContent = 'Choose the right one. Results © OpenStreetMap contributors.';
+    $('fromHits').innerHTML = fromHits.map(([n, sub], i) => `<button type="button" class="fopt" data-hit="${i}"><b>${esc(n)}</b><small>${esc(sub)}</small></button>`).join('');
+  } catch (err) { if ($('fromMsg')) msg.textContent = 'Address lookup is not responding. Pick the spot on the map instead.'; }
+});
 
 /* ---------- List ---------- */
 function rungs(p) {
@@ -250,7 +305,7 @@ function openDetail(id) {
   d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><button type="button" class="heart" id="dSave" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></div>
    <div class="heroes"><div class="hero pic">${picHTML(p)}</div><div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div></div>
    <h2>${esc(p.name)}</h2><div class="where" style="font-size:15px;margin-top:4px">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div>
-   <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> to the ${esc(campus.center.label)}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
+   <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> from ${esc(fromName())}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
    ${p.deals.map(x => `<div class="dealbox">${esc(x.text)}</div>`).join('')}
    <table class="ptable"><thead><tr><th>Floor plan</th><th style="text-align:right">From</th><th style="text-align:right">Basis</th></tr></thead><tbody>${rows}</tbody></table>
    ${amenHTML(p)}
@@ -279,7 +334,7 @@ function setStreets(j) {
   }
 }
 function baseLayer(W, H, v, labels = true, sat = false) {
-  const { ppm, X, Y, inv } = proj(W, H, v), m = campus.map || {}, C = campus.center; let s = sat ? '' : `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
+  const { ppm, X, Y, inv } = proj(W, H, v), m = campus.map || {}, C = from(), Q = campus.center; let s = sat ? '' : `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
   const halo = sat ? 'fill="#fff" paint-order="stroke" stroke="#000" stroke-opacity=".7" stroke-width="3.5"' : 'fill="var(--mute)" paint-order="stroke" stroke="var(--land)" stroke-width="3"';
   if (!sat) for (const a of m.areas || []) s += `<rect x="${X(a.lng[0])}" y="${Y(a.lat[1])}" width="${X(a.lng[1]) - X(a.lng[0])}" height="${Y(a.lat[0]) - Y(a.lat[1])}" rx="${Math.min(14, ppm * 0.03)}" fill="var(--${a.kind})"/>`;
   const nw = inv(0, 0), se = inv(W, H), vis = (STREETS || []).filter(r => (r.k || v.r < 1.4) && r.box[0] < nw.lat && r.box[2] > se.lat && r.box[1] < se.lng && r.box[3] > nw.lng);
@@ -310,8 +365,10 @@ function baseLayer(W, H, v, labels = true, sat = false) {
     }
     for (const t of m.places || []) { if (t.minR && v.r < t.minR) continue; const x = X(t.lng), y = Y(t.lat); if (x > 30 && x < W - 30 && y > 20 && y < H - 20) s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${t.big ? 15 : 12}" font-weight="800" letter-spacing=".12em" ${sat ? halo : 'fill="var(--mute)" opacity=".55"'}>${esc(t.label)}</text>`; }
   }
-  const qx = X(C.lng), qy = Y(C.lat), qr = Math.max(6, ppm * 0.03);
-  s += `<circle cx="${qx}" cy="${qy}" r="${sat ? 6 : qr}" fill="${sat ? '#fff' : 'var(--quad)'}" stroke="${sat ? '#000' : 'var(--bg)'}" stroke-width="2"/>${labels ? `<text x="${qx}" y="${qy + (sat ? 6 : qr) + 15}" text-anchor="middle" font-size="12" font-weight="800" ${sat ? halo : 'fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4"'}>${esc(C.label)}</text>` : ''}`;
+  // The campus center: a dot when distances start there, just its name once the point has moved.
+  const qx = X(Q.lng), qy = Y(Q.lat), qr = sat ? 6 : Math.max(6, ppm * 0.03), qt = origin ? 4 : qr + 15;
+  if (!origin) s += `<circle cx="${qx}" cy="${qy}" r="${qr}" fill="${sat ? '#fff' : 'var(--quad)'}" stroke="${sat ? '#000' : 'var(--bg)'}" stroke-width="2"/>`;
+  if (labels) s += `<text x="${qx}" y="${qy + qt}" text-anchor="middle" font-size="12" font-weight="800" ${sat ? halo : 'fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4"'}>${esc(Q.label)}</text>`;
   return { s, X, Y, ppm };
 }
 /* Satellite: bundled USGS images under the pins, plus sharper live tiles from USGS outside the campus image when zoomed in. */
@@ -332,7 +389,8 @@ function drawSat(W, H, v) {
   }
   for (const [k, i] of satCache) if (!keep.has(k)) { i.hidden = true; if (satCache.size > 250 && k.includes('/') && !k.includes('.')) { i.remove(); satCache.delete(k); } }
 }
-function setBasemap(b) { basemap = b; store.set('basemap', b); document.querySelectorAll('[data-base]').forEach(x => x.setAttribute('aria-pressed', x.dataset.base === b)); mapEl.classList.toggle('sat', sat()); $('mapnote').textContent = sat() ? campus.map.satellite.credit : 'Streets: US Census · rings at ½, 1, 2, 3 and 5 mi from the ' + campus.center.label; drawMap(); }
+function setBasemap(b) { basemap = b; store.set('basemap', b); document.querySelectorAll('[data-base]').forEach(x => x.setAttribute('aria-pressed', x.dataset.base === b)); mapEl.classList.toggle('sat', sat()); noteMap(); drawMap(); }
+const noteMap = () => { $('mapnote').textContent = (sat() ? campus.map.satellite.credit : 'Streets: US Census') + ' · drag the target to measure from anywhere'; };
 document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => setBasemap(b.dataset.base)));
 // Dragging and zooming redraw at most once per frame.
 let frame = 0; const queueMap = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; drawMap(); }); };
@@ -359,13 +417,16 @@ function drawMap() {
     dots.push(`<circle class="tagpin" data-id="${esc(p.id)}" cx="${x}" cy="${y}" r="${act ? 8 : 6}" fill="${act || deal ? 'var(--ink)' : 'var(--card)'}" stroke="${act || deal ? 'var(--bg)' : 'var(--ink)'}" stroke-width="2"><title>${esc(p.name)}</title></circle>`);
   }
   s += dots.join('') + pins.reverse().join('');
+  // Drawn last so it can always be grabbed.
+  const ox = X(from().lng), oy = Y(from().lat);
+  s += `<g class="origin"><title>Distances are measured from ${esc(fromName())}. Drag to move.</title><circle cx="${ox}" cy="${oy}" r="22" fill="transparent"/><circle cx="${ox}" cy="${oy}" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${ox}" cy="${oy}" r="5" fill="var(--ink)"/>${origin ? `<text x="${ox}" y="${oy + 29}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(origin.label === 'your point' ? 'Your point' : origin.label)}</text>` : ''}</g>`;
   msvg.innerHTML = s;
 }
 function drawMini(p) {
-  const el = $('mini'); const W = el.clientWidth || 400, H = el.clientHeight || 150, C = campus.center;
+  const el = $('mini'); const W = el.clientWidth || 400, H = el.clientHeight || 150, C = from();
   const v = { lat: (p.lat + C.lat) / 2, lng: (p.lng + C.lng) / 2, r: Math.max(0.35, p.d * 0.75) };
   const { s, X, Y } = baseLayer(W, H, v, true);
-  el.innerHTML = s + `<line x1="${X(C.lng)}" y1="${Y(C.lat)}" x2="${X(p.lng)}" y2="${Y(p.lat)}" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="9" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
+  el.innerHTML = s + (origin ? `<circle cx="${X(C.lng)}" cy="${Y(C.lat)}" r="6" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>` : '') + `<line x1="${X(C.lng)}" y1="${Y(C.lat)}" x2="${X(p.lng)}" y2="${Y(p.lat)}" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="9" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
 }
 const mapRO = new ResizeObserver(drawMap); mapRO.observe(msvg);
 const unpress = () => document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', false));
@@ -389,17 +450,21 @@ const span = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypo
 mapEl.addEventListener('mousedown', e => { if (e.target.closest('button')) return; e.preventDefault(); const a = document.activeElement; if (a && a !== document.body) a.blur(); });
 mapEl.addEventListener('selectstart', e => e.preventDefault()); mapEl.addEventListener('dragstart', e => e.preventDefault());
 mapEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.button > 0) return; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); mapEl.setPointerCapture(e.pointerId);
-  if (fingers.size === 2) { drag = null; pinch = span().d; return; }
-  drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id }; });
+  if (fingers.size === 2) { if (drag?.point && drag.moved) setOrigin(origin); drag = null; pinch = span().d; return; }
+  drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id, point: !!e.target.closest('.origin'), at: from() }; });
 mapEl.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (fingers.size === 2) { const s = span(); zoomAt(s.x, s.y, pinch / s.d); pinch = s.d; return; }
   if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; mapEl.classList.add('drag'); }
-  if (!drag.moved) return; const { ppm } = proj(msvg.clientWidth, msvg.clientHeight, view), kx = Math.cos(view.lat * Math.PI / 180) * 69.17;
+  if (!drag.moved) return;
+  if (drag.point) { const b = proj(msvg.clientWidth, msvg.clientHeight, view); origin = { ...b.inv(b.X(drag.at.lng) + dx, b.Y(drag.at.lat) + dy), label: 'your point' }; return queueMap(); }
+  const { ppm } = proj(msvg.clientWidth, msvg.clientHeight, view), kx = Math.cos(view.lat * Math.PI / 180) * 69.17;
   view.lng = drag.lng - dx / (kx * ppm); view.lat = drag.lat + dy / (69 * ppm); unpress(); queueMap(); });
 mapEl.addEventListener('pointerup', e => { fingers.delete(e.pointerId);
+  if (drag && drag.point && drag.moved) setOrigin(origin);
+  else if (drag && !drag.moved && picking) { const b = msvg.getBoundingClientRect(); setPicking(false); setOrigin({ ...proj(b.width, b.height, view).inv(e.clientX - b.left, e.clientY - b.top), label: 'your point' }); drag = null; }
   if (drag && !drag.moved && drag.id) { const id = drag.id; if (matchMedia('(max-width:860px)').matches) toggleMap(false); openDetail(id); document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); }
   drag = null; mapEl.classList.remove('drag'); });
-mapEl.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); drag = null; mapEl.classList.remove('drag'); });
+mapEl.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); if (drag?.point && drag.moved) setOrigin(drag.at === campus.center ? null : drag.at); drag = null; mapEl.classList.remove('drag'); });
 mapEl.addEventListener('mousemove', e => { if (drag) return; const id = e.target.closest('.tagpin')?.dataset.id || null; if (id !== hot) { hot = id; drawMap();
   document.querySelectorAll('.row.hot').forEach(r => r.classList.remove('hot')); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.classList.add('hot'); } });
 function toggleMap(force) { const sp = $('split'), on = force ?? !sp.classList.contains('showmap'); sp.classList.toggle('showmap', on); $('mobtog').textContent = on ? 'Show list' : 'Show map'; if (on) requestAnimationFrame(drawMap); }
@@ -415,7 +480,7 @@ function drawDeals() {
   const names = Object.keys(groups).sort((a, b) => a.startsWith('Independent') - b.startsWith('Independent') || groups[b].length - groups[a].length || a.localeCompare(b));
   $('dealList').innerHTML = names.length ? names.map(g => `<div class="dgroup"><h3>${esc(g)}</h3><div class="cnt">${groups[g].length} ${groups[g].length === 1 ? 'deal' : 'deals'}</div>${groups[g].sort((a, b) => (a[0].kind === 'flag') - (b[0].kind === 'flag')).map(([d, p]) => {
     const age = ageDays(d.seen);
-    return `<button type="button" class="ditem" data-go="${esc(p.id)}"><b>${esc(p.name)}</b><span class="meta">${p.d.toFixed(1)} mi · ${esc(p.neighborhood)} · seen ${ageText(age)}${age > STALE ? ' (check)' : ''}</span><br><span class="dt${d.kind === 'flag' ? ' flag' : ''}">${esc(d.text)}</span></button>`; }).join('')}</div>`).join('')
+    return `<button type="button" class="ditem" data-go="${esc(p.id)}"><b>${esc(p.name)}</b><span class="meta">${p.d.toFixed(1)} mi from ${esc(fromName())} · ${esc(p.neighborhood)} · seen ${ageText(age)}${age > STALE ? ' (check)' : ''}</span><br><span class="dt${d.kind === 'flag' ? ' flag' : ''}">${esc(d.text)}</span></button>`; }).join('')}</div>`).join('')
     : '<div class="empty">No deals of this kind right now.</div>';
 }
 $('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if (k) { dealKind = k; drawDeals(); } });
@@ -553,14 +618,14 @@ route();
 const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
   : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
-  const [L, D, S, streets] = await Promise.all(['listings', 'deals', 'sources', 'streets'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (f === 'streets') return null; throw e; })));
-  setStreets(streets);
+  const [L, D, S, streets, places] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (f === 'streets' || f === 'places') return null; throw e; })));
+  setStreets(streets); PLACES = places || [];
+  const o = store.get('origin.' + id, null); origin = o && Number.isFinite(o.lat) && Number.isFinite(o.lng) && o.label ? o : null; setPicking(false);
   SRC = S; DEALS = D;
-  P = L.map(p => { const d = miles(campus.center, p); return { ...p, d, walk: Math.round(d * 25), bike: Math.max(1, Math.round(d * 7.5)), deals: D.filter(x => x.listing === p.id) }; })
-       .filter(p => p.d <= (campus.radiusMiles || 5));
+  P = L.filter(p => miles(campus.center, p) <= (campus.radiusMiles || 5)).map(p => ({ ...p, deals: D.filter(x => x.listing === p.id) })); measure(); showFrom();
   $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
-  F = Object.assign({}, DEF, store.get('filters', {})); $('q').value = $('q2').value = F.q;
-  setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); buildHome(); syncMenus(); initRoommates();
+  F = Object.assign({}, DEF, store.get('filters', {})); F.dist = Math.min(5, F.dist); F.hoods = F.hoods.filter(h => campus.neighborhoods.includes(h)); $('q').value = $('q2').value = F.q;
+  setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates();
 }
 getJSON('data/campuses.json').then(list => {
   $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';
