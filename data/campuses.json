@@ -23,26 +23,238 @@
    "Southwest Champaign",
    "Savoy"
   ],
-  "mapLines": [
-   {
-    "type": "v",
-    "lng": -88.2291,
-    "label": "Wright St",
-    "left": "Champaign",
-    "right": "Urbana"
-   },
-   {
-    "type": "h",
-    "lat": 40.1102,
-    "label": "Green St"
-   },
-   {
-    "type": "h",
-    "lat": 40.1163,
-    "label": "University Ave",
-    "campusOnly": true
-   }
-  ],
-  "city": "Urbana-Champaign"
+  "city": "Urbana-Champaign",
+  "map": {
+   "areas": [
+    {
+     "kind": "campus",
+     "lat": [
+      40.0985,
+      40.1165
+     ],
+     "lng": [
+      -88.2312,
+      -88.216
+     ]
+    },
+    {
+     "kind": "quadarea",
+     "lat": [
+      40.1056,
+      40.1084
+     ],
+     "lng": [
+      -88.2284,
+      -88.2262
+     ]
+    }
+   ],
+   "roads": [
+    {
+     "label": "I-74",
+     "lat": 40.144,
+     "from": -88.345,
+     "to": -88.16,
+     "major": true
+    },
+    {
+     "label": "Bradley Ave",
+     "lat": 40.13,
+     "from": -88.315,
+     "to": -88.232
+    },
+    {
+     "label": "University Ave",
+     "lat": 40.1163,
+     "from": -88.335,
+     "to": -88.17,
+     "major": true
+    },
+    {
+     "label": "Springfield Ave",
+     "lat": 40.1126,
+     "from": -88.325,
+     "to": -88.195
+    },
+    {
+     "label": "Green St",
+     "lat": 40.1102,
+     "from": -88.252,
+     "to": -88.2
+    },
+    {
+     "label": "John St",
+     "lat": 40.1088,
+     "from": -88.25,
+     "to": -88.229,
+     "minor": true
+    },
+    {
+     "label": "Daniel St",
+     "lat": 40.1075,
+     "from": -88.25,
+     "to": -88.229,
+     "minor": true
+    },
+    {
+     "label": "Chalmers St",
+     "lat": 40.1061,
+     "from": -88.246,
+     "to": -88.229,
+     "minor": true
+    },
+    {
+     "label": "Armory Ave",
+     "lat": 40.1047,
+     "from": -88.246,
+     "to": -88.215,
+     "minor": true
+    },
+    {
+     "label": "Healey St",
+     "lat": 40.1114,
+     "from": -88.252,
+     "to": -88.229,
+     "minor": true
+    },
+    {
+     "label": "Kirby Ave \u00b7 Florida Ave",
+     "lat": 40.095,
+     "from": -88.335,
+     "to": -88.18,
+     "major": true
+    },
+    {
+     "label": "Windsor Rd",
+     "lat": 40.0805,
+     "from": -88.335,
+     "to": -88.18
+    },
+    {
+     "label": "Curtis Rd",
+     "lat": 40.065,
+     "from": -88.32,
+     "to": -88.2
+    },
+    {
+     "label": "Duncan Rd",
+     "lng": -88.311,
+     "from": 40.07,
+     "to": 40.14
+    },
+    {
+     "label": "Mattis Ave",
+     "lng": -88.293,
+     "from": 40.07,
+     "to": 40.15
+    },
+    {
+     "label": "Prospect Ave",
+     "lng": -88.266,
+     "from": 40.065,
+     "to": 40.15,
+     "major": true
+    },
+    {
+     "label": "Neil St",
+     "lng": -88.2436,
+     "from": 40.055,
+     "to": 40.15,
+     "major": true
+    },
+    {
+     "label": "First St",
+     "lng": -88.2391,
+     "from": 40.08,
+     "to": 40.125
+    },
+    {
+     "label": "Second St",
+     "lng": -88.2375,
+     "from": 40.1,
+     "to": 40.118,
+     "minor": true
+    },
+    {
+     "label": "Fourth St",
+     "lng": -88.2343,
+     "from": 40.098,
+     "to": 40.118,
+     "minor": true
+    },
+    {
+     "label": "Sixth St",
+     "lng": -88.231,
+     "from": 40.098,
+     "to": 40.118,
+     "minor": true
+    },
+    {
+     "label": "Wright St",
+     "lng": -88.2291,
+     "from": 40.1,
+     "to": 40.118
+    },
+    {
+     "label": "Goodwin Ave",
+     "lng": -88.2245,
+     "from": 40.1,
+     "to": 40.12,
+     "minor": true
+    },
+    {
+     "label": "Lincoln Ave",
+     "lng": -88.2195,
+     "from": 40.08,
+     "to": 40.145,
+     "major": true
+    },
+    {
+     "label": "Race St",
+     "lng": -88.2075,
+     "from": 40.08,
+     "to": 40.125
+    },
+    {
+     "label": "Cunningham Ave",
+     "lng": -88.199,
+     "from": 40.11,
+     "to": 40.15
+    },
+    {
+     "label": "Philo Rd",
+     "lng": -88.1925,
+     "from": 40.06,
+     "to": 40.1
+    }
+   ],
+   "places": [
+    {
+     "label": "CHAMPAIGN",
+     "lat": 40.1225,
+     "lng": -88.278,
+     "big": true,
+     "minR": 0.8
+    },
+    {
+     "label": "URBANA",
+     "lat": 40.1215,
+     "lng": -88.199,
+     "big": true,
+     "minR": 0.8
+    },
+    {
+     "label": "SAVOY",
+     "lat": 40.059,
+     "lng": -88.252,
+     "minR": 2
+    },
+    {
+     "label": "CAMPUSTOWN",
+     "lat": 40.1145,
+     "lng": -88.2372
+    }
+   ]
+  }
  }
 ]

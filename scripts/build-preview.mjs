@@ -1,0 +1,14 @@
+// Builds one self-contained HTML file (styles, script and data inlined) for sharing a preview
+// where only a single page can be hosted. Usage: node scripts/build-preview.mjs > preview.html
+import { readFileSync } from 'node:fs';
+const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
+const campuses = JSON.parse(read('data/campuses.json')), data = { campuses };
+for (const c of campuses) data[c.id] = Object.fromEntries(['listings', 'deals', 'sources'].map(f => [f, JSON.parse(read(`data/${c.id}/${f}.json`))]));
+const safe = s => s.replace(/<\/script/gi, '<\\/script');
+let html = read('index.html')
+  .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)
+  .replace(/<script src="https:\/\/cdn\.jsdelivr[^>]*><\/script>\n?/, '')
+  .replace('<script src="config.js"></script>', () => `<script>window.QUADSIDE_DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`)
+  .replace('<script src="assets/app.js"></script>', () => `<script>\n${safe(read('assets/app.js'))}</script>`)
+  .replace('<meta name="description"', '<meta name="claude:search"');
+process.stdout.write(html);

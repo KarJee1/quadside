@@ -1,5 +1,6 @@
 // Quadside front end. Plain JavaScript, no build step.
-// Data lives in /data/<campus>/*.json; roommate accounts and posts live in Supabase (see supabase/schema.sql).
+// Listings: data/<campus>/*.json (or window.QUADSIDE_DATA when inlined).
+// Roommates: Supabase when config.js has keys (live site); the Claude artifact database in the preview.
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -16,8 +17,8 @@ const miles = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn 
   x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 3958.8 * 2 * Math.asin(Math.sqrt(x)); };
 const tog = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
 const chipHTML = (arr, sel, attr) => arr.map(([v, l]) => `<button type="button" class="chip" data-${attr}="${esc(v)}" aria-pressed="${sel(v)}">${esc(l)}</button>`).join('');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Label table cells on phones
 new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } })
   .observe(document, { childList: true, subtree: true });
 
@@ -26,8 +27,10 @@ const BEDS = Object.fromEntries(PLANS.map(p => [p[0], p[2]]));
 const AMEN = [['furnished', 'Furnished'], ['pets', 'Pets allowed'], ['inUnitLaundry', 'In-unit laundry'], ['utilitiesIncluded', 'Utilities included'],
   ['parking', 'Parking'], ['gym', 'Gym'], ['pool', 'Pool'], ['privateBath', 'Private bath per bedroom']];
 const DEF = { q: '', types: [], price: 3000, dist: 5.5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, sort: 'dist' };
+const HUES = [18, 205, 265, 160, 330, 45, 120, 230, 290, 0];
 
-let campus, P = [], DEALS = [], SRC = {}, F, saved = new Set(store.get('saved', [])), zoom = 1.6, shown = [];
+let campus, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
+let view = { lat: 0, lng: 0, r: 0.9 };
 
 const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / BEDS[k] : p.prices[k]);
 function bestPP(p) {
@@ -48,92 +51,286 @@ function match(p) {
   for (const a of F.amen) if (!p.amenities.includes(a) && !F.unk) return false;
   return true;
 }
-function drawFilters() {
-  $('fType').innerHTML = chipHTML(PLANS, v => F.types.includes(v), 't');
-  $('fHood').innerHTML = chipHTML(campus.neighborhoods.map(h => [h, h]), v => F.hoods.includes(v), 'h');
-  $('fLease').innerHTML = chipHTML([['perPerson', 'By the bed'], ['perUnit', 'Whole unit']], v => F.lease === v, 'l');
-  $('fAmen').innerHTML = AMEN.map(([k, l]) => `<label class="ck"><input type="checkbox" data-a="${k}" ${F.amen.includes(k) ? 'checked' : ''}> ${l}</label>`).join('');
-  $('q').value = F.q; $('price').value = F.price; $('dist').value = F.dist;
-  for (const k of ['f27', 'dealOnly', 'savedOnly', 'unk']) $(k).checked = F[k];
-  $('sort').value = F.sort;
+const seed = id => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+// A small drawn building in ink: towers for by-the-bed student buildings, low-rise for whole-unit rentals. Shapes vary by listing.
+function thumb(p, size = 64) {
+  const r = seed(p.id), tall = p.priceBasis === 'perPerson', bg = 'var(--soft)', fg = 'var(--ink)';
+  const win = (x, y, w, hh, cols, rows) => { let s = ''; for (let i = 0; i < rows; i++) for (let c = 0; c < cols; c++) s += `<rect x="${x + 3 + c * ((w - 6) / cols)}" y="${y + 4 + i * ((hh - 8) / rows)}" width="${(w - 6) / cols - 2.5}" height="${(hh - 8) / rows - 2.5}" fill="${bg}"/>`; return s; };
+  let body;
+  if (tall) { const h1 = 34 + r % 14, h2 = 18 + (r >> 4) % 14, h3 = 14 + (r >> 8) % 16;
+    body = `<rect x="22" y="${56 - h1}" width="22" height="${h1}" fill="${fg}"/>${win(22, 56 - h1, 22, h1, 2, Math.round(h1 / 7))}<rect x="9" y="${56 - h2}" width="12" height="${h2}" fill="${fg}" opacity=".55"/><rect x="45" y="${56 - h3}" width="11" height="${h3}" fill="${fg}" opacity=".55"/>`; }
+  else { const roof = 14 + r % 8, w = 34 + (r >> 3) % 10, x = 32 - w / 2;
+    body = `<path d="M${x} 34 32 ${34 - roof}l${w / 2} ${roof}v22H${x}z" fill="${fg}"/>${win(x + 2, 36, w - 4, 18, 3, 2)}`; }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect width="64" height="64" fill="${bg}"/>${body}<rect x="0" y="56" width="64" height="8" fill="${fg}" opacity=".08"/></svg>`;
 }
-function card(p) {
+
+/* ---------- Filters (pills + popover) ---------- */
+const PILLS = [
+  ['types', () => F.types.length ? PLANS.filter(p => F.types.includes(p[0])).map(p => p[1]).join(' · ') : 'Floor plan', () => F.types.length],
+  ['price', () => F.price < 3000 ? 'Under ' + money(F.price) : 'Price', () => F.price < 3000],
+  ['dist', () => F.dist < 5.5 ? `Within ${F.dist} mi` : 'Distance', () => F.dist < 5.5],
+  ['hoods', () => F.hoods.length ? F.hoods[0] + (F.hoods.length > 1 ? ' +' + (F.hoods.length - 1) : '') : 'Neighborhood', () => F.hoods.length],
+  ['lease', () => [F.lease === 'perPerson' ? 'By the bed' : F.lease === 'perUnit' ? 'Whole unit' : '', F.f27 ? 'Fall 2027' : ''].filter(Boolean).join(' · ') || 'Lease', () => F.lease || F.f27],
+  ['amen', () => F.amen.length ? `Amenities · ${F.amen.length}` : 'Amenities', () => F.amen.length],
+  ['more', () => F.unk ? 'More · 1' : 'More', () => F.unk]
+];
+function drawPills() {
+  const any = JSON.stringify({ ...F, sort: 'dist' }) !== JSON.stringify({ ...DEF });
+  $('pills').innerHTML = PILLS.map(([k, label, on]) => `<button type="button" class="pill${on() ? ' on' : ''}" data-pop="${k}" aria-haspopup="dialog">${esc(label())} <span class="car">▼</span></button>`).join('')
+    + '<span class="vsep"></span>'
+    + `<button type="button" class="pill${F.dealOnly ? ' on' : ''}" data-flag="dealOnly" aria-pressed="${F.dealOnly}">Deals</button>`
+    + `<button type="button" class="pill${F.savedOnly ? ' on' : ''}" data-flag="savedOnly" aria-pressed="${F.savedOnly}">♡ Saved${saved.size ? ' · ' + saved.size : ''}</button>`
+    + (any ? '<button type="button" class="pill clear" id="clearAll">Clear all</button>' : '');
+}
+let popKey = null;
+function popBody(k) {
+  const foot = `<div class="foot"><button type="button" class="btn link" data-reset="${k}">Clear</button><button type="button" class="btn" data-close>Done</button></div>`;
+  if (k === 'types') return `<h3>Floor plan</h3><div class="chips">${chipHTML(PLANS, v => F.types.includes(v), 't')}</div><p class="hint">Prices on each listing highlight the plans you pick.</p>${foot}`;
+  if (k === 'price') return `<h3>Max rent per person</h3><div class="rangeout"><b id="pOut"></b><span class="hint" style="margin:0">a month</span></div><input type="range" id="price" min="400" max="3000" step="25" value="${F.price}" aria-label="Max rent per person"><p class="hint">Whole-unit rent is split evenly by bedrooms so every listing compares fairly.</p>${foot}`;
+  if (k === 'dist') return `<h3>Distance to the ${esc(campus.center.label)}</h3><div class="rangeout"><b id="dOut"></b><span class="hint" id="dWalk" style="margin:0"></span></div><input type="range" id="dist" min="0.25" max="5.5" step="0.25" value="${F.dist}" aria-label="Max distance"><p class="hint">Straight-line distance from the center of the Quad.</p>${foot}`;
+  if (k === 'hoods') return `<h3>Neighborhood</h3><div class="chips">${chipHTML(campus.neighborhoods.map(h => [h, h]), v => F.hoods.includes(v), 'h')}</div>${foot}`;
+  if (k === 'lease') return `<h3>Lease</h3><div class="chips">${chipHTML([['perPerson', 'By the bed'], ['perUnit', 'Whole unit']], v => F.lease === v, 'l')}</div><p class="hint">By the bed: your own lease and rent, roommates assigned or chosen. Whole unit: one lease for the group.</p><label class="ck" style="margin-top:8px"><input type="checkbox" data-c="f27" ${F.f27 ? 'checked' : ''}> Confirmed leasing for Fall 2027</label>${foot}`;
+  if (k === 'amen') return `<h3>Must have</h3>${AMEN.map(([a, l]) => `<label class="ck"><input type="checkbox" data-a="${a}" ${F.amen.includes(a) ? 'checked' : ''}> ${l}</label>`).join('')}${foot}`;
+  if (k === 'more') return `<h3>More options</h3><label class="ck"><input type="checkbox" data-c="unk" ${F.unk ? 'checked' : ''}> Include unknowns</label><p class="hint">Sources often skip amenities or give one price for every plan. Turn this on to keep those listings instead of hiding them.</p>${foot}`;
+}
+function syncOuts() {
+  if ($('pOut')) $('pOut').textContent = F.price >= 3000 ? 'Any price' : money(F.price);
+  if ($('dOut')) { $('dOut').textContent = F.dist >= 5.5 ? 'Any distance' : F.dist + ' mi'; $('dWalk').textContent = F.dist >= 5.5 ? '' : `about ${Math.round(F.dist * 25)} min walk`; }
+}
+function openPop(k, btn) {
+  if (popKey === k) return closePop();
+  popKey = k; const pop = $('pop'); pop.innerHTML = popBody(k); pop.hidden = false; syncOuts();
+  const r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(12, Math.min(r.left, innerWidth - pop.offsetWidth - 12)) + 'px';
+}
+function closePop() { popKey = null; $('pop').hidden = true; }
+function apply() { store.set('filters', F); drawPills(); render(); }
+$('pills').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'clearAll') { F = Object.assign({}, DEF, { sort: F.sort }); $('q').value = $('q2').value = ''; closePop(); return apply(); }
+  if (b.dataset.flag) { F[b.dataset.flag] = !F[b.dataset.flag]; return apply(); }
+  if (b.dataset.pop) { e.stopPropagation(); openPop(b.dataset.pop, b); }
+});
+$('pop').addEventListener('click', e => {
+  e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.close != null) return closePop();
+  if (b.dataset.reset) { const k = b.dataset.reset; if (k === 'lease') { F.lease = ''; F.f27 = false; } else if (k === 'more') F.unk = false; else F[k] = Array.isArray(DEF[k]) ? [] : DEF[k]; }
+  else if (b.dataset.t) F.types = tog(F.types, b.dataset.t); else if (b.dataset.h) F.hoods = tog(F.hoods, b.dataset.h); else if (b.dataset.l) F.lease = F.lease === b.dataset.l ? '' : b.dataset.l; else return;
+  $('pop').innerHTML = popBody(popKey); syncOuts(); apply();
+});
+$('pop').addEventListener('input', e => { const t = e.target; if (t.id === 'price') F.price = +t.value; else if (t.id === 'dist') F.dist = +t.value; else return; syncOuts(); apply(); });
+$('pop').addEventListener('change', e => { const t = e.target; if (t.dataset.a) F.amen = tog(F.amen, t.dataset.a); else if (t.dataset.c) F[t.dataset.c] = t.checked; else return; apply(); });
+document.addEventListener('click', () => { if (popKey) closePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (popKey) closePop(); else if (selected) closeDetail(); } });
+
+/* ---------- List ---------- */
+function rungs(p) {
   const sel = new Set(F.types);
-  const rungs = PLANS.filter(([k]) => p.prices[k] != null).map(([k, l]) => {
-    const pp = perPerson(p, k);
-    const sub = p.priceBasis === 'perPerson' ? (BEDS[k] === 1 ? '/mo' : '/person') : (BEDS[k] > 1 ? `≈${money(pp)}/person` : '/mo');
-    return `<div class="rung${sel.has(k) ? ' sel' : ''}">${l} from<b>${money(p.prices[k])}</b><small>${sub}</small></div>`;
-  }).join('') + (p.prices.anyPlan != null ? `<div class="rung">Any plan from<b>${money(p.prices.anyPlan)}</b><small>${p.priceBasis === 'perPerson' ? '/person' : '/mo'}</small></div>` : '');
-  const s = SRC[p.source] || { name: 'Source', url: '#' }, age = ageDays(p.seen);
-  const tags = [p.neighborhood, p.priceBasis === 'perPerson' ? 'By the bed' : 'Whole unit', ...AMEN.filter(([k]) => p.amenities.includes(k)).map(a => a[1]), p.leaseStart === '2027-08' ? 'Fall 2027' : ''].filter(Boolean);
-  return `<article class="card" id="c-${esc(p.id)}"><div class="ch"><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div></div>
-  <button class="heart" type="button" data-s="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.name)}">${saved.has(p.id) ? '♥' : '♡'}</button></div>
-  <div class="meta"><b style="color:var(--ink)">${p.d.toFixed(1)} mi</b> to the ${esc(campus.center.label)} · ≈${p.walk} min walk · ≈${p.bike} min bike</div>
-  <div class="ladder">${rungs}</div>${p.deals.map(d => `<div class="deal">${esc(d.text)}</div>`).join('')}
-  <div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-  ${p.note ? `<div class="meta">${esc(p.note)}</div>` : ''}
-  <div class="src"><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a><span class="age${age > STALE ? ' stale' : ''}">${age > STALE ? 'Check price, seen ' : 'Seen '}${ageText(age)}</span></div></article>`;
+  const r = PLANS.filter(([k]) => p.prices[k] != null).map(([k, l]) => `<span class="rung${sel.has(k) ? ' sel' : ''}">${l} <b>${money(p.prices[k])}</b></span>`);
+  if (p.prices.anyPlan != null) r.push(`<span class="rung">Any plan from <b>${money(p.prices.anyPlan)}</b></span>`);
+  return r.join('');
+}
+function rowHTML(p) {
+  const age = ageDays(p.seen), real = p.deals.find(d => d.kind !== 'flag'), b = bestPP(p);
+  const badges = [real ? `<span class="badge deal">${esc(real.text)}</span>` : p.deals.length ? '<span class="badge deal">Special advertised</span>' : '',
+    `<span class="badge">${p.priceBasis === 'perPerson' ? 'By the bed' : 'Whole unit'}</span>`,
+    ...AMEN.filter(([k]) => p.amenities.includes(k)).slice(0, 3).map(a => `<span class="badge">${a[1]}</span>`),
+    age > STALE ? `<span class="badge stale">Price seen ${age} days ago</span>` : ''].join('');
+  return `<article class="row${hot === p.id ? ' hot' : ''}" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}">
+   <div class="thumb">${thumb(p)}</div>
+   <div><h3>${esc(p.name)}<span>${p.d.toFixed(1)} mi · ${p.walk} min walk</span></h3>
+   <div class="where">${esc(p.neighborhood)}${p.manager ? ' · ' + esc(p.manager) : ''}${b && p.priceBasis === 'perUnit' && F.types.some(t => BEDS[t] > 1) ? ` · from ${money(b.v)}/person split` : ''}</div>
+   <div class="ladder">${rungs(p)}</div><div class="badges">${badges}</div></div></article>`;
 }
 function render() {
-  store.set('filters', F);
-  $('pOut').textContent = F.price >= 3000 ? 'Any' : money(F.price);
-  $('dOut').textContent = F.dist >= 5.5 ? 'Within 5+ mi' : `Within ${F.dist} mi (≈${Math.round(F.dist * 25)} min walk)`;
   shown = P.filter(match);
   const real = p => p.deals.some(d => d.kind !== 'flag');
   const key = { dist: (a, b) => a.d - b.d, price: (a, b) => (bestPP(a)?.v ?? 1e9) - (bestPP(b)?.v ?? 1e9),
     deal: (a, b) => real(b) - real(a) || b.deals.length - a.deals.length || a.d - b.d, name: (a, b) => a.name.localeCompare(b.name) }[F.sort];
   shown.sort(key);
-  $('count').textContent = `${shown.length} of ${P.length} places`;
-  $('cards').innerHTML = shown.length ? shown.map(card).join('') : `<div class="empty">Nothing matches every filter. Try a wider distance, a higher rent, or include listings with unknown details.<br><br><button class="btn" type="button" id="reset2">Reset filters</button></div>`;
+  $('sort').value = F.sort;
+  $('count').textContent = shown.length === P.length ? `${P.length} places near ${campus.short}` : `${shown.length} of ${P.length} places`;
+  const prices = shown.map(p => bestPP(p)?.v).filter(v => v != null);
+  $('countSub').textContent = prices.length ? `From ${money(Math.min(...prices))} a month per person · prices by floor plan` : '';
+  $('list').innerHTML = shown.length ? shown.map(rowHTML).join('')
+    : `<div class="empty"><b>Nothing matches all of that.</b><br>Try a higher price, a wider distance, or turn on "Include unknowns" under More.<br><br><button class="btn" type="button" id="reset2">Clear filters</button></div>`;
   drawMap();
 }
-const msvg = $('msvg');
+$('list').addEventListener('click', e => {
+  if (e.target.id === 'reset2') { F = Object.assign({}, DEF); $('q').value = $('q2').value = ''; return apply(); }
+  const r = e.target.closest('.row'); if (r) openDetail(r.dataset.id);
+});
+$('list').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('.row'); if (r) openDetail(r.dataset.id); } });
+$('list').addEventListener('mouseover', e => { const id = e.target.closest('.row')?.dataset.id || null; if (id !== hot) { hot = id; drawMap(); } });
+$('list').addEventListener('mouseleave', () => { hot = null; drawMap(); });
+$('sort').addEventListener('change', e => { F.sort = e.target.value; apply(); });
+for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (location.hash.slice(1) !== 'apartments' && id === 'q') location.hash = 'apartments'; apply(); });
+
+/* ---------- Detail panel ---------- */
+function openDetail(id) {
+  const p = P.find(x => x.id === id); if (!p) return; selected = id;
+  const s = SRC[p.source] || { name: 'Source', url: '#' }, age = ageDays(p.seen);
+  const rows = PLANS.filter(([k]) => p.prices[k] != null).map(([k, l]) => {
+    const pp = perPerson(p, k);
+    return `<tr><td>${l}</td><td class="n">${money(p.prices[k])}</td><td class="s">${p.priceBasis === 'perPerson' ? (BEDS[k] > 1 ? 'per person' : 'a month') : (BEDS[k] > 1 ? `≈${money(pp)} per person` : 'a month')}</td></tr>`;
+  }).join('') + (p.prices.anyPlan != null ? `<tr><td>Any plan</td><td class="n">${money(p.prices.anyPlan)}</td><td class="s">${p.priceBasis === 'perPerson' ? 'per person' : 'a month'}</td></tr>` : '');
+  const d = $('detail');
+  d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><button type="button" class="heart" id="dSave" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></div>
+   <div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div>
+   <h2>${esc(p.name)}</h2><div class="where" style="font-size:15px;margin-top:4px">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div>
+   <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> to the ${esc(campus.center.label)}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
+   ${p.deals.map(x => `<div class="dealbox">${esc(x.text)}</div>`).join('')}
+   <table class="ptable"><thead><tr><th>Floor plan</th><th style="text-align:right">From</th><th style="text-align:right">Basis</th></tr></thead><tbody>${rows}</tbody></table>
+   <ul class="amen">${AMEN.map(([k, l]) => `<li class="${p.amenities.includes(k) ? 'y' : 'n'}">${l}</li>`).join('')}</ul>
+   ${p.note ? `<p style="margin:0 0 18px">${esc(p.note)}</p>` : ''}
+   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ✓ means the source lists it; ? means the source doesn't say. Confirm prices with the leasing office.</div>`;
+  d.hidden = false; d.scrollTop = 0;
+  drawMini(p); drawMap();
+}
+function closeDetail() { const id = selected; selected = null; $('detail').hidden = true; drawMap(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
+$('detail').addEventListener('click', e => {
+  if (e.target.closest('#dBack')) return closeDetail();
+  const h = e.target.closest('#dSave'); if (h) { saved.has(selected) ? saved.delete(selected) : saved.add(selected); store.set('saved', [...saved]); h.textContent = saved.has(selected) ? '♥' : '♡'; h.setAttribute('aria-pressed', saved.has(selected)); drawPills(); if (F.savedOnly) render(); }
+});
+
+/* ---------- Map ---------- */
+const msvg = $('msvg'), mapEl = $('map');
+function proj(W, H, v) { const ppm = Math.min(W, H) / 2 / v.r, kx = Math.cos(v.lat * Math.PI / 180) * 69.17;
+  return { ppm, X: lng => W / 2 + (lng - v.lng) * kx * ppm, Y: lat => H / 2 - (lat - v.lat) * 69 * ppm, inv: (x, y) => ({ lng: v.lng + (x - W / 2) / (kx * ppm), lat: v.lat - (y - H / 2) / (69 * ppm) }) }; }
+function baseLayer(W, H, v, labels = true) {
+  const { ppm, X, Y } = proj(W, H, v), m = campus.map || {}; let s = `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
+  for (const a of m.areas || []) s += `<rect x="${X(a.lng[0])}" y="${Y(a.lat[1])}" width="${X(a.lng[1]) - X(a.lng[0])}" height="${Y(a.lat[0]) - Y(a.lat[1])}" rx="${Math.min(14, ppm * 0.03)}" fill="var(--${a.kind})"/>`;
+  const C = campus.center;
+  const roads = (m.roads || []).filter(r => !r.minor || v.r < 1.4);
+  const seg = r => r.lat != null ? [X(r.from), Y(r.lat), X(r.to), Y(r.lat)] : [X(r.lng), Y(r.from), X(r.lng), Y(r.to)];
+  const wid = r => (r.major ? 7 : r.minor ? 3.5 : 5) * Math.max(0.7, Math.min(1.4, 1.2 / Math.sqrt(v.r)));
+  for (const r of roads) { const [a, b, c, d] = seg(r); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--roadline)" stroke-width="${wid(r) + 2}" stroke-linecap="round"/>`; }
+  for (const r of roads) { const [a, b, c, d] = seg(r); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--road)" stroke-width="${wid(r)}" stroke-linecap="round"/>`; }
+  for (const rr of [0.5, 1, 2, 3, 5]) { if (rr * ppm < 30 || rr > v.r * 2.2) continue; s += `<circle cx="${X(C.lng)}" cy="${Y(C.lat)}" r="${rr * ppm}" fill="none" stroke="var(--acc)" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 5"/><text x="${X(C.lng) + rr * ppm * 0.707 + 4}" y="${Y(C.lat) - rr * ppm * 0.707 - 4}" font-size="11" font-weight="700" fill="var(--acc)" opacity=".8">${rr} mi</text>`; }
+  if (labels) {
+    for (const r of roads) { if (!r.label || (r.minor && v.r > 1)) continue; const [a, b, c, d] = seg(r);
+      if (r.lat != null) { const x = Math.max(a, 8) + 10, y = b - wid(r) / 2 - 4; if (y > 10 && y < H - 4 && x < Math.min(c, W) - 60) s += `<text x="${x}" y="${y}" font-size="11" fill="var(--mute)" font-weight="600">${esc(r.label)}</text>`; }
+      else { const x = a + wid(r) / 2 + 4, y = Math.max(d, 0) + 70; if (x > 4 && x < W - 30 && y < Math.min(b, H) - 10) s += `<text x="${x}" y="${y}" font-size="11" fill="var(--mute)" font-weight="600" transform="rotate(90 ${x} ${y})">${esc(r.label)}</text>`; } }
+    for (const t of m.places || []) { if (t.minR && v.r < t.minR) continue; const x = X(t.lng), y = Y(t.lat); if (x > 30 && x < W - 30 && y > 20 && y < H - 20) s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${t.big ? 15 : 12}" font-weight="800" letter-spacing=".12em" fill="var(--mute)" opacity=".55">${esc(t.label)}</text>`; }
+  }
+  const qx = X(C.lng), qy = Y(C.lat), qr = Math.max(6, ppm * 0.03);
+  s += `<circle cx="${qx}" cy="${qy}" r="${qr}" fill="var(--quad)" stroke="var(--bg)" stroke-width="2"/>${labels ? `<text x="${qx}" y="${qy + qr + 15}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4">${esc(C.label)}</text>` : ''}`;
+  return { s, X, Y, ppm };
+}
 function drawMap() {
   if (!campus) return;
-  const W = msvg.clientWidth, Hh = msvg.clientHeight; if (!W || !Hh) return;
-  const C = campus.center, ppm = Math.min(W, Hh) / 2 / zoom, cx = W / 2, cy = Hh / 2, kx = Math.cos(C.lat * Math.PI / 180) * 69.17;
-  const X = lng => cx + (lng - C.lng) * kx * ppm, Y = lat => cy - (lat - C.lat) * 69 * ppm;
-  const on = new Set(shown.map(p => p.id)), t = (x, y, txt, a = 'start', w = 400) => `<text x="${x}" y="${y}" font-size="12" font-weight="${w}" text-anchor="${a}" fill="var(--mute)">${esc(txt)}</text>`;
-  let s = '';
-  for (const r of [0.5, 1, 2, 3, 5]) { if (r > zoom * 1.6) continue; s += `<circle cx="${cx}" cy="${cy}" r="${r * ppm}" fill="none" stroke="var(--line)" stroke-width="1.5"/>` + t(cx + r * ppm * 0.71 + 4, cy - r * ppm * 0.71 - 4, r + ' mi'); }
-  for (const l of campus.mapLines || []) {
-    if (l.campusOnly && zoom >= 3) continue;
-    if (l.type === 'v') { const x = X(l.lng); s += `<line x1="${x}" y1="0" x2="${x}" y2="${Hh}" stroke="var(--mute)" stroke-dasharray="4 5" opacity=".5"/>` + t(x + 5, 16, l.label) + (l.left ? t(x - 8, Hh - 10, l.left, 'end') : '') + (l.right ? t(x + 8, Hh - 10, l.right) : ''); }
-    else { const y = Y(l.lat); s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--mute)" stroke-dasharray="2 6" opacity=".4"/>` + t(6, y - 5, l.label); }
+  const W = msvg.clientWidth, H = msvg.clientHeight; if (!W || !H) return;
+  const { s: base, X, Y } = baseLayer(W, H, view); let s = base;
+  const on = new Set(shown.map(p => p.id)), tags = view.r <= 1.6;
+  for (const p of P) if (!on.has(p.id)) { const x = X(p.lng), y = Y(p.lat); if (x > -5 && y > -5 && x < W + 5 && y < H + 5) s += `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--mute)" opacity=".35"/>`; }
+  const pri = p => (p.id === selected || p.id === hot ? -2 : 0) + (p.deals.some(d => d.kind !== 'flag') ? -1 : 0);
+  const order = shown.slice().sort((a, b) => pri(a) - pri(b) || (bestPP(a)?.v ?? 1e9) - (bestPP(b)?.v ?? 1e9));
+  const placed = [], dots = [], pins = [];
+  for (const p of order) {
+    const x = X(p.lng), y = Y(p.lat); if (x < -40 || y < -20 || x > W + 40 || y > H + 20) continue;
+    const act = p.id === selected || p.id === hot, deal = p.deals.length > 0;
+    if (tags) {
+      const b = bestPP(p), txt = b ? money(b.v) : '?', w = txt.length * 7.4 + 18, box = [x - w / 2, y - 31, x + w / 2, y - 4];
+      const clash = !act && placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]);
+      if (!clash) { placed.push(box);
+        const fill = act || deal ? 'var(--ink)' : 'var(--card)', ink = act || deal ? 'var(--bg)' : 'var(--ink)';
+        pins.push(`<g class="tagpin" data-id="${esc(p.id)}"><title>${esc(p.name)}</title><path d="M${x - w / 2 + 13} ${y - 31}h${w - 26}a13 13 0 0 1 0 26h${-((w - 26) / 2 - 5)}l-5 5-5-5h${-((w - 26) / 2 - 5)}a13 13 0 0 1 0-26z" fill="${fill}" stroke="${act ? 'var(--bg)' : deal ? 'var(--ink)' : 'var(--line)'}" stroke-width="${act ? 3 : 1}" style="filter:drop-shadow(0 ${act ? 6 : 1}px ${act ? 10 : 2}px rgba(0,0,0,${act ? .35 : .15}))"/><text x="${x}" y="${y - 13.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${ink}">${txt}</text></g>`);
+        continue; }
+    }
+    dots.push(`<circle class="tagpin" data-id="${esc(p.id)}" cx="${x}" cy="${y}" r="${act ? 8 : 6}" fill="${act || deal ? 'var(--ink)' : 'var(--card)'}" stroke="${act || deal ? 'var(--bg)' : 'var(--ink)'}" stroke-width="2"><title>${esc(p.name)}</title></circle>`);
   }
-  const q = Math.max(4, ppm * 0.06);
-  s += `<rect x="${cx - q}" y="${cy - q * 3}" width="${q * 2}" height="${q * 6}" rx="3" fill="var(--ok)" opacity=".85"/><text x="${cx}" y="${cy + q * 3 + 16}" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(C.label)}</text>`;
-  for (const p of P.slice().sort((a, b) => on.has(a.id) - on.has(b.id))) {
-    const x = X(p.lng), y = Y(p.lat); if (x < -6 || y < -6 || x > W + 6 || y > Hh + 6) continue; const m = on.has(p.id);
-    s += `<circle class="dot" data-id="${esc(p.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${m ? 7 : 4}" fill="${m ? (p.deals.length ? 'var(--tom)' : 'var(--blue)') : 'var(--line)'}" stroke="var(--bg)" stroke-width="2"><title>${esc(p.name)}</title></circle>`;
-  }
-  const off = shown.filter(p => { const x = X(p.lng), y = Y(p.lat); return x < 0 || y < 0 || x > W || y > Hh; }).length;
-  if (off) s += t(W - 8, 18, off + ' more outside view', 'end');
-  s += `<g font-size="12" fill="var(--ink)"><circle cx="14" cy="${Hh - 30}" r="6" fill="var(--blue)"/><text x="26" y="${Hh - 26}">Matches</text><circle cx="14" cy="${Hh - 12}" r="6" fill="var(--tom)"/><text x="26" y="${Hh - 8}">Has a deal</text></g>`;
+  s += dots.join('') + pins.reverse().join('');
   msvg.innerHTML = s;
 }
+function drawMini(p) {
+  const el = $('mini'); const W = el.clientWidth || 400, H = el.clientHeight || 150, C = campus.center;
+  const v = { lat: (p.lat + C.lat) / 2, lng: (p.lng + C.lng) / 2, r: Math.max(0.35, p.d * 0.75) };
+  const { s, X, Y } = baseLayer(W, H, v, true);
+  el.innerHTML = s + `<line x1="${X(C.lng)}" y1="${Y(C.lat)}" x2="${X(p.lng)}" y2="${Y(p.lat)}" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="9" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
+}
 const mapRO = new ResizeObserver(drawMap); mapRO.observe(msvg);
+const unpress = () => document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', false));
+const setZoom = name => { view = { lat: campus.center.lat, lng: campus.center.lng, r: name === 'all' ? 5.3 : 0.9 }; document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === name)); drawMap(); };
+document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => setZoom(b.dataset.z)));
+const zoomBy = f => { view.r = Math.max(0.2, Math.min(7, view.r * f)); unpress(); drawMap(); };
+$('zin').addEventListener('click', () => zoomBy(1 / 1.5)); $('zout').addEventListener('click', () => zoomBy(1.5));
+mapEl.addEventListener('wheel', e => { e.preventDefault(); const rect = msvg.getBoundingClientRect(), W = rect.width, H = rect.height, x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const before = proj(W, H, view).inv(x, y); view.r = Math.max(0.2, Math.min(7, view.r * Math.exp(e.deltaY * 0.0015))); const after = proj(W, H, view).inv(x, y);
+  view.lat += before.lat - after.lat; view.lng += before.lng - after.lng; unpress(); drawMap(); }, { passive: false });
+let drag = null;
+mapEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, moved: false, id: e.target.closest('.tagpin')?.dataset.id }; mapEl.setPointerCapture(e.pointerId); });
+mapEl.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; mapEl.classList.add('drag'); }
+  if (!drag.moved) return; const { ppm } = proj(msvg.clientWidth, msvg.clientHeight, view), kx = Math.cos(view.lat * Math.PI / 180) * 69.17;
+  view.lng = drag.lng - dx / (kx * ppm); view.lat = drag.lat + dy / (69 * ppm); drawMap(); });
+mapEl.addEventListener('pointerup', () => {
+  if (drag && !drag.moved && drag.id) { const id = drag.id; if (matchMedia('(max-width:860px)').matches) toggleMap(false); openDetail(id); document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); }
+  drag = null; mapEl.classList.remove('drag'); });
+mapEl.addEventListener('pointercancel', () => { drag = null; mapEl.classList.remove('drag'); });
+mapEl.addEventListener('mousemove', e => { if (drag) return; const id = e.target.closest('.tagpin')?.dataset.id || null; if (id !== hot) { hot = id; drawMap();
+  document.querySelectorAll('.row.hot').forEach(r => r.classList.remove('hot')); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.classList.add('hot'); } });
+function toggleMap(force) { const sp = $('split'), on = force ?? !sp.classList.contains('showmap'); sp.classList.toggle('showmap', on); $('mobtog').textContent = on ? 'Show list' : 'Show map'; if (on) requestAnimationFrame(drawMap); }
+$('mobtog').addEventListener('click', () => toggleMap());
 
-// Deals
+/* ---------- Deals ---------- */
 let dealKind = 'all';
-const KINDS = [['all', 'All'], ['price', 'Price drops'], ['free', 'Free rent'], ['fee', 'Waived fees & deposits'], ['flag', 'Advertised, details on listing']];
+const KINDS = [['all', 'All'], ['price', 'Price drops'], ['free', 'Free rent'], ['fee', 'Waived fees'], ['flag', 'Advertised, no details']];
 function drawDeals() {
   $('dealKind').innerHTML = chipHTML(KINDS, v => v === dealKind, 'k');
   const groups = {};
   for (const d of DEALS.filter(d => dealKind === 'all' || d.kind === dealKind)) { const p = P.find(x => x.id === d.listing); if (!p) continue; const g = p.manager || 'Independent or not listed'; (groups[g] = groups[g] || []).push([d, p]); }
-  const names = Object.keys(groups).sort((a, b) => a.startsWith('Independent') - b.startsWith('Independent') || a.localeCompare(b));
-  $('dealList').innerHTML = names.length ? names.map(g => `<div class="dgroup"><h3>${esc(g)}</h3><ul class="dlist">${groups[g].sort((a, b) => (a[0].kind === 'flag') - (b[0].kind === 'flag')).map(([d, p]) => {
-    const s = SRC[d.source] || {}, age = ageDays(d.seen);
-    return `<li><div><b>${esc(p.name)}</b> · <span class="meta">${p.d.toFixed(1)} mi · ${esc(p.neighborhood)}</span><div class="${d.kind === 'flag' ? 'meta' : 'deal'}" style="margin-top:4px;display:inline-block">${esc(d.text)}</div></div>
-    <div class="note" style="text-align:right"><a href="${esc(s.url || '#')}" rel="noopener" target="_blank">Source</a><br><span class="age${age > STALE ? ' stale' : ''}">Seen ${ageText(age)}</span></div></li>`; }).join('')}</ul></div>`).join('')
+  const names = Object.keys(groups).sort((a, b) => a.startsWith('Independent') - b.startsWith('Independent') || groups[b].length - groups[a].length || a.localeCompare(b));
+  $('dealList').innerHTML = names.length ? names.map(g => `<div class="dgroup"><h3>${esc(g)}</h3><div class="cnt">${groups[g].length} ${groups[g].length === 1 ? 'deal' : 'deals'}</div>${groups[g].sort((a, b) => (a[0].kind === 'flag') - (b[0].kind === 'flag')).map(([d, p]) => {
+    const age = ageDays(d.seen);
+    return `<button type="button" class="ditem" data-go="${esc(p.id)}"><b>${esc(p.name)}</b><span class="meta">${p.d.toFixed(1)} mi · ${esc(p.neighborhood)} · seen ${ageText(age)}${age > STALE ? ' (check)' : ''}</span><br><span class="dt${d.kind === 'flag' ? ' flag' : ''}">${esc(d.text)}</span></button>`; }).join('')}</div>`).join('')
     : '<div class="empty">No deals of this kind right now.</div>';
 }
+$('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if (k) { dealKind = k; drawDeals(); } });
+const goListing = id => { location.hash = 'apartments'; setTimeout(() => openDetail(id), 30); };
+$('dealList').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
 
-// Roommates (Supabase)
+/* ---------- Landing ---------- */
+const heroSvg = $('heroMap');
+function drawHome() {
+  if (!campus || $('v-home').hidden) return;
+  const W = heroSvg.clientWidth, H = heroSvg.clientHeight; if (!W || !H) return;
+  const v = { lat: campus.center.lat + 0.0015, lng: campus.center.lng - 0.004, r: 1.05 };
+  const { s, X, Y } = baseLayer(W, H, v, true); let pins = '', placed = [];
+  const list = P.slice().sort((a, b) => (b.deals.length > 0) - (a.deals.length > 0) || a.d - b.d);
+  for (const p of list) { const x = X(p.lng), y = Y(p.lat); if (x < 30 || y < 40 || x > W - 30 || y > H - 10) continue;
+    const pp = Object.keys(p.prices).map(k => perPerson(p, k)).filter(n => n != null); if (!pp.length) continue;
+    const txt = money(Math.min(...pp)), w = txt.length * 7.4 + 18, box = [x - w / 2, y - 31, x + w / 2, y - 4];
+    if (placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) { pins = `<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)" opacity=".5"/>` + pins; continue; }
+    placed.push(box); const dk = p.deals.length > 0;
+    pins += `<path d="M${x - w / 2 + 13} ${y - 31}h${w - 26}a13 13 0 0 1 0 26h${-((w - 26) / 2 - 5)}l-5 5-5-5h${-((w - 26) / 2 - 5)}a13 13 0 0 1 0-26z" fill="${dk ? 'var(--ink)' : 'var(--card)'}" stroke="${dk ? 'var(--ink)' : 'var(--line)'}" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))"/><text x="${x}" y="${y - 13.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${dk ? 'var(--bg)' : 'var(--ink)'}">${txt}</text>`; }
+  heroSvg.innerHTML = s + pins;
+}
+const heroRO = new ResizeObserver(drawHome); heroRO.observe(heroSvg);
+function buildHome() {
+  const mgrs = new Set(P.map(p => p.manager).filter(Boolean)), real = DEALS.filter(d => d.kind !== 'flag');
+  const all = P.flatMap(p => Object.keys(p.prices).map(k => perPerson(p, k))).filter(n => n != null);
+  $('stats').innerHTML = [[P.length, 'places within five miles'], [money(Math.min(...all)), 'lowest rent per person'], [DEALS.length, 'specials advertised'], [Math.round(P.reduce((a, p) => a + p.walk, 0) / P.length) + ' min', 'average walk to the Quad']]
+    .map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('rail').innerHTML = real.map(d => { const p = P.find(x => x.id === d.listing); if (!p) return '';
+    return `<button type="button" class="dcard" data-go="${esc(p.id)}"><span class="dmt">${esc(p.manager || p.neighborhood)}</span><span class="dtx">${esc(d.text)}</span><span class="dnm">${esc(p.name)}</span><span class="dmt">${p.d.toFixed(1)} mi · seen ${ageText(ageDays(d.seen))}</span></button>`; }).join('');
+  $('hoodGrid').innerHTML = campus.neighborhoods.map(h => { const ps = P.filter(p => p.neighborhood === h); if (!ps.length) return '';
+    const lo = Math.min(...ps.flatMap(p => Object.keys(p.prices).map(k => perPerson(p, k))).filter(n => n != null));
+    return `<button type="button" class="hood" data-hood="${esc(h)}"><b>${esc(h)}</b><span>${ps.length} ${ps.length === 1 ? 'place' : 'places'} · from ${money(lo)} per person</span></button>`; }).join('');
+  drawHome();
+}
+$('rail').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
+$('hoodGrid').addEventListener('click', e => { const h = e.target.closest('[data-hood]')?.dataset.hood; if (!h) return; F = Object.assign({}, DEF, { hoods: [h] }); $('q').value = $('q2').value = ''; apply(); location.hash = 'apartments'; });
+$('hsearch').addEventListener('submit', e => { e.preventDefault(); const t = $('hType').value;
+  F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value }); $('q').value = $('q2').value = ''; apply(); location.hash = 'apartments'; });
+
+/* ---------- Hide map ---------- */
+function setMapHidden(on) { $('split').classList.toggle('nomap', on); $('mapTog').textContent = on ? 'Show map' : 'Hide map'; $('mapTog').setAttribute('aria-pressed', on); store.set('nomap', on); if (!on) setTimeout(drawMap, 460); }
+$('mapTog').addEventListener('click', () => setMapHidden(!$('split').classList.contains('nomap')));
+setMapHidden(store.get('nomap', false));
+
+/* ---------- Roommates ---------- */
 const AREAS = ['Campustown', 'Urbana near campus', 'Downtown Champaign', 'Farther out is fine'];
 const RTAGS = ['Early riser', 'Night owl', 'Very tidy', 'Relaxed about mess', 'Quiet', 'Social', 'Has a pet', 'Wants a pet-free place', 'Non-smoker', 'Works from home', 'Gym regular', 'Cooks a lot'];
 const KL = { have: 'Has a place', need: 'Needs a place', group: 'Forming a group' };
-let rSel = { areas: [], tags: [] }, posts = [], sb = null, me = null, mine = null;
+let rSel = { areas: [], tags: [] }, posts = [], me = null, backend = null;
 function drawRChips() { $('rAreas').innerHTML = chipHTML(AREAS.map(a => [a, a]), v => rSel.areas.includes(v), 'ra'); $('rTags').innerHTML = chipHTML(RTAGS.map(a => [a, a]), v => rSel.tags.includes(v), 'rt'); }
 function score(o) {
   const my = { budget: +$('rBudget').value || 0, move: $('rMove').value, areas: rSel.areas, tags: rSel.tags }; let s = 0;
@@ -145,11 +342,11 @@ function score(o) {
   s += Math.max(0, Math.min(25, 12 + ts)); return Math.round(s);
 }
 function drawPosts() {
-  const f = $('rmFilter').value, list = posts.filter(p => p.user_id !== me?.id && (!f || p.kind === f)).map(p => ({ ...p, m: score(p) })).sort((a, b) => b.m - a.m);
+  const f = $('rmFilter').value, list = posts.filter(p => p.user_id !== me && (!f || p.kind === f)).map(p => ({ ...p, m: score(p) })).sort((a, b) => b.m - a.m);
   $('rmCount').textContent = `${list.length} ${list.length === 1 ? 'post' : 'posts'}`;
-  $('rmList').innerHTML = list.length ? list.map(p => `<div class="mate"><div class="ch"><b style="font-size:17px">${esc(p.name)} · <span class="meta">${esc(p.year)}</span></b><span class="match">${p.m}% match</span></div>
-   <div class="meta">${esc(KL[p.kind] || '')} · up to ${money(+p.budget || 0)}/person · moving ${esc(p.move || 'flexible')}</div>${p.about ? `<div>${esc(p.about)}</div>` : ''}
-   <div class="tags">${[...(p.areas || []), ...(p.tags || [])].map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div><div class="meta">Reach out: <b style="color:var(--ink)">${esc(p.contact)}</b> · verified student</div></div>`).join('')
+  $('rmList').innerHTML = list.length ? list.map(p => `<div class="mate"><div class="top"><b style="font-size:17px">${esc(p.name)} <span class="note" style="display:inline">· ${esc(p.year)}</span></b><span class="match">${p.m}% match</span></div>
+   <div class="note">${esc(KL[p.kind] || '')} · up to ${money(+p.budget || 0)}/person · moving ${esc(p.move || 'flexible')}</div>${p.about ? `<div>${esc(p.about)}</div>` : ''}
+   <div class="badges">${[...(p.areas || []), ...(p.tags || [])].map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div><div class="note">Reach out: <b style="color:var(--ink)">${esc(p.contact)}</b></div></div>`).join('')
     : '<div class="empty">No other posts yet. Share the site with classmates so they can add theirs.</div>';
 }
 function fillForm(p) {
@@ -158,103 +355,96 @@ function fillForm(p) {
   drawRChips(); $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)';
 }
 const allowed = email => (campus.emailDomains || []).some(d => email.toLowerCase().endsWith('@' + d));
-async function loadPosts() {
-  const { data, error } = await sb.from('roommate_posts').select('*').eq('campus', campus.id).order('updated_at', { ascending: false }).limit(500);
-  if (error) { $('rmStatus').textContent = 'Could not load posts: ' + error.message; return; }
-  posts = data || []; mine = posts.find(p => p.user_id === me.id) || null; if (mine) fillForm(mine); drawPosts();
-}
-async function onSession(session) {
-  me = session?.user || null;
-  const ok = me && allowed(me.email || '');
-  $('signedOut').hidden = !!ok; $('signedIn').hidden = !ok; $('rmArea').hidden = !ok;
-  if (me && !ok) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
-  if (ok) { $('whoami').textContent = me.email; $('rmStatus').textContent = 'Post what you are looking for, then browse everyone else sorted by how well they match you.'; loadPosts(); }
-}
-function initRoommates() {
-  drawRChips();
-  const cfg = window.QUADSIDE_CONFIG || {};
-  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) { $('authBox').hidden = true; $('rmStatus').textContent = 'The roommate board is not connected yet. Add Supabase keys to config.js to turn it on.'; return; }
-  sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
+// Supabase backend (live site)
+function supabaseBackend(cfg) {
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const load = async () => { const { data, error } = await sb.from('roommate_posts').select('*').eq('campus', campus.id).order('updated_at', { ascending: false }).limit(500);
+    if (error) { $('rmStatus').textContent = 'Could not load posts: ' + error.message; return; } posts = data || []; const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); };
+  const onSession = async session => { const u = session?.user || null, ok = u && allowed(u.email || '');
+    $('signedOut').hidden = !!ok; $('signedIn').hidden = !ok; $('rmArea').hidden = !ok; me = ok ? u.id : null;
+    if (u && !ok) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
+    if (ok) { $('whoami').textContent = u.email; $('rmStatus').textContent = statusReady; load(); } };
   sb.auth.getSession().then(({ data }) => onSession(data.session));
-  sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== (me?.id || null)) onSession(session); });
+  sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
+  return {
+    async signIn(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '#roommates' } }); return error?.message; },
+    async signOut() { await sb.auth.signOut(); onSession(null); },
+    async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) load(); return error?.message; },
+    async remove() { const { error } = await sb.from('roommate_posts').delete().eq('user_id', me); if (!error) load(); return error?.message; }
+  };
+}
+// Claude artifact database backend (preview only; no email check there)
+async function artifactBackend() {
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) throw new Error('unavailable');
+  me = await user.id();
+  $('authBox').hidden = true; $('rmArea').hidden = false;
+  $('rmStatus').textContent = 'Preview: anyone who can open this page can post here. The live site requires a verified @' + campus.emailDomains[0] + ' email.';
+  $('rPrivacy').textContent = 'Anyone who can open this preview can read your post. Share a school email or social handle rather than a phone number.';
+  db.collection('roommates').onSnapshot(snap => { posts = snap.docs.map(x => ({ user_id: x.id, ...x.data() })); const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); },
+    () => { $('rmStatus').textContent = 'The roommate board could not load here.'; });
+  return { async save(p) { try { await db.doc('roommates/' + me).set(p); } catch (e) { return 'you may need edit access to this page'; } },
+           async remove() { try { await db.doc('roommates/' + me).delete(); } catch (e) { return 'try again'; } } };
+}
+async function initRoommates() {
+  drawRChips(); drawPosts();
+  const cfg = window.QUADSIDE_CONFIG || {};
+  if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); return; }
+  $('authBox').hidden = true;
+  if (window.claude?.use) { try { backend = await artifactBackend(); return; } catch (e) {} }
+  $('rmStatus').textContent = 'The roommate board is not connected yet. Add Supabase keys to config.js to turn it on.';
 }
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
   if (!allowed(email)) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
-  $('authMsg').textContent = 'Sending…';
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '#roommates' } });
-  $('authMsg').textContent = error ? 'Could not send the link: ' + error.message : 'Check ' + email + ' for a sign-in link. It may take a minute.';
+  $('authMsg').textContent = 'Sending…'; const err = await backend.signIn(email);
+  $('authMsg').textContent = err ? 'Could not send the link: ' + err : 'Check ' + email + ' for a sign-in link. It may take a minute.';
 });
-$('signOut').addEventListener('click', async () => { await sb.auth.signOut(); onSession(null); });
+$('signOut').addEventListener('click', () => backend?.signOut?.());
 $('rAreas').addEventListener('click', e => { const v = e.target.dataset.ra; if (v) { rSel.areas = tog(rSel.areas, v); drawRChips(); drawPosts(); } });
 $('rTags').addEventListener('click', e => { const v = e.target.dataset.rt; if (v) { rSel.tags = tog(rSel.tags, v); drawRChips(); drawPosts(); } });
 $('rmFilter').addEventListener('change', drawPosts);
 ['rBudget', 'rMove'].forEach(k => $(k).addEventListener('input', drawPosts));
 $('rmForm').addEventListener('submit', async e => {
-  e.preventDefault(); if (!sb || !me) return;
-  const p = { user_id: me.id, campus: campus.id, name: $('rName').value.trim().slice(0, 40), year: $('rYear').value, budget: +$('rBudget').value, move: $('rMove').value || null,
-    kind: $('rKind').value, areas: rSel.areas, tags: rSel.tags, about: $('rAbout').value.trim().slice(0, 400), contact: $('rContact').value.trim().slice(0, 80), updated_at: new Date().toISOString() };
-  $('rMsg').textContent = 'Saving…';
-  const { error } = await sb.from('roommate_posts').upsert(p);
-  $('rMsg').textContent = error ? 'Could not save: ' + error.message : 'Posted. Verified students can see it now.';
-  if (!error) { mine = p; $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)'; loadPosts(); }
+  e.preventDefault(); if (!backend || !me) return;
+  const p = { name: $('rName').value.trim().slice(0, 40), year: $('rYear').value, budget: +$('rBudget').value, move: $('rMove').value || null, kind: $('rKind').value,
+    areas: rSel.areas, tags: rSel.tags, about: $('rAbout').value.trim().slice(0, 400), contact: $('rContact').value.trim().slice(0, 80), updated_at: new Date().toISOString() };
+  $('rMsg').textContent = 'Saving…'; const err = await backend.save(p);
+  $('rMsg').textContent = err ? 'Could not save: ' + err + '. Your text is still in the form.' : 'Posted.';
+  if (!err) { $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)'; }
 });
 $('rDel').addEventListener('click', async () => {
-  const { error } = await sb.from('roommate_posts').delete().eq('user_id', me.id);
-  $('rMsg').textContent = error ? 'Could not remove the post: ' + error.message : 'Your post was removed.';
-  if (!error) { mine = null; $('rDel').hidden = true; $('rmFormTitle').textContent = 'Your post'; loadPosts(); }
+  const err = await backend.remove(); $('rMsg').textContent = err ? 'Could not remove the post: ' + err : 'Your post was removed.';
+  if (!err) { $('rDel').hidden = true; $('rmFormTitle').textContent = 'Your post'; }
 });
 
-// Listing events
-const PRESETS = [['Under $900 near campus', { price: 900, dist: 1 }], ['Studios & 1BRs', { types: ['studio', 'br1'] }], ['Pet friendly', { amen: ['pets'] }],
-  ['Furnished, by the bed', { amen: ['furnished'], lease: 'perPerson' }], ['Has a deal', { dealOnly: true, sort: 'deal' }],
-  ['Whole units for groups', { lease: 'perUnit', types: ['br2', 'br3', 'br4plus'] }], ['Utilities included', { amen: ['utilitiesIncluded'] }]];
-$('presets').innerHTML = PRESETS.map(([l], i) => `<button type="button" class="chip" data-p="${i}">${l}</button>`).join('');
-$('presets').addEventListener('click', e => { const i = e.target.dataset.p; if (i == null) return; F = Object.assign({}, DEF, PRESETS[i][1]); drawFilters(); render(); });
-$('filters').addEventListener('click', e => { const b = e.target.closest('button.chip'); if (!b) return;
-  if (b.dataset.t) F.types = tog(F.types, b.dataset.t); else if (b.dataset.h) F.hoods = tog(F.hoods, b.dataset.h); else if (b.dataset.l) F.lease = F.lease === b.dataset.l ? '' : b.dataset.l; else return;
-  drawFilters(); render(); });
-$('filters').addEventListener('change', e => { const a = e.target.dataset.a; if (a) { F.amen = tog(F.amen, a); render(); } });
-$('q').addEventListener('input', e => { F.q = e.target.value; render(); });
-$('price').addEventListener('input', e => { F.price = +e.target.value; render(); });
-$('dist').addEventListener('input', e => { F.dist = +e.target.value; render(); });
-for (const k of ['f27', 'dealOnly', 'savedOnly', 'unk']) $(k).addEventListener('change', e => { F[k] = e.target.checked; render(); });
-$('sort').addEventListener('change', e => { F.sort = e.target.value; render(); });
-const doReset = () => { F = Object.assign({}, DEF); drawFilters(); render(); };
-$('reset').addEventListener('click', doReset);
-$('cards').addEventListener('click', e => { if (e.target.id === 'reset2') return doReset(); const h = e.target.closest('.heart'); if (!h) return;
-  const id = h.dataset.s; saved.has(id) ? saved.delete(id) : saved.add(id); store.set('saved', [...saved]); render(); });
-$('openF').addEventListener('click', () => $('filters').classList.add('open'));
-$('closeF').addEventListener('click', () => $('filters').classList.remove('open'));
-msvg.addEventListener('click', e => { const id = e.target.closest('.dot')?.dataset.id; if (!id) return; let c = $('c-' + id); if (!c) { doReset(); c = $('c-' + id); }
-  c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); c.classList.add('hl'); setTimeout(() => c.classList.remove('hl'), 1800); });
-document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => { zoom = +b.dataset.z; document.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawMap(); }));
-$('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if (k) { dealKind = k; drawDeals(); } });
-
-// Routing
-const VIEWS = ['apartments', 'deals', 'roommates', 'about'];
+/* ---------- Routing ---------- */
+const VIEWS = ['home', 'apartments', 'deals', 'roommates', 'about'];
 function route() {
-  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'apartments';
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'home';
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
+  document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (v === 'apartments') drawMap();
+  closePop(); if (v === 'apartments') requestAnimationFrame(drawMap); else { scrollTo(0, 0); if (v === 'home') requestAnimationFrame(drawHome); }
 }
 window.addEventListener('hashchange', route);
 route();
 
-// Load data
+/* ---------- Data ---------- */
+const inline = window.QUADSIDE_DATA;
+const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
+  : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
-  const get = f => fetch(`data/${id}/${f}.json`).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  const [L, D, S] = await Promise.all([get('listings'), get('deals'), get('sources')]);
+  const [L, D, S] = await Promise.all(['listings', 'deals', 'sources'].map(f => getJSON(`data/${id}/${f}.json`)));
   SRC = S; DEALS = D;
   P = L.map(p => { const d = miles(campus.center, p); return { ...p, d, walk: Math.round(d * 25), bike: Math.max(1, Math.round(d * 7.5)), deals: D.filter(x => x.listing === p.id) }; })
        .filter(p => p.d <= (campus.radiusMiles || 5) + 0.5);
-  $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${P.filter(p => p.source === k).length}</td></tr>`).join('');
-  F = Object.assign({}, DEF, store.get('filters', {}));
-  drawFilters(); drawDeals(); render(); initRoommates();
+  $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
+  F = Object.assign({}, DEF, store.get('filters', {})); $('q').value = $('q2').value = F.q;
+  setZoom('campus'); drawPills(); drawDeals(); render(); buildHome(); initRoommates();
 }
-fetch('data/campuses.json').then(r => r.json()).then(list => {
-  $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} (${esc(c.city || c.name)})</option>`).join('') + '<option disabled>More campuses coming</option>';
+getJSON('data/campuses.json').then(list => {
+  $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';
   const pick = id => { campus = list.find(c => c.id === id) || list[0]; $('campus').value = campus.id; store.set('campus', campus.id); return loadCampus(campus.id); };
   $('campus').addEventListener('change', e => pick(e.target.value));
   return pick(store.get('campus', list[0].id));
