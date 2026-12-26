@@ -1,0 +1,204 @@
+[
+ {
+  "name": "Purdue Bell Tower",
+  "lat": 40.42728,
+  "lng": -86.91407
+ },
+ {
+  "name": "Hovde Hall of Administration (HOVD)",
+  "lat": 40.42824,
+  "lng": -86.91444
+ },
+ {
+  "name": "Purdue Student Union",
+  "lat": 40.42497,
+  "lng": -86.91127,
+  "aka": "Purdue Memorial Union, PMU"
+ },
+ {
+  "name": "Wilmeth Active Learning Center (WALC)",
+  "lat": 40.42741,
+  "lng": -86.91323,
+  "aka": "Library"
+ },
+ {
+  "name": "Hicks Undergraduate Library (HIKS)",
+  "lat": 40.42453,
+  "lng": -86.91266
+ },
+ {
+  "name": "Stewart Center (STEW)",
+  "lat": 40.42505,
+  "lng": -86.91276
+ },
+ {
+  "name": "Neil Armstrong Hall of Engineering (ARMS)",
+  "lat": 40.43098,
+  "lng": -86.91503
+ },
+ {
+  "name": "Materials Science and Electrical Engineering (MSEE)",
+  "lat": 40.42934,
+  "lng": -86.91267
+ },
+ {
+  "name": "Mechanical Engineering (ME)",
+  "lat": 40.42823,
+  "lng": -86.91289
+ },
+ {
+  "name": "Lawson Hall (LWSN)",
+  "lat": 40.42779,
+  "lng": -86.91699,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Haas (Felix) Hall (HAAS)",
+  "lat": 40.42682,
+  "lng": -86.91634
+ },
+ {
+  "name": "Hall of Data Science and AI (DSAI)",
+  "lat": 40.42896,
+  "lng": -86.91486
+ },
+ {
+  "name": "Mathematical Sciences Building (MATH)",
+  "lat": 40.42622,
+  "lng": -86.91578
+ },
+ {
+  "name": "Physics Building (PHYS)",
+  "lat": 40.4301,
+  "lng": -86.91347
+ },
+ {
+  "name": "R. B. Wetherill Laboratory of Chemistry (WTHR)",
+  "lat": 40.42647,
+  "lng": -86.9131
+ },
+ {
+  "name": "Forney Hall of Chemical Engineering (FRNY)",
+  "lat": 40.42952,
+  "lng": -86.914
+ },
+ {
+  "name": "Hampton Hall of Civil Engineering (HAMP)",
+  "lat": 40.43025,
+  "lng": -86.91481
+ },
+ {
+  "name": "Potter Engineering Center (POTR)",
+  "lat": 40.42753,
+  "lng": -86.91239
+ },
+ {
+  "name": "Knoy Hall (KNOY)",
+  "lat": 40.42777,
+  "lng": -86.91112,
+  "aka": "Polytechnic"
+ },
+ {
+  "name": "Krannert School of Management",
+  "lat": 40.42369,
+  "lng": -86.91096,
+  "aka": "Mitch Daniels School of Business"
+ },
+ {
+  "name": "Rawls Hall",
+  "lat": 40.42373,
+  "lng": -86.90982,
+  "aka": "Business"
+ },
+ {
+  "name": "Beering Hall (BRNG)",
+  "lat": 40.42557,
+  "lng": -86.91619,
+  "aka": "Liberal arts, education"
+ },
+ {
+  "name": "University Hall (UNIV)",
+  "lat": 40.42527,
+  "lng": -86.91519
+ },
+ {
+  "name": "Class of 1950 Lecture Hall (CL50)",
+  "lat": 40.42635,
+  "lng": -86.91506
+ },
+ {
+  "name": "Lilly Hall",
+  "lat": 40.42339,
+  "lng": -86.91815,
+  "aka": "Biology, agronomy"
+ },
+ {
+  "name": "Heine Pharmacy (RHPH)",
+  "lat": 40.42974,
+  "lng": -86.91602
+ },
+ {
+  "name": "Johnson Hall of Nursing (JNSN)",
+  "lat": 40.42941,
+  "lng": -86.91552
+ },
+ {
+  "name": "Lyles-Porter Hall (LYLE)",
+  "lat": 40.42098,
+  "lng": -86.91669,
+  "aka": "Health sciences"
+ },
+ {
+  "name": "Yue-Kong Pao Hall",
+  "lat": 40.42255,
+  "lng": -86.91298,
+  "aka": "Visual and performing arts"
+ },
+ {
+  "name": "Charles J. Lynn Hall of Veterinary Medicine",
+  "lat": 40.41948,
+  "lng": -86.91474
+ },
+ {
+  "name": "Philip E. Nelson Hall of Food Science (NLSN)",
+  "lat": 40.42157,
+  "lng": -86.9155
+ },
+ {
+  "name": "Krach Leadership Center (KRCH)",
+  "lat": 40.42758,
+  "lng": -86.92128
+ },
+ {
+  "name": "France A. Córdova Recreational Sports Center",
+  "lat": 40.42847,
+  "lng": -86.92243,
+  "aka": "CoRec, gym"
+ },
+ {
+  "name": "Student Health Center (PUSH)",
+  "lat": 40.43036,
+  "lng": -86.91606
+ },
+ {
+  "name": "Mackey Arena",
+  "lat": 40.43332,
+  "lng": -86.91617
+ },
+ {
+  "name": "Elliott Hall of Music (ELLT)",
+  "lat": 40.42787,
+  "lng": -86.91502
+ },
+ {
+  "name": "Hall for Discovery and Learning Research (DLR)",
+  "lat": 40.42123,
+  "lng": -86.92245,
+  "aka": "Discovery Park"
+ },
+ {
+  "name": "Birck Nanotechnology Center",
+  "lat": 40.42268,
+  "lng": -86.92463
+ }
+]

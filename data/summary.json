@@ -180,5 +180,31 @@
     "from": 374
    }
   }
+ },
+ "purdue": {
+  "places": 163,
+  "from": 338,
+  "rent": {
+   "studio": {
+    "middle": 987,
+    "from": 625
+   },
+   "br1": {
+    "middle": 1029,
+    "from": 675
+   },
+   "br2": {
+    "middle": 649,
+    "from": 338
+   },
+   "br3": {
+    "middle": 617,
+    "from": 366
+   },
+   "br4plus": {
+    "middle": 698,
+    "from": 429
+   }
+  }
  }
 }

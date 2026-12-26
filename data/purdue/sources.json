@@ -1,0 +1,42 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "BK": {
+  "name": "BK Management, current listings",
+  "url": "https://bkmgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "GR": {
+  "name": "Granite Student Living, current listings",
+  "url": "https://granitesl.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "SO": {
+  "name": "Sorola Properties, current listings",
+  "url": "https://sorola.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "TI": {
+  "name": "Titan Management Group, current listings",
+  "url": "https://titanmanagementgroup.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "DI": {
+  "name": "Distinctive Rental Properties, current listings",
+  "url": "https://distinctiverp.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MA": {
+  "name": "Management Advantage, current listings",
+  "url": "https://mgmtadvantage.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "WU": {
+  "name": "Weida Apartments, current listings",
+  "url": "https://weidamgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

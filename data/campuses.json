@@ -539,5 +539,74 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "College Station covers most of the large student buildings plus current listings from five local rental companies.",
   "board": false
+ },
+ {
+  "id": "purdue",
+  "name": "Purdue University",
+  "short": "Purdue",
+  "state": "IN",
+  "center": {
+   "lat": 40.42742,
+   "lng": -86.91404,
+   "label": "Bell Tower"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "purdue.edu"
+  ],
+  "emailHint": "you@purdue.edu",
+  "city": "West Lafayette",
+  "neighborhoods": [
+   "Chauncey Village",
+   "New Chauncey",
+   "North West Lafayette",
+   "Downtown Lafayette",
+   "Lafayette"
+  ],
+  "areas": [
+   "Chauncey Village",
+   "New Chauncey",
+   "North West Lafayette",
+   "Downtown Lafayette",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "WEST LAFAYETTE",
+     "lat": 40.4455,
+     "lng": -86.9145,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "LAFAYETTE",
+     "lat": 40.4165,
+     "lng": -86.878,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "CHAUNCEY VILLAGE",
+     "lat": 40.4205,
+     "lng": -86.9085
+    },
+    {
+     "label": "NEW CHAUNCEY",
+     "lat": 40.4305,
+     "lng": -86.9065
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Purdue covers most of the large student buildings plus current listings from seven local rental companies.",
+  "board": false
  }
 ]
