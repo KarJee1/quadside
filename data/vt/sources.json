@@ -1,0 +1,22 @@
+{
+ "PW": {
+  "name": "Pointe West Management, current listings",
+  "url": "https://pointewestmanagement.com/",
+  "seen": "2026-12-26"
+ },
+ "CM": {
+  "name": "CMG Leasing, current listings",
+  "url": "https://cmgleasing.com/search/",
+  "seen": "2026-12-26"
+ },
+ "RM": {
+  "name": "River Mountain Properties, current listings",
+  "url": "https://rivermountainprops.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RR": {
+  "name": "Roost Real Estate Group, current listings",
+  "url": "https://roostrealestategroup.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

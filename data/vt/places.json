@@ -1,0 +1,333 @@
+[
+ {
+  "name": "Burruss Hall",
+  "lat": 37.22904,
+  "lng": -80.42374,
+  "aka": "Administration"
+ },
+ {
+  "name": "Newman Library",
+  "lat": 37.22879,
+  "lng": -80.41916
+ },
+ {
+  "name": "Squires Student Center",
+  "lat": 37.22961,
+  "lng": -80.41795
+ },
+ {
+  "name": "Johnston Student Center",
+  "lat": 37.22925,
+  "lng": -80.42461
+ },
+ {
+  "name": "Torgersen Hall",
+  "lat": 37.22974,
+  "lng": -80.42006
+ },
+ {
+  "name": "McBryde Hall",
+  "lat": 37.23059,
+  "lng": -80.42178,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Pamplin Hall",
+  "lat": 37.22866,
+  "lng": -80.42467,
+  "aka": "Pamplin College of Business"
+ },
+ {
+  "name": "Data and Decision Sciences Building",
+  "lat": 37.23155,
+  "lng": -80.42746
+ },
+ {
+  "name": "Goodwin Hall",
+  "lat": 37.23232,
+  "lng": -80.42582,
+  "aka": "College of Engineering"
+ },
+ {
+  "name": "Norris Hall",
+  "lat": 37.22974,
+  "lng": -80.42315,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Holden Hall",
+  "lat": 37.23019,
+  "lng": -80.42238,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Hancock Hall",
+  "lat": 37.23026,
+  "lng": -80.42426,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Durham Hall",
+  "lat": 37.23167,
+  "lng": -80.42366,
+  "aka": "Electrical and industrial engineering"
+ },
+ {
+  "name": "Whittemore Hall",
+  "lat": 37.231,
+  "lng": -80.42443,
+  "aka": "Electrical engineering"
+ },
+ {
+  "name": "Patton Hall",
+  "lat": 37.22923,
+  "lng": -80.4222,
+  "aka": "Civil engineering"
+ },
+ {
+  "name": "Kelly Hall",
+  "lat": 37.2314,
+  "lng": -80.4224
+ },
+ {
+  "name": "Cowgill Hall",
+  "lat": 37.22992,
+  "lng": -80.42475,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Bishop-Favrao Hall",
+  "lat": 37.23004,
+  "lng": -80.42552,
+  "aka": "Building construction"
+ },
+ {
+  "name": "Burchard Hall",
+  "lat": 37.22962,
+  "lng": -80.42436
+ },
+ {
+  "name": "Hitt Hall",
+  "lat": 37.22943,
+  "lng": -80.42608
+ },
+ {
+  "name": "Robeson Hall",
+  "lat": 37.22803,
+  "lng": -80.42527,
+  "aka": "Physics"
+ },
+ {
+  "name": "Hahn Hall North",
+  "lat": 37.22834,
+  "lng": -80.4263,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Hahn Hall South",
+  "lat": 37.22789,
+  "lng": -80.42575,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Davidson Hall",
+  "lat": 37.22707,
+  "lng": -80.42519,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Derring Hall",
+  "lat": 37.22907,
+  "lng": -80.4256,
+  "aka": "Biology, geosciences"
+ },
+ {
+  "name": "Steger Hall",
+  "lat": 37.22104,
+  "lng": -80.42633
+ },
+ {
+  "name": "Fralin Life Science Institute",
+  "lat": 37.2241,
+  "lng": -80.4235
+ },
+ {
+  "name": "Goodwin Hall",
+  "lat": 37.23232,
+  "lng": -80.42582
+ },
+ {
+  "name": "New Classroom Building",
+  "lat": 37.22938,
+  "lng": -80.42695
+ },
+ {
+  "name": "Undergraduate Science Laboratory Building",
+  "lat": 37.22999,
+  "lng": -80.42741
+ },
+ {
+  "name": "Williams Hall",
+  "lat": 37.22787,
+  "lng": -80.42434,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Major Williams Hall",
+  "lat": 37.23103,
+  "lng": -80.42076
+ },
+ {
+  "name": "Shanks Hall",
+  "lat": 37.23168,
+  "lng": -80.41983,
+  "aka": "English"
+ },
+ {
+  "name": "Lane Hall",
+  "lat": 37.2309,
+  "lng": -80.41978
+ },
+ {
+  "name": "Wallace Hall",
+  "lat": 37.22295,
+  "lng": -80.42425,
+  "aka": "Human sciences"
+ },
+ {
+  "name": "Litton-Reaves Hall",
+  "lat": 37.22151,
+  "lng": -80.42394,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Hutcheson Hall",
+  "lat": 37.22567,
+  "lng": -80.42297,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Cheatham Hall",
+  "lat": 37.22387,
+  "lng": -80.42255,
+  "aka": "Natural resources"
+ },
+ {
+  "name": "Saunders Hall",
+  "lat": 37.22492,
+  "lng": -80.42435
+ },
+ {
+  "name": "Seitz Hall",
+  "lat": 37.22476,
+  "lng": -80.42363
+ },
+ {
+  "name": "Price Hall",
+  "lat": 37.22574,
+  "lng": -80.42408
+ },
+ {
+  "name": "Graduate Life Center",
+  "lat": 37.22829,
+  "lng": -80.41758
+ },
+ {
+  "name": "Virginia-Maryland College of Veterinary Medicine",
+  "lat": 37.21759,
+  "lng": -80.42772
+ },
+ {
+  "name": "Virginia Tech Math Emporium",
+  "lat": 37.23325,
+  "lng": -80.43431,
+  "aka": "Math Emporium"
+ },
+ {
+  "name": "Center for the Arts at Virginia Tech",
+  "lat": 37.23188,
+  "lng": -80.41813,
+  "aka": "Moss Arts Center"
+ },
+ {
+  "name": "War Memorial Hall",
+  "lat": 37.22634,
+  "lng": -80.42066,
+  "aka": "Gym"
+ },
+ {
+  "name": "McComas Hall",
+  "lat": 37.22021,
+  "lng": -80.42249,
+  "aka": "Health center, gym"
+ },
+ {
+  "name": "Cassell Coliseum",
+  "lat": 37.22257,
+  "lng": -80.41901,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Merryman Athletic Center",
+  "lat": 37.22154,
+  "lng": -80.41907
+ },
+ {
+  "name": "Dietrick Hall",
+  "lat": 37.22453,
+  "lng": -80.42112,
+  "aka": "Dining"
+ },
+ {
+  "name": "Owens Hall",
+  "lat": 37.22671,
+  "lng": -80.41889,
+  "aka": "Dining"
+ },
+ {
+  "name": "West End Market",
+  "lat": 37.22327,
+  "lng": -80.422,
+  "aka": "Dining"
+ },
+ {
+  "name": "Pritchard Hall",
+  "lat": 37.22425,
+  "lng": -80.41966
+ },
+ {
+  "name": "Slusher Hall",
+  "lat": 37.22544,
+  "lng": -80.42232
+ },
+ {
+  "name": "West Ambler Johnston Hall",
+  "lat": 37.22307,
+  "lng": -80.42117
+ },
+ {
+  "name": "East Ambler Johnston Hall",
+  "lat": 37.22318,
+  "lng": -80.42077
+ },
+ {
+  "name": "Harper Hall",
+  "lat": 37.2227,
+  "lng": -80.4231
+ },
+ {
+  "name": "Hoge Hall",
+  "lat": 37.22449,
+  "lng": -80.41847
+ },
+ {
+  "name": "Payne Hall",
+  "lat": 37.22582,
+  "lng": -80.42
+ },
+ {
+  "name": "Transit Center",
+  "lat": 37.2307,
+  "lng": -80.42589
+ }
+]

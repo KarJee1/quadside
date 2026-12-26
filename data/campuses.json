@@ -1052,5 +1052,75 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Columbia covers current listings from four local rental companies. Most of the large student buildings are not listed yet, because their sites did not show prices.",
   "board": false
+ },
+ {
+  "id": "vt",
+  "name": "Virginia Tech",
+  "short": "VA Tech",
+  "state": "VA",
+  "center": {
+   "lat": 37.22904,
+   "lng": -80.42374,
+   "label": "Burruss Hall",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "vt.edu"
+  ],
+  "emailHint": "you@vt.edu",
+  "city": "Blacksburg",
+  "neighborhoods": [
+   "Downtown",
+   "North Main & Giles Road",
+   "Toms Creek & Patrick Henry",
+   "Prices Fork & Hethwood",
+   "South Main & Airport",
+   "Knollwood & South Blacksburg"
+  ],
+  "areas": [
+   "Downtown",
+   "North Main & Giles Road",
+   "Toms Creek & Patrick Henry",
+   "Prices Fork & Hethwood",
+   "South Main & Airport",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "BLACKSBURG",
+     "lat": 37.2205,
+     "lng": -80.433,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 37.2305,
+     "lng": -80.413
+    },
+    {
+     "label": "NORTH MAIN",
+     "lat": 37.243,
+     "lng": -80.415
+    },
+    {
+     "label": "HETHWOOD",
+     "lat": 37.221,
+     "lng": -80.45
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Blacksburg covers current listings from four local rental companies. Some large student buildings are not listed yet.",
+  "board": false
  }
 ]

@@ -362,5 +362,31 @@
     "from": 388
    }
   }
+ },
+ "vt": {
+  "places": 121,
+  "from": 499,
+  "rent": {
+   "studio": {
+    "middle": 1160,
+    "from": 865
+   },
+   "br1": {
+    "middle": 1400,
+    "from": 995
+   },
+   "br2": {
+    "middle": 848,
+    "from": 613
+   },
+   "br3": {
+    "middle": 717,
+    "from": 508
+   },
+   "br4plus": {
+    "middle": 700,
+    "from": 499
+   }
+  }
  }
 }
