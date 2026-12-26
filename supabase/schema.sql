@@ -4,7 +4,10 @@
 create or replace function public.is_student()
 returns boolean language sql stable set search_path = '' as $$
   select coalesce(lower(auth.jwt() ->> 'email') like '%@illinois.edu', false)
+     and not coalesce(auth.jwt() -> 'amr' @> '[{"method":"password"}]'::jsonb, false)
 $$;
+-- Password sessions are refused on purpose. The site only signs in with emailed codes, but the auth API also
+-- accepts passwords, so someone could pre-register a student's address with a password of their own.
 -- Adding a campus: extend the check above, e.g. "... or lower(auth.jwt()->>'email') like '%@purdue.edu'".
 
 create table if not exists public.roommate_posts (
@@ -40,7 +43,13 @@ create policy "students update own post" on public.roommate_posts
 
 drop policy if exists "students delete own post" on public.roommate_posts;
 create policy "students delete own post" on public.roommate_posts
-  for delete to authenticated using (user_id = (select auth.uid()));
+  for delete to authenticated using ((select public.is_student()) and user_id = (select auth.uid()));
+
+create or replace function public.stamp_post() returns trigger language plpgsql set search_path = '' as $$
+begin new.updated_at := now(); return new; end $$;
+revoke execute on function public.stamp_post from public, anon, authenticated;
+drop trigger if exists stamp_post on public.roommate_posts;
+create trigger stamp_post before insert or update on public.roommate_posts for each row execute function public.stamp_post();
 
 -- Optional but recommended: refuse sign-ups from other domains entirely.
 -- Register this as a "Before User Created" hook under Authentication > Hooks (type: Postgres function).
@@ -68,6 +77,7 @@ create table if not exists public.listing_reports (
 );
 alter table public.listing_reports enable row level security;
 revoke all on public.listing_reports from anon, authenticated;
+revoke all on sequence public.listing_reports_id_seq from anon, authenticated;
 grant insert (campus, listing, field, details) on public.listing_reports to anon, authenticated;
 drop policy if exists "anyone can report" on public.listing_reports;
 create policy "anyone can report" on public.listing_reports for insert to anon, authenticated with check (true);

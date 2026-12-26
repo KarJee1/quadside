@@ -9,7 +9,8 @@ data.files = Object.fromEntries(files.map(f => [f, 'data:image/jpeg;base64,' + r
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 let html = read('index.html')
   .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)
-  .replace(/<script src="https:\/\/cdn\.jsdelivr[^>]*><\/script>\n?/, '')
+  .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, '')
+  .replace(/<script src="assets\/vendor\/[^>]*><\/script>\n?/, '')
   .replace('<script src="config.js"></script>', () => `<script>window.QUADSIDE_DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`)
   .replace('<script src="assets/app.js"></script>', () => `<script>\n${safe(read('assets/app.js'))}</script>`)
   .replace('<meta name="description"', '<meta name="claude:search"');

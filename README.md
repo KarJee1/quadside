@@ -63,3 +63,10 @@ Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, 
 - Coverage is what landlords' own listing pages and public listing sites showed in December 2026: 272 properties. Houses, sublets and many small private landlords are not included.
 - Bathroom counts, lease lengths and many amenities are often missing from sources.
 - "Rent special advertised" deals come from a listing site's specials filter without details.
+
+## Security notes
+
+- `index.html` sets a content security policy. A new outside host (images, APIs, a different Supabase project) must be added there or the browser blocks it.
+- `assets/vendor/` holds the Supabase client, copied from the npm package `@supabase/supabase-js` (`dist/umd/supabase.js`). To update, replace the file and its name in `index.html`.
+- The key in `config.js` is the publishable one and is meant to be public. Never commit a `sb_secret_` or `service_role` key.
+- Escape anything from data or users with `esc()` before it goes into HTML.

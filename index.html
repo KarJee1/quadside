@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://maps.googleapis.com; connect-src 'self' https://ltgqazefprjjeqwhmvxn.supabase.co https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'self'">
 <title>Quadmere: UIUC Apartments</title>
 <meta name="description" content="Quadmere is a student apartment search for the University of Illinois Urbana-Champaign area. A large map sits beside a scrolling list of about 270 apartments with prices for every floor plan, filters open from pills along the top, and each listing opens in a side panel. It also lists current deals by management company and a roommate board for verified students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,7 +116,7 @@
  <p class="lede">Amenities, pet rules and parking fees were looked up building by building in December 2026, on each building's own site where it could be read and on its listing page otherwise; every listing links to the page used. Anything that page does not mention counts as unknown rather than no; turn on "Include unknowns" under More to see those places. Campus building locations and address lookup come from OpenStreetMap (© OpenStreetMap contributors). Building pictures are views from above taken by the USDA and USGS, some from 2019, so newer buildings may not appear, and places with no picture show an icon. Bus times come from the Champaign-Urbana Mass Transit District's published fall 2026 weekday schedule. Monthly totals only add fees a listing publishes, so ask about anything marked as not listed. Houses, sublets and many small private landlords are not included.</p>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/vendor/supabase-2.121.0.js"></script>
 <script src="config.js"></script>
 <script src="assets/app.js"></script>
 </body>

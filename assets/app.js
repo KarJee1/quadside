@@ -743,8 +743,9 @@ $('rDel').addEventListener('click', async () => {
 
 /* ---------- Routing ---------- */
 const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about'];
+const safeDecode = s => { try { return decodeURIComponent(s); } catch { return null; } };   // a mangled link opens the list
 function route() {
-  const [h, arg] = location.hash.slice(1).split('/'), v = VIEWS.includes(h) ? h : 'home', id = arg ? decodeURIComponent(arg) : null;
+  const [h, arg] = location.hash.slice(1).split('/'), v = VIEWS.includes(h) ? h : 'home', id = arg ? safeDecode(arg) : null;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
