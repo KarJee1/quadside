@@ -467,7 +467,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Columbus covers many student buildings plus current listings from six local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "tamu",
@@ -538,7 +538,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "College Station covers most of the large student buildings plus current listings from five local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "purdue",
@@ -607,7 +607,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Purdue covers most of the large student buildings plus current listings from seven local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "psu",
@@ -683,7 +683,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "State College covers most of the student buildings downtown and along Toftrees and Vairo, plus The Apartment Store, ARPM and three other local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "iu",
@@ -758,7 +758,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Bloomington covers several of the large student buildings plus current listings from eight local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "uw",
@@ -837,7 +837,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Madison covers several of the large student buildings plus current listings from six local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "utk",
@@ -907,7 +907,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Knoxville covers most of the large student buildings plus current listings from three local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "iowa",
@@ -978,7 +978,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Iowa City covers current listings from six local rental companies plus two of the large student buildings.",
-  "board": false
+  "board": true
  },
  {
   "id": "mizzou",
@@ -993,10 +993,10 @@
   },
   "radiusMiles": 5,
   "emailDomains": [
-   "missouri.edu",
-   "umsystem.edu"
+   "mail.missouri.edu",
+   "missouri.edu"
   ],
-  "emailHint": "you@missouri.edu",
+  "emailHint": "you@mail.missouri.edu",
   "city": "Columbia",
   "neighborhoods": [
    "Downtown",
@@ -1051,7 +1051,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Columbia covers current listings from four local rental companies. Most of the large student buildings are not listed yet, because their sites did not show prices.",
-  "board": false
+  "board": true
  },
  {
   "id": "vt",
@@ -1121,7 +1121,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Blacksburg covers current listings from four local rental companies. Some large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uga",
@@ -1192,7 +1192,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Athens covers current listings from three local rental companies. The large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "auburn",
@@ -1259,7 +1259,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Auburn covers current listings from six local rental companies and two student communities. The large downtown student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "ua",
@@ -1327,7 +1327,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Tuscaloosa covers current listings from five local rental companies and one student community. Many large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uark",
@@ -1394,7 +1394,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Fayetteville covers current listings from six local rental companies and one student community. Many large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uva",
@@ -1461,7 +1461,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Charlottesville covers current listings from three local rental companies and two large student buildings. Many other student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "umn",
@@ -1535,7 +1535,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Minneapolis covers current listings from two local rental companies and six student buildings. Many other student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "cu",
@@ -1601,7 +1601,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Boulder covers fall listings from three local rental companies. The large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "ut",
@@ -1615,9 +1615,11 @@
   },
   "radiusMiles": 5,
   "emailDomains": [
+   "my.utexas.edu",
+   "eid.utexas.edu",
    "utexas.edu"
   ],
-  "emailHint": "you@utexas.edu",
+  "emailHint": "you@my.utexas.edu",
   "city": "Austin",
   "neighborhoods": [
    "West Campus",
@@ -1666,7 +1668,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Austin covers current listings from four local rental companies, mostly condos, houses and small buildings. The large student high-rises are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "pitt",
@@ -1740,7 +1742,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Pittsburgh covers current listings from four local rental companies in Oakland, the South Side and nearby. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "ucsb",
@@ -1799,7 +1801,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Isla Vista covers published 2027-2028 rates from two local rental companies. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "isu",
@@ -1871,7 +1873,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Ames covers published August 2027 listings from two local rental companies. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "ksu",
@@ -1933,7 +1935,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Manhattan covers current listings from three local rental companies. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "ilstu",
@@ -1995,7 +1997,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Normal covers fall 2027 student listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "okst",
@@ -2055,7 +2057,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Stillwater covers current listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "bsu",
@@ -2113,7 +2115,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Muncie covers current listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "wvu",
@@ -2177,7 +2179,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Morgantown covers current listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "baylor",
@@ -2232,7 +2234,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Waco covers current listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "appstate",
@@ -2292,7 +2294,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Boone covers current listings from one local rental company. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "bgsu",
@@ -2348,7 +2350,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Bowling Green covers the 2027-28 student list of one local rental company. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "usc",
@@ -2408,7 +2410,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "USC covers current listings from one local rental company, all close to campus. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "calpoly",
@@ -2474,7 +2476,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Cal Poly covers current listings from two local rental companies. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "csuchico",
@@ -2536,7 +2538,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Chico covers current listings from one local rental company, most of them within a mile of campus. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "temple",
@@ -2599,7 +2601,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Temple covers current listings from one local rental company, which adds about $50 a month per person for water, sewer and trash at many of its buildings. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "arizona",
@@ -2669,7 +2671,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Tucson covers current listings from one local rental company, most of them within a mile of campus. Many other landlords and the large student buildings are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uni",
@@ -2732,7 +2734,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Cedar Falls covers current listings from one local rental company. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "gasou",
@@ -2794,7 +2796,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Statesboro covers current listings from two local rental companies and five student communities. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uky",
@@ -2861,7 +2863,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Lexington covers current listings from four local rental companies and one student community. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "wku",
@@ -2875,9 +2877,10 @@
   },
   "radiusMiles": 5,
   "emailDomains": [
+   "topper.wku.edu",
    "wku.edu"
   ],
-  "emailHint": "you@wku.edu",
+  "emailHint": "you@topper.wku.edu",
   "city": "Bowling Green",
   "neighborhoods": [
    "College Hill",
@@ -2919,7 +2922,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Bowling Green covers current listings from three local rental companies. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "uvm",
@@ -2988,6 +2991,6 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Burlington covers current listings from two local rental companies. Leases there usually start in June. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  }
 ]
