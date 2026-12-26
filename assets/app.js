@@ -1,4 +1,4 @@
-// Quadside front end. Plain JavaScript, no build step.
+// Quadmere front end. Plain JavaScript, no build step.
 // Listings: data/<campus>/*.json (or window.QUADSIDE_DATA when inlined).
 // Roommates: Supabase when config.js has keys (live site); the Claude artifact database in the preview.
 (() => {

@@ -1,4 +1,4 @@
-# Quadside
+# Quadmere
 
 Student apartment search, starting with the University of Illinois Urbana-Champaign.
 

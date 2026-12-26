@@ -1,4 +1,4 @@
--- Quadside roommate board and listing reports. Run once in the Supabase SQL editor.
+-- Quadmere roommate board and listing reports. Run once in the Supabase SQL editor.
 -- Only signed-in users whose verified email is on a campus domain can read or write posts.
 
 create or replace function public.is_student()

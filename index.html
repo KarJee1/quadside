@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quadside: UIUC Apartments</title>
-<meta name="description" content="Quadside is a student apartment search for the University of Illinois Urbana-Champaign area. A large map sits beside a scrolling list of about 270 apartments with prices for every floor plan, filters open from pills along the top, and each listing opens in a side panel. It also lists current deals by management company and a roommate board for verified students.">
+<title>Quadmere: UIUC Apartments</title>
+<meta name="description" content="Quadmere is a student apartment search for the University of Illinois Urbana-Champaign area. A large map sits beside a scrolling list of about 270 apartments with prices for every floor plan, filters open from pills along the top, and each listing opens in a side panel. It also lists current deals by management company and a roommate board for verified students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="bar">
- <a class="logo" href="#home" aria-label="Quadside home"><span class="mark" aria-hidden="true"></span><span class="word">Quadside</span></a>
+ <a class="logo" href="#home" aria-label="Quadmere home"><span class="mark" aria-hidden="true"></span><span class="word">Quadmere</span></a>
  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search buildings, streets, companies" aria-label="Search listings"></label>
  <nav aria-label="Sections"><a href="#apartments">Search</a><a href="#deals">Deals</a><a href="#roommates">Roommates</a><a href="#about">About</a></nav>
  <select id="campus" aria-label="Campus"></select>
@@ -110,7 +110,7 @@
  <p class="lede">Listings come from the public sources below, each with the date it was last checked. Prices are the lowest advertised rent for each floor plan, and any price older than 45 days is flagged. Pins come from the US Census address finder, OpenStreetMap, or the landlord's own map, and can be off by a building or two; two pins (Anthony Drive and The Village at Colbert Park) are rougher. Where a landlord lists both, the price shown is for August 2027 and any earlier units are noted. Distances are straight-line from the Main Quad, or from any point you choose; walk times assume 3 mph on a route 25% longer than straight-line.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Checked</th><th>Listings</th></tr></thead><tbody id="srcRows"></tbody></table></div>
  <h3>How to read a price</h3>
- <p class="lede">Student buildings that lease by the bed quote rent per person, so "4BR $829" means $829 for your room. Whole-unit rentals quote rent for the apartment, and Quadside also shows an even split per person. Where a source did not say which, the basis was inferred from its price pattern. "Any plan" means the source gave one starting price without a floor plan.</p>
+ <p class="lede">Student buildings that lease by the bed quote rent per person, so "4BR $829" means $829 for your room. Whole-unit rentals quote rent for the apartment, and Quadmere also shows an even split per person. Where a source did not say which, the basis was inferred from its price pattern. "Any plan" means the source gave one starting price without a floor plan.</p>
  <h3>Known gaps</h3>
  <p class="lede">Amenities, pet rules and parking fees were looked up building by building in December 2026, on each building's own site where it could be read and on its listing page otherwise; every listing links to the page used. Anything that page does not mention counts as unknown rather than no; turn on "Include unknowns" under More to see those places. Campus building locations and address lookup come from OpenStreetMap (© OpenStreetMap contributors). Building pictures are views from above taken by the USDA and USGS, some from 2019, so newer buildings may not appear, and places with no picture show an icon. Bus times come from the Champaign-Urbana Mass Transit District's published fall 2026 weekday schedule. Monthly totals only add fees a listing publishes, so ask about anything marked as not listed. Houses, sublets and many small private landlords are not included.</p>
 </section>
