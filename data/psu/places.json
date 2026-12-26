@@ -1,0 +1,241 @@
+[
+ {
+  "name": "Old Main",
+  "lat": 40.79647,
+  "lng": -77.86283
+ },
+ {
+  "name": "Pattee Library",
+  "lat": 40.7978,
+  "lng": -77.86622,
+  "aka": "Paterno Library"
+ },
+ {
+  "name": "Hetzel Union Building",
+  "lat": 40.79824,
+  "lng": -77.86118,
+  "aka": "HUB"
+ },
+ {
+  "name": "Willard Building",
+  "lat": 40.79576,
+  "lng": -77.86439
+ },
+ {
+  "name": "Joab L Thomas Building",
+  "lat": 40.80072,
+  "lng": -77.8605,
+  "aka": "Thomas Building"
+ },
+ {
+  "name": "Eric J. Barron Innovation Hub",
+  "lat": 40.79235,
+  "lng": -77.86283
+ },
+ {
+  "name": "Business Building",
+  "lat": 40.8038,
+  "lng": -77.86523,
+  "aka": "Smeal College of Business"
+ },
+ {
+  "name": "Westgate Building",
+  "lat": 40.79364,
+  "lng": -77.86834,
+  "aka": "Computer science, IST"
+ },
+ {
+  "name": "Hammond Building",
+  "lat": 40.79369,
+  "lng": -77.86307,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Engineering Design and Innovation Building",
+  "lat": 40.79146,
+  "lng": -77.87082
+ },
+ {
+  "name": "Leonhard Building",
+  "lat": 40.79132,
+  "lng": -77.86987
+ },
+ {
+  "name": "Sackett Building",
+  "lat": 40.79475,
+  "lng": -77.86264
+ },
+ {
+  "name": "Chambers Building",
+  "lat": 40.79836,
+  "lng": -77.86781,
+  "aka": "Education"
+ },
+ {
+  "name": "Osmond Laboratory",
+  "lat": 40.79865,
+  "lng": -77.86239,
+  "aka": "Physics"
+ },
+ {
+  "name": "Davey Laboratory",
+  "lat": 40.79817,
+  "lng": -77.86286
+ },
+ {
+  "name": "McAllister Building",
+  "lat": 40.79759,
+  "lng": -77.86222,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Mueller Laboratory",
+  "lat": 40.79903,
+  "lng": -77.86431,
+  "aka": "Biology"
+ },
+ {
+  "name": "Huck Life Sciences Building",
+  "lat": 40.80106,
+  "lng": -77.86128
+ },
+ {
+  "name": "Millennium Science Complex",
+  "lat": 40.80194,
+  "lng": -77.85981
+ },
+ {
+  "name": "Forum Building",
+  "lat": 40.80003,
+  "lng": -77.86632
+ },
+ {
+  "name": "Boucke Building",
+  "lat": 40.79918,
+  "lng": -77.86185
+ },
+ {
+  "name": "Sparks Building",
+  "lat": 40.79698,
+  "lng": -77.86576
+ },
+ {
+  "name": "Susan Welch Liberal Arts Building",
+  "lat": 40.79929,
+  "lng": -77.86958
+ },
+ {
+  "name": "Carnegie Building",
+  "lat": 40.79647,
+  "lng": -77.8649
+ },
+ {
+  "name": "Health and Human Development Building",
+  "lat": 40.79627,
+  "lng": -77.86039
+ },
+ {
+  "name": "Biobehavioral Health Building",
+  "lat": 40.79676,
+  "lng": -77.86074
+ },
+ {
+  "name": "Nursing Sciences Building",
+  "lat": 40.79656,
+  "lng": -77.85988
+ },
+ {
+  "name": "Agricultural Science and Industries Building",
+  "lat": 40.80346,
+  "lng": -77.86388
+ },
+ {
+  "name": "Forest Resources Building",
+  "lat": 40.8048,
+  "lng": -77.86402
+ },
+ {
+  "name": "Erickson Food Science Building",
+  "lat": 40.80397,
+  "lng": -77.86234
+ },
+ {
+  "name": "Deike Building",
+  "lat": 40.79424,
+  "lng": -77.86543
+ },
+ {
+  "name": "Hosler Building",
+  "lat": 40.79468,
+  "lng": -77.86584
+ },
+ {
+  "name": "Lewis Katz Building",
+  "lat": 40.80739,
+  "lng": -77.86648,
+  "aka": "Penn State Law"
+ },
+ {
+  "name": "Stuckeman Family Building",
+  "lat": 40.80111,
+  "lng": -77.86671,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Music Building",
+  "lat": 40.79944,
+  "lng": -77.86707
+ },
+ {
+  "name": "Student Health Center",
+  "lat": 40.80284,
+  "lng": -77.86001
+ },
+ {
+  "name": "Intramural Building",
+  "lat": 40.8077,
+  "lng": -77.85922,
+  "aka": "IM Building, gym"
+ },
+ {
+  "name": "Rec Hall",
+  "lat": 40.79548,
+  "lng": -77.86896
+ },
+ {
+  "name": "White Building",
+  "lat": 40.79849,
+  "lng": -77.8592,
+  "aka": "Gym"
+ },
+ {
+  "name": "Bryce Jordan Center",
+  "lat": 40.8086,
+  "lng": -77.85556
+ },
+ {
+  "name": "Pegula Ice Arena",
+  "lat": 40.80661,
+  "lng": -77.85704
+ },
+ {
+  "name": "Findlay Commons",
+  "lat": 40.80644,
+  "lng": -77.86228
+ },
+ {
+  "name": "Pollock Commons",
+  "lat": 40.80195,
+  "lng": -77.8565
+ },
+ {
+  "name": "Redifer Commons",
+  "lat": 40.79956,
+  "lng": -77.85596
+ },
+ {
+  "name": "Waring Commons",
+  "lat": 40.79578,
+  "lng": -77.86739
+ }
+]

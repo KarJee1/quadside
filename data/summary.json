@@ -206,5 +206,31 @@
     "from": 429
    }
   }
+ },
+ "psu": {
+  "places": 95,
+  "from": 542,
+  "rent": {
+   "studio": {
+    "middle": 1240,
+    "from": 775
+   },
+   "br1": {
+    "middle": 1450,
+    "from": 1095
+   },
+   "br2": {
+    "middle": 1073,
+    "from": 648
+   },
+   "br3": {
+    "middle": 879,
+    "from": 542
+   },
+   "br4plus": {
+    "middle": 1035,
+    "from": 550
+   }
+  }
  }
 }

@@ -1,0 +1,22 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "WSV": {
+  "name": "Westside Village, current listings",
+  "url": "https://westsidevillage.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CRE": {
+  "name": "Continental Real Estate, current listings",
+  "url": "https://continentalre.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "NIT": {
+  "name": "Nittany Property Management, current listings",
+  "url": "https://nittany.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}
