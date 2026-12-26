@@ -7,6 +7,6 @@ window.QUADSIDE_CONFIG = {
   turnstileKey: '0x4AAAAAAHB9va7sl3EnGXDE',
   // Shows a Google Street View of the open listing. Public by design: it only works on quadmere.com. See "Building pictures" in README.md.
   googleMapsKey: 'AIzaSyCQlE6hvggkAd2aug9SDMfmk-z6hAXDaOM',
-  // Street View pictures in the list too. Google bills these above 10,000 a month, so set a daily quota before turning this on.
-  streetThumbs: false
+  // Street View pictures in the list too. Google bills these above 10,000 a month, so the Google project has a limit of 300 a day; past it the list shows satellite.
+  streetThumbs: true
 };

@@ -151,6 +151,7 @@ function cropOf(p) {
   return x > w / 2 && x < 1 - w / 2 && y > w / 2 && y < 1 - w / 2 ? { g, x, y, w } : null;
 }
 function paintCrops() {
+  watchStreet();
   document.querySelectorAll('canvas[data-tiles]:not([data-seen])').forEach(c => { c.dataset.seen = 1; tileWatch.observe(c); });
   const todo = [...document.querySelectorAll('canvas[data-crop]')]; if (!todo.length) return;
   if (!cropImg) { cropImg = new Image(); cropImg.onload = paintCrops; cropImg.src = asset(satImg().src); return; }
@@ -166,20 +167,21 @@ async function paintTiles(c) {
   const { tiles, maxZoom: z } = campus.map.satellite, N = 2 ** z, a = p.lat * Math.PI / 180, x = (p.lng + 180) / 360 * N, y = (1 - Math.asinh(Math.tan(a)) / Math.PI) / 2 * N;
   const w = CROP_M / (40075017 * Math.cos(a) / N), h = w * c.height / c.width, k = c.width / w, x0 = x - w / 2, y0 = y - h / 2, jobs = [];
   for (let i = Math.floor(x0); i <= x0 + w; i++) for (let j = Math.floor(y0); j <= y0 + h; j++) jobs.push(tilePic(tiles.replace('{z}', z).replace('{x}', i).replace('{y}', j)).then(t => [t, i, j]));
-  const got = await Promise.all(jobs); if (got.some(g => !g[0])) { if (c.parentElement) c.parentElement.innerHTML = thumb(p); return; }
+  const got = await Promise.all(jobs); if (got.some(g => !g[0])) { setPic(c.parentElement, thumb(p)); return; }
   const g = c.getContext('2d'); for (const [t, i, j] of got) g.drawImage(t, (i - x0) * k, (j - y0) * k, k + 1, k + 1);
 }
 const tileWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { tileWatch.unobserve(e.target); paintTiles(e.target); } }, { rootMargin: '300px' });
 function pictures(p) {
-  const { googleMapsKey: key, streetThumbs } = window.QUADSIDE_CONFIG || {}, out = [];
+  const out = [];
   // Openly licensed photos, or ones the owner gave permission for. The credit and license links are required.
   for (const f of p.photos || []) if (!inline) out.push({ src: f.url, alt: p.name, credit: `Photo: ${f.by}${f.year ? ', ' + f.year : ''}`, link: f.link, license: f.license });
-  if (key && streetThumbs) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Maps', street: true });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
   else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
   else if (!p.noAerial && canTile()) out.push({ tiles: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block · USGS', pin: true });
   return out;
 }
+// Swap the picture in a box and keep its save button.
+function setPic(box, pic) { if (!box) return; box.querySelectorAll(':scope > :not(button)').forEach(x => x.remove()); typeof pic === 'string' ? box.insertAdjacentHTML('afterbegin', pic) : box.prepend(pic); }
 function picHTML(p, i = 0) {
   const x = pictures(p)[i]; if (!x) return thumb(p);
   if (x.crop || x.tiles) return `<canvas data-${x.crop ? 'crop' : 'tiles'}="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
@@ -195,19 +197,42 @@ async function findPano(p, key) {
   if (near.status !== 'OK' || own(near)) return near;
   return (await Promise.all([[35, 0], [-35, 0], [0, 35], [0, -35]].map(a => at(...a)))).filter(own).sort((a, b) => far(a) - far(b))[0] || near;
 }
+const facing = (from, to) => { const r = Math.PI / 180, dl = (to.lng - from.lng) * r, a = from.lat * r, b = to.lat * r; return Math.round(Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360; };
+// Street views in the list. Google bills these above a monthly allowance and refuses them past our daily limit, so load one only when its row
+// stays on screen, keep it for this visit (Google does not allow storing them), and leave the satellite picture in place when there is none.
+const streetPics = new Map(), streetWait = new Map(); let streetOff = false;
+async function streetPic(p, w, h) {
+  const key = window.QUADSIDE_CONFIG.googleMapsKey, m = await findPano(p, key); if (m.status !== 'OK' || streetOff) return null;
+  const k = Math.min(1.5, 640 / Math.max(w, h)), res = await fetch(`https://maps.googleapis.com/maps/api/streetview?size=${Math.round(w * k)}x${Math.round(h * k)}&return_error_code=true&pano=${encodeURIComponent(m.pano_id)}&heading=${facing(m.location, p)}&pitch=8&fov=80&key=${encodeURIComponent(key)}`);
+  if (!res.ok) { if (res.status === 403 || res.status === 429) streetOff = true; return null; }
+  const i = new Image(); i.alt = `Street view of ${p.address}`; i.draggable = false; i.src = URL.createObjectURL(await res.blob()); await i.decode(); return i;
+}
+const streetWatch = new IntersectionObserver(es => { for (const { target: t, isIntersecting } of es) {
+  clearTimeout(streetWait.get(t)); streetWait.delete(t); if (!isIntersecting) continue;
+  streetWait.set(t, setTimeout(() => {
+    streetWait.delete(t); streetWatch.unobserve(t); if (selected && t.closest('.row')) { delete t.dataset.on; return; }   // the list is behind an open listing
+    const p = P.find(q => q.id === t.dataset.street); if (!p) return;
+    const w = t.clientWidth, h = t.clientHeight, id = `${p.id} ${w}x${h}`; if (!w) return;
+    if (!streetPics.has(id)) { if (streetOff) return; streetPics.set(id, streetPic(p, w, h).catch(() => null)); }
+    streetPics.get(id).then(i => { if (i && t.isConnected) setPic(t, i.cloneNode()); });
+  }, 500));
+} }, { threshold: 0.5 });
+function watchStreet() {
+  const c = window.QUADSIDE_CONFIG || {}; if (!c.googleMapsKey || !c.streetThumbs || inline || streetOff) return;
+  document.querySelectorAll('.thumb[data-street]:not([data-on])').forEach(t => { t.dataset.on = 1; streetWatch.observe(t); });
+}
 async function lookAround(p) {
   const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, box = $('dpic'); if (!key || inline || !box || p.photos?.length) return;
   try {
     const m = await findPano(p, key);
     if (m.status !== 'OK' || selected !== p.id || !box.isConnected) return;
-    const r = Math.PI / 180, dl = (p.lng - m.location.lng) * r, a = m.location.lat * r, b = p.lat * r, face = (Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360;
-    box.innerHTML = `<iframe title="Street View of ${esc(p.address)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&pano=${encodeURIComponent(m.pano_id)}&heading=${Math.round(face)}&pitch=8&fov=80"></iframe>`;
+    box.innerHTML = `<iframe title="Street View of ${esc(p.address)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&pano=${encodeURIComponent(m.pano_id)}&heading=${facing(m.location, p)}&pitch=8&fov=80"></iframe>`;
     drawMini(p);   // the layout widens for the street view
   } catch (e) {}   // the still picture stays
 }
 // Other pictures of the open listing, as a strip under the first one.
 const stripHTML = p => { const n = pictures(p).length; return n < 2 || !p.photos?.length || inline ? '' : `<div class="strip" role="group" aria-label="More pictures">${pictures(p).map((x, i) => `<button type="button" data-show="${i}" aria-label="Picture ${i + 1} of ${n}" aria-pressed="${!i}">${picHTML(p, i)}</button>`).join('')}</div>`; };
-document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); paintCrops(); } }, true);
+document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { setPic(t.parentElement, picHTML(p, +t.dataset.i + 1)); paintCrops(); } }, true);
 
 /* ---------- Filters (pills + popover) ---------- */
 const PILLS = [
@@ -349,7 +374,7 @@ function rowHTML(p) {
     p.bus?.[0] && p.quadWalk > 12 ? `<span class="badge">Bus ${p.bus[0].ride} min</span>` : '',
     age > STALE ? `<span class="badge stale">Price seen ${age} days ago</span>` : ''].join('');
   return `<article class="row${hot === p.id ? ' hot' : ''}" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}">
-   <div class="thumb">${picHTML(p)}<button type="button" class="rheart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.name)}">${saved.has(p.id) ? '♥' : '♡'}</button></div>
+   <div class="thumb"${p.photos?.length ? '' : ` data-street="${esc(p.id)}"`}>${picHTML(p)}<button type="button" class="rheart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.name)}">${saved.has(p.id) ? '♥' : '♡'}</button></div>
    <div><h3>${esc(p.name)}<span>${p.d.toFixed(1)} mi · ${p.walk} min walk</span></h3>
    <div class="where">${esc(p.neighborhood)}${p.manager ? ' · ' + esc(p.manager) : ''}${b && p.priceBasis === 'perUnit' && F.types.some(t => BEDS[t] > 1) ? ` · from ${money(b.v)}/person split` : ''}</div>
    <div class="ladder">${rungs(p)}</div>${costLine(p, b)}<div class="badges">${badges}</div></div></article>`;
@@ -467,7 +492,7 @@ function openDetail(id) {
   d.hidden = false; d.scrollTop = 0;
   drawMini(p); paintCrops(); drawMap(); lookAround(p);
 }
-function closeDetail() { const id = selected; selected = null; setURL(null); $('detail').hidden = true; drawMap(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
+function closeDetail() { const id = selected; selected = null; setURL(null); $('detail').hidden = true; drawMap();  watchStreet(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
 $('detail').addEventListener('click', e => {
   if (e.target.closest('#dBack')) return closeDetail();
   const h = e.target.closest('[data-save]'); if (h) return setSaved(h.dataset.save);
@@ -692,7 +717,7 @@ $('hsearch').addEventListener('submit', e => {
   e.preventDefault(); const t = $('hType').value, n = $('hHood').value;
   F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value, hoods: n ? [n] : [] });
   $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); apply();
-  if (selected) { selected = null; $('detail').hidden = true; }
+  if (selected) { selected = null; $('detail').hidden = true; watchStreet(); }
   const open = () => { $('v-home').classList.remove('leaving'); const s = $('split'); s.classList.add('enter'); setTimeout(() => s.classList.remove('enter'), 900); go('apartments'); };
   if (reduced) { go('apartments'); return; }
   $('v-home').classList.add('leaving'); setTimeout(open, 560);
@@ -877,7 +902,7 @@ getJSON('data/campuses.json').then(list => {
   // The campus in the address wins. Links shared before there were other campuses name a listing without one and mean the first.
   const at = here(), asked = list.some(c => c.id === at.c) ? at.c : null, first = !asked && at.old && at.listing;
   const pick = id => { campus = list.find(c => c.id === id) || list[0]; store.set('campus', campus.id); $('campus').value = $('hCampus').value = campus.id;
-    if (selected) { selected = null; $('detail').hidden = true; } 
+    if (selected) { selected = null; $('detail').hidden = true; watchStreet(); } 
     if (!inline) {
       document.querySelectorAll('a[data-v]').forEach(a => { a.href = link(a.dataset.v); });
       if ((at.c || at.v !== 'home') && !new URLSearchParams(location.search).has('signin')) history.replaceState(null, '', link(at.v + (at.listing ? '/' + at.listing : '')));
