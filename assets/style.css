@@ -322,3 +322,13 @@ input[type=search]::-webkit-search-cancel-button{appearance:none;-webkit-appeara
 .cmp small{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .cmp .thumb{width:100%;height:120px}.cmp .na{color:var(--mute)}.cmp .best{font-weight:700}
 @media (max-width:600px){.cmp{min-width:calc(104px + var(--n)*140px);font-size:14px}.cmp thead td,.cmp tbody th{width:104px;font-size:13px}.dtop .btn{padding:0 14px}}
+
+/* Sign-in card */
+#authBox:has(#signedOut:not([hidden])){max-width:640px}
+#signedOut{padding:8px}
+#signedOut #authForm,#signedOut #codeForm{margin-top:16px;gap:12px}
+#codeForm input{flex:1 1 240px}
+#signedOut input,#signedOut .btn{height:48px;min-height:48px;border-radius:12px;margin:0}
+#signedOut .btn{padding:0 20px}
+#signedOut #authMsg{margin-top:16px;line-height:1.5}
+@media (max-width:600px){#signedOut{padding:4px}#signedOut .btn{flex:1 1 100%}}

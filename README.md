@@ -24,11 +24,11 @@ Listings work without any setup. The roommate board needs Supabase (below).
 ## Go live
 
 1. **Supabase**: the project and `supabase/schema.sql` are already set up, and `config.js` has the public URL and key. (For a new project, run the schema in the SQL editor and replace those two values.) Still to do in the dashboard:
-   - Authentication > URL Configuration: set Site URL to your live address and add `https://YOUR-ADDRESS/**` to Redirect URLs. Sign-in links return to `/?signin=1`.
+   - Authentication > URL Configuration: set Site URL to your live address and add `https://karjee1.github.io/quadside/**` to Redirect URLs. Sign-in links return to `/?signin=1`.
    - Authentication > Emails > SMTP: add a real email sender. The built-in one only reaches members of your Supabase team, two messages an hour.
    - Authentication > Email templates > Magic link: add `{{ .Token }}` so the email also shows a code. Some university mail filters open links before the student does, which uses them up; the code still works.
    - Authentication > Hooks: add a *Before User Created* hook pointing at `public.hook_require_student_email` (blocks non-student sign-ups; the database rules already keep non-students out of the board).
-2. **Hosting**: import this repo into Vercel, Netlify or Cloudflare Pages as a static site (no build command, output directory = repo root). Each push to `main` redeploys.
+2. **Hosting**: GitHub Pages serves `main` from the repo root at https://karjee1.github.io/quadside/. Each push to `main` redeploys. Any static host works too (no build command).
 
 ## Update the data
 

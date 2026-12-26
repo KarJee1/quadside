@@ -710,7 +710,7 @@ async function initRoommates() {
   if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); return; }
   $('authBox').hidden = true;
   if (window.claude?.use) { try { backend = await artifactBackend(); return; } catch (e) {} }
-  $('rmStatus').textContent = 'The roommate board is not connected yet. Add Supabase keys to config.js to turn it on.';
+  $('rmStatus').textContent = 'The roommate board could not load. Refresh the page to try again.';
 }
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
