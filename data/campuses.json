@@ -3062,7 +3062,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Durham covers ten local rental companies and the larger buildings near campus. Most places are listed as available now, not yet for fall. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "vanderbilt",
@@ -3135,7 +3135,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Nashville covers ten local rental companies and the larger buildings near campus. Most places are listed as available now, not yet for fall. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  },
  {
   "id": "umich",
@@ -3204,6 +3204,6 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Ann Arbor covers seven local rental companies and most of the large student buildings, nearly all with fall 2027 prices. Many other landlords are not listed yet.",
-  "board": false
+  "board": true
  }
 ]
