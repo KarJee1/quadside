@@ -4,7 +4,7 @@ Student apartment search for UIUC, UF, UCF, FSU and UMD (College Park).
 
 - **Apartments**: every listed property within 5 miles of campus, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
 - **Monthly cost**: tick a car, a pet or required utility fees and every price adds the published fees, naming any the listing leaves out.
-- **Compare**: two to four saved places side by side. Every listing also has its own link (`?c=<campus>#apartments/<id>`).
+- **Compare**: two to four saved places side by side. Every listing also has its own link (`/uf/apartments#<id>`).
 - **Bus to campus**: direct weekday buses from nearby stops, from the MTD schedule in `data/uiuc/transit.json`.
 - **Report wrong info**: saved to the `listing_reports` table, readable only in the Supabase dashboard.
 - **Deals**: current specials grouped by management company.
@@ -63,7 +63,7 @@ Prices come only from landlords' own websites and leasing pages, never from apar
 3. Run `python3 scripts/build-map.py <id>` for `streets.json` (roads © OpenStreetMap contributors, via Overture Maps). Add `places.json` for campus buildings, and `transit.json` (`null` when there is no bus data).
 4. Add the email domains to `public.campus_of()` in `supabase/schema.sql` and in the database, then set `board` to true.
 
-After changing `assets/app.js`, `assets/style.css` or `config.js`, run `node scripts/stamp.mjs` so returning visitors get the new files at once.
+After changing `index.html`, `assets/app.js`, `assets/style.css`, `config.js` or `data/campuses.json`, run `node scripts/stamp.mjs`. It copies `index.html` to each address (`uf/index.html` is `/uf`, `uf/deals.html` is `/uf/deals`) and gives returning visitors the new files at once. Never edit the copies.
 
 ## Known gaps
 

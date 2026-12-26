@@ -79,8 +79,19 @@ let CAMPUSES = [], campus, BUS = null, P = [], DEALS = [], SRC = {}, F = Object.
 let origin = null, PLACES = [], picking = false;
 const from = () => origin || campus.center, fromName = () => origin ? origin.label : centerName();
 const centerName = () => (campus.center.bare ? '' : 'the ') + campus.center.label;
-// Address of a view on this campus. The campus is always spelled out so a shared link opens the right one.
-const link = (hash, id = campus.id) => location.pathname + '?c=' + encodeURIComponent(id) + hash;
+/* Addresses look like /uf, /uf/deals and /uf/apartments#social28. scripts/stamp.mjs writes a real file for each page.
+   The one-page preview has no paths, so there the same places are #deals and #apartments/social28. */
+const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about', 'terms', 'privacy', 'removal'];
+const inline = window.QUADSIDE_DATA;
+const link = (to, id = campus?.id || here().c || store.get('campus', 'uiuc')) => { if (inline) return '#' + to; const [v, listing] = to.split('/'); return '/' + (id || '') + (v === 'home' ? '' : '/' + v) + (listing ? '#' + listing : ''); };
+// Where the address bar points: campus id, view and listing. Old addresses (?c=uf#apartments/social28) still count.
+function here() {
+  const hash = location.hash.slice(1).split('/'), old = VIEWS.includes(hash[0]);
+  if (inline) return { v: old ? hash[0] : 'home', listing: hash[1] || '' };
+  const [c, v, l] = location.pathname.toLowerCase().replace(/(index)?\.html$/, '').split('/').filter(Boolean);
+  return { c: c || new URLSearchParams(location.search).get('c'), old, v: old ? hash[0] : VIEWS.includes(v) ? v : 'home', listing: old ? hash[1] || '' : v === 'apartments' ? hash[0] || l || '' : '' };
+}
+function go(to) { const url = link(to); if (inline) { location.hash = to; return; } if (location.pathname + location.hash !== url) history.pushState(null, '', url); route(); }
 let view = { lat: 0, lng: 0, r: 0.9 };
 
 const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / (k === 'br4plus' && p.bigBeds || BEDS[k]) : p.prices[k]);
@@ -130,7 +141,7 @@ function thumb(p, size = 64) {
 /* ---------- Building pictures ----------
    Best available, in order: a photo we have permission to use (p.photo), Google Street View when config.js has a key,
    the public-domain aerial of the block, then the drawn icon. A picture that fails to load steps down to the next. */
-const inline = window.QUADSIDE_DATA, asset = path => inline ? inline.files?.[path] || '' : path;
+const asset = path => inline ? inline.files?.[path] || '' : '/' + path;
 // Buildings without their own aerial get their block cut from the bundled satellite image of campus.
 const CROP_M = 330; let cropImg = null;
 const satImg = () => campus.map?.satellite?.images?.find(x => x.z >= 16);
@@ -223,7 +234,7 @@ function apply() { store.set('filters', F); drawPills(); render(); }
 $('pills').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'clearAll') { F = Object.assign({}, DEF, { sort: F.sort }); $('q').value = $('q2').value = ''; closePop(); return apply(); }
-  if (b.dataset.compare != null) { location.hash = 'compare'; return; }
+  if (b.dataset.compare != null) { go('compare'); return; }
   if (b.dataset.flag) { F[b.dataset.flag] = !F[b.dataset.flag]; return apply(); }
   if (b.dataset.pop) { e.stopPropagation(); openPop(b.dataset.pop, b); }
 });
@@ -343,7 +354,7 @@ $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.
 $('list').addEventListener('mouseover', e => { const id = e.target.closest('.row')?.dataset.id || null; if (id !== hot) { hot = id; drawMap(); } });
 $('list').addEventListener('mouseleave', () => { hot = null; drawMap(); });
 $('sort').addEventListener('change', e => { F.sort = e.target.value; apply(); });
-for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (!location.hash.startsWith('#apartments') && id === 'q') location.hash = 'apartments'; apply(); });
+for (const id of ['q', 'q2']) $(id).addEventListener('input', e => { F.q = e.target.value; $(id === 'q' ? 'q2' : 'q').value = F.q; if (here().v !== 'apartments' && id === 'q') go('apartments'); apply(); });
 
 /* ---------- Bus to campus ----------
    Direct weekday buses from stops within an 8 minute walk, from the transit district's published schedule. */
@@ -389,7 +400,7 @@ $('removalForm').addEventListener('submit', async e => {
 });
 async function shareListing(btn) {
   if (inline) { btn.textContent = 'Works on the live site'; return; }
-  const url = location.origin + link('#apartments/' + encodeURIComponent(selected));
+  const url = location.origin + link('apartments/' + encodeURIComponent(selected));
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: document.title, url }); await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
   catch (e) { if (e.name !== 'AbortError') btn.textContent = 'Copy it from the address bar'; }
 }
@@ -407,8 +418,8 @@ function amenHTML(p) {
 }
 // The address bar follows the open listing: opening adds a step for the Back button, switching listings replaces it.
 function setURL(id) {
-  const want = '#apartments' + (id ? '/' + encodeURIComponent(id) : ''); if (location.hash === want || !location.hash.startsWith('#apartments')) return;
-  try { history[id && location.hash === '#apartments' ? 'pushState' : 'replaceState'](null, '', want); } catch (e) {}
+  const at = here(); if (at.v !== 'apartments' || safeDecode(at.listing) === (id || '')) return;
+  try { history[id && !at.listing ? 'pushState' : 'replaceState'](null, '', link('apartments' + (id ? '/' + encodeURIComponent(id) : ''))); } catch (e) {}
 }
 function openDetail(id) {
   const p = P.find(x => x.id === id); if (!p) return; selected = id; setURL(id);
@@ -622,7 +633,7 @@ function drawDeals() {
     : '<div class="empty">No deals of this kind right now.</div>';
 }
 $('dealKind').addEventListener('click', e => { const k = e.target.dataset.k; if (k) { dealKind = k; drawDeals(); } });
-const goListing = id => { location.hash = 'apartments/' + encodeURIComponent(id); };
+const goListing = id => { go('apartments/' + encodeURIComponent(id)); };
 $('dealList').addEventListener('click', e => { const id = e.target.closest('[data-go]')?.dataset.go; if (id) goListing(id); });
 
 /* ---------- Compare ---------- */
@@ -657,9 +668,9 @@ $('hsearch').addEventListener('submit', e => {
   F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value, hoods: n ? [n] : [] });
   $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); apply();
   if (selected) { selected = null; $('detail').hidden = true; }
-  const go = () => { $('v-home').classList.remove('leaving'); const s = $('split'); s.classList.add('enter'); setTimeout(() => s.classList.remove('enter'), 900); location.hash = 'apartments'; };
-  if (reduced) { location.hash = 'apartments'; return; }
-  $('v-home').classList.add('leaving'); setTimeout(go, 560);
+  const open = () => { $('v-home').classList.remove('leaving'); const s = $('split'); s.classList.add('enter'); setTimeout(() => s.classList.remove('enter'), 900); go('apartments'); };
+  if (reduced) { go('apartments'); return; }
+  $('v-home').classList.add('leaving'); setTimeout(open, 560);
 });
 function buildHome() {
   $('hHood').innerHTML = '<option value="">All</option>' + campus.neighborhoods.filter(n => P.some(p => p.neighborhood === n)).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
@@ -703,7 +714,7 @@ function fillForm(p) {
 }
 // The campus an email address belongs to. The database applies the same rule to every read and write.
 const homeOf = email => CAMPUSES.find(c => c.emailDomains.includes(email.toLowerCase().split('@').pop()));
-const boardLink = c => !c.board ? 'That board is not open yet.' : `<a href="${esc(link('#roommates', c.id))}">Go to the ${esc(c.short)} board</a>`;
+const boardLink = c => !c.board ? 'That board is not open yet.' : `<a href="${esc(link('roommates', c.id))}">Go to the ${esc(c.short)} board</a>`;
 const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
 // Bot check (Cloudflare Turnstile). Supabase refuses to send a code without a fresh token once CAPTCHA is on there.
 // A token works once, so the widget is reset after every try.
@@ -733,12 +744,12 @@ function supabaseBackend(cfg) {
     else $('rmStatus').innerHTML = `You are signed in as a ${esc(home.short)} student. Each board is only for students of that campus. ${boardLink(home)}`; };
   // The emailed link returns here with ?signin=1. Read any error, then tidy the address and show the board.
   const back = new URLSearchParams(location.search).has('signin'), fail = new URLSearchParams(location.hash.slice(1)).get('error_description');
-  sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', link('#roommates')); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
+  sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', link('roommates')); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
   sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
   return {
     async signIn(email) {
       let captchaToken; if (cfg.turnstileKey) { captchaToken = await botToken(); if (!captchaToken) return 'the bot check did not finish. Turn off any ad blocker for this site, refresh and try again'; }
-      const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + link('') + '&signin=1' } });
+      const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + '/?c=' + encodeURIComponent(campus.id) + '&signin=1' } });
       if (captchaToken) resetBot(); return error?.message;
     },
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
@@ -798,25 +809,27 @@ $('rDel').addEventListener('click', async () => {
 });
 
 /* ---------- Routing ---------- */
-const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about', 'terms', 'privacy', 'removal'];
 const safeDecode = s => { try { return decodeURIComponent(s); } catch { return null; } };   // a mangled link opens the list
 function route() {
-  const [h, arg] = location.hash.slice(1).split('/'), v = VIEWS.includes(h) ? h : 'home', id = arg ? safeDecode(arg) : null;
+  const at = here(), v = at.v, id = at.listing ? safeDecode(at.listing) : null;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home'; $('foot').hidden = v === 'apartments';
-  document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare(); if (v === 'roommates' && backend && !inline) loadBotCheck((window.QUADSIDE_CONFIG || {}).turnstileKey);
   if (v === 'apartments') { if (id && id !== selected) openDetail(id); else if (!id && selected) closeDetail(); requestAnimationFrame(drawMap); } else scrollTo(0, 0);
 }
 for (let i = 0; i < 18; i++) { const d = new Date(today.getFullYear(), today.getMonth() + i, 1); addMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 $('rMove').value = '2027-08'; if (!$('rMove').value) $('rMove').selectedIndex = 0;
 document.querySelectorAll('select').forEach(dropdown);
-window.addEventListener('hashchange', route);
+// Links to the site's own pages change the view without reloading. Opening one in a new tab uses its real address.
+document.querySelectorAll('a[href^="#"]').forEach(a => { a.dataset.v = a.getAttribute('href').slice(1); });
+document.addEventListener('click', e => { const a = e.target.closest?.('a[data-v]'); if (!a || inline || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(a.dataset.v); });
+window.addEventListener(inline ? 'hashchange' : 'popstate', route);
 route();
 
 /* ---------- Data ---------- */
 const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
-  : fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+  : fetch('/' + path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
   const [L, D, S, streets, places, transit] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places', 'transit'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (['streets', 'places', 'transit'].includes(f)) return null; throw e; })));
   setStreets(streets); PLACES = places || [];
@@ -836,15 +849,19 @@ async function loadCampus(id) {
 getJSON('data/campuses.json').then(list => {
   CAMPUSES = list; const opts = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city)}</option>`).join('');
   $('campus').innerHTML = $('hCampus').innerHTML = opts;
-  // An address with ?c= wins. Links shared before there were other campuses name a listing without it and mean the first one.
-  const asked = new URLSearchParams(location.search).get('c'), old = !asked && /^#apartments\/./.test(location.hash);
+  // The campus in the address wins. Links shared before there were other campuses name a listing without one and mean the first.
+  const at = here(), asked = list.some(c => c.id === at.c) ? at.c : null, first = !asked && at.old && at.listing;
   const pick = id => { campus = list.find(c => c.id === id) || list[0]; store.set('campus', campus.id); $('campus').value = $('hCampus').value = campus.id;
-    if (selected) { selected = null; $('detail').hidden = true; } if (!inline && (asked || campus !== list[0])) { const q = new URLSearchParams(location.search); q.set('c', campus.id); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
+    if (selected) { selected = null; $('detail').hidden = true; } 
+    if (!inline) {
+      document.querySelectorAll('a[data-v]').forEach(a => { a.href = link(a.dataset.v); });
+      if ((at.c || at.v !== 'home') && !new URLSearchParams(location.search).has('signin')) history.replaceState(null, '', link(at.v + (at.listing ? '/' + at.listing : '')));
+    }
     return loadCampus(campus.id); };
   // Switching reloads the live site so the sign-in state and board start clean; the one-page preview switches in place.
-  const change = e => { const id = e.target.value; if (id === campus.id) return; const hash = location.hash.startsWith('#apartments') ? '#apartments' : location.hash || '#home'; store.set('campus', id);
-    if (inline) { if (location.hash !== hash) location.hash = hash; pick(id); } else location.href = link(hash, id); };
+  const change = e => { const id = e.target.value; if (id === campus.id) return; const v = here().v; store.set('campus', id);
+    if (inline) { location.hash = v; pick(id); } else location.href = link(v, id); };
   $('campus').addEventListener('change', change); $('hCampus').addEventListener('change', change);
-  return pick(asked || (old ? list[0].id : store.get('campus', list[0].id)));
+  return pick(asked || (first ? list[0].id : store.get('campus', list[0].id)));
 }).catch(err => { $('count').textContent = 'Could not load listings. Refresh to try again.'; console.error(err); });
 })();

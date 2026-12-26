@@ -9,11 +9,11 @@ data.files = Object.fromEntries(files.map(f => [f, 'data:image/jpeg;base64,' + r
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 let html = read('index.html')
   .replace(/(style\.css|app\.js|config\.js)\?v=\w+/g, '$1')
-  .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)
+  .replace('<link rel="stylesheet" href="/assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, '')
-  .replace(/<script src="assets\/vendor\/[^>]*><\/script>\n?/, '')
-  .replace('<script src="config.js"></script>', () => `<script>window.QUADSIDE_DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`)
-  .replace('<script src="assets/app.js"></script>', () => `<script>\n${safe(read('assets/app.js'))}</script>`)
+  .replace(/<script src="\/assets\/vendor\/[^>]*><\/script>\n?/, '')
+  .replace('<script src="/config.js"></script>', () => `<script>window.QUADSIDE_DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`)
+  .replace('<script src="/assets/app.js"></script>', () => `<script>\n${safe(read('assets/app.js'))}</script>`)
   .replace(/<(link rel="(icon|apple-touch-icon)"|meta (property="og:|name="twitter:))[^>]*>\n?/g, '')
   .replace('<meta name="description"', '<meta name="claude:search"');
 process.stdout.write(html);
