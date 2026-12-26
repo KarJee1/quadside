@@ -824,5 +824,27 @@
     "from": 490
    }
   }
+ },
+ "bgsu": {
+  "places": 56,
+  "from": 350,
+  "rent": {
+   "studio": {
+    "middle": 463,
+    "from": 389
+   },
+   "br1": {
+    "middle": 606,
+    "from": 512
+   },
+   "br2": {
+    "middle": 403,
+    "from": 350
+   },
+   "br3": {
+    "middle": 442,
+    "from": 389
+   }
+  }
  }
 }

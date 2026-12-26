@@ -1,0 +1,209 @@
+[
+ {
+  "name": "Bowen-Thompson Student Union",
+  "lat": 41.37738,
+  "lng": -83.64076
+ },
+ {
+  "name": "McFall Center",
+  "lat": 41.37545,
+  "lng": -83.641
+ },
+ {
+  "name": "University Hall",
+  "lat": 41.37597,
+  "lng": -83.6397
+ },
+ {
+  "name": "Moseley Hall",
+  "lat": 41.37674,
+  "lng": -83.63973
+ },
+ {
+  "name": "Hayes Hall",
+  "lat": 41.37792,
+  "lng": -83.63961
+ },
+ {
+  "name": "Shatzel Hall",
+  "lat": 41.3765,
+  "lng": -83.64227
+ },
+ {
+  "name": "Williams Hall",
+  "lat": 41.3765,
+  "lng": -83.64088
+ },
+ {
+  "name": "Eppler Complex",
+  "lat": 41.37748,
+  "lng": -83.63878
+ },
+ {
+  "name": "Education Building",
+  "lat": 41.37646,
+  "lng": -83.63856
+ },
+ {
+  "name": "Olscamp Hall",
+  "lat": 41.37768,
+  "lng": -83.63777
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 41.38047,
+  "lng": -83.63977
+ },
+ {
+  "name": "Life Science Building",
+  "lat": 41.37991,
+  "lng": -83.64069
+ },
+ {
+  "name": "Physical Sciences Laboratory Building",
+  "lat": 41.37984,
+  "lng": -83.6398
+ },
+ {
+  "name": "Overman Hall",
+  "lat": 41.37905,
+  "lng": -83.63967
+ },
+ {
+  "name": "Memorial Hall",
+  "lat": 41.37709,
+  "lng": -83.63656
+ },
+ {
+  "name": "Moore Musical Arts Center",
+  "lat": 41.37893,
+  "lng": -83.63341,
+  "aka": "Music"
+ },
+ {
+  "name": "Fine Arts Center",
+  "lat": 41.37664,
+  "lng": -83.6338,
+  "aka": "Art"
+ },
+ {
+  "name": "Wolfe Center for the Arts",
+  "lat": 41.3776,
+  "lng": -83.63388
+ },
+ {
+  "name": "Kuhlin Center",
+  "lat": 41.37499,
+  "lng": -83.64048,
+  "aka": "Media"
+ },
+ {
+  "name": "Maurer Center",
+  "lat": 41.3752,
+  "lng": -83.63951,
+  "aka": "Business"
+ },
+ {
+  "name": "Central Hall",
+  "lat": 41.37707,
+  "lng": -83.63766
+ },
+ {
+  "name": "East Hall",
+  "lat": 41.37611,
+  "lng": -83.63664
+ },
+ {
+  "name": "Health and Human Services",
+  "lat": 41.37862,
+  "lng": -83.63509
+ },
+ {
+  "name": "Technology Building",
+  "lat": 41.38194,
+  "lng": -83.6392
+ },
+ {
+  "name": "Architecture Building",
+  "lat": 41.3852,
+  "lng": -83.64573
+ },
+ {
+  "name": "Student Recreation Center",
+  "lat": 41.37919,
+  "lng": -83.63124,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Stroh Center",
+  "lat": 41.37522,
+  "lng": -83.62639,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Slater Family Ice Arena",
+  "lat": 41.37896,
+  "lng": -83.62771,
+  "aka": "Hockey"
+ },
+ {
+  "name": "Perry Field House",
+  "lat": 41.38197,
+  "lng": -83.63151
+ },
+ {
+  "name": "Mileti Alumni Center",
+  "lat": 41.37579,
+  "lng": -83.62898
+ },
+ {
+  "name": "Falcon Health Center",
+  "lat": 41.37436,
+  "lng": -83.63957
+ },
+ {
+  "name": "Prout Chapel",
+  "lat": 41.37648,
+  "lng": -83.64151
+ },
+ {
+  "name": "Founders Hall",
+  "lat": 41.37507,
+  "lng": -83.64204
+ },
+ {
+  "name": "Kohl Hall",
+  "lat": 41.37498,
+  "lng": -83.63776
+ },
+ {
+  "name": "Kreischer Quadrangle",
+  "lat": 41.37731,
+  "lng": -83.63097
+ },
+ {
+  "name": "McDonald Hall",
+  "lat": 41.37921,
+  "lng": -83.64185
+ },
+ {
+  "name": "Offenhauer Towers",
+  "lat": 41.38078,
+  "lng": -83.64133
+ },
+ {
+  "name": "Falcon Heights",
+  "lat": 41.38138,
+  "lng": -83.64207
+ },
+ {
+  "name": "Centennial Hall",
+  "lat": 41.37523,
+  "lng": -83.63622
+ },
+ {
+  "name": "Conklin Hall",
+  "lat": 41.37578,
+  "lng": -83.63341
+ }
+]
