@@ -946,5 +946,31 @@
     "from": 400
    }
   }
+ },
+ "arizona": {
+  "places": 100,
+  "from": 450,
+  "rent": {
+   "studio": {
+    "middle": 1063,
+    "from": 850
+   },
+   "br1": {
+    "middle": 1250,
+    "from": 800
+   },
+   "br2": {
+    "middle": 800,
+    "from": 500
+   },
+   "br3": {
+    "middle": 750,
+    "from": 575
+   },
+   "br4plus": {
+    "middle": 800,
+    "from": 450
+   }
+  }
  }
 }

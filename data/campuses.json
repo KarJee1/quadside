@@ -2600,5 +2600,75 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Temple covers current listings from one local rental company, which adds about $50 a month per person for water, sewer and trash at many of its buildings. Many other landlords and the large student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "arizona",
+  "name": "University of Arizona",
+  "short": "Arizona",
+  "state": "AZ",
+  "center": {
+   "lat": 32.23188,
+   "lng": -110.95345,
+   "label": "Old Main",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "arizona.edu"
+  ],
+  "emailHint": "you@arizona.edu",
+  "city": "Tucson",
+  "neighborhoods": [
+   "North of Campus & Jefferson Park",
+   "South of Campus",
+   "Feldman & Northwest",
+   "West University",
+   "Sam Hughes",
+   "Farther Out"
+  ],
+  "areas": [
+   "North of Campus & Jefferson Park",
+   "South of Campus",
+   "Feldman & Northwest",
+   "West University",
+   "Sam Hughes",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "TUCSON",
+     "lat": 32.256,
+     "lng": -110.925,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 32.2217,
+     "lng": -110.97
+    },
+    {
+     "label": "SAM HUGHES",
+     "lat": 32.231,
+     "lng": -110.933
+    },
+    {
+     "label": "JEFFERSON PARK",
+     "lat": 32.247,
+     "lng": -110.948
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Tucson covers current listings from one local rental company, most of them within a mile of campus. Many other landlords and the large student buildings are not listed yet.",
+  "board": false
  }
 ]

@@ -1,0 +1,238 @@
+[
+ {
+  "name": "Old Main",
+  "lat": 32.23188,
+  "lng": -110.95345
+ },
+ {
+  "name": "Student Union Memorial Center",
+  "lat": 32.23261,
+  "lng": -110.95214,
+  "aka": "Student union"
+ },
+ {
+  "name": "Main Library",
+  "lat": 32.23105,
+  "lng": -110.94897,
+  "aka": "Main library"
+ },
+ {
+  "name": "Weaver Science-Engineering Library",
+  "lat": 32.23112,
+  "lng": -110.95068
+ },
+ {
+  "name": "Administration Building",
+  "lat": 32.23273,
+  "lng": -110.95095
+ },
+ {
+  "name": "McClelland Hall",
+  "lat": 32.23684,
+  "lng": -110.95441,
+  "aka": "Business"
+ },
+ {
+  "name": "Law",
+  "lat": 32.23649,
+  "lng": -110.95316,
+  "aka": "Law"
+ },
+ {
+  "name": "College of Architecture, Planning and Landscape Architecture",
+  "lat": 32.23566,
+  "lng": -110.95408,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Engineering",
+  "lat": 32.23279,
+  "lng": -110.95334,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Aerospace and Mechanical Engineering",
+  "lat": 32.23693,
+  "lng": -110.95194
+ },
+ {
+  "name": "Civil Engineering",
+  "lat": 32.23437,
+  "lng": -110.95316
+ },
+ {
+  "name": "Electrical and Computer Engineering",
+  "lat": 32.23531,
+  "lng": -110.95328
+ },
+ {
+  "name": "Gould-Simpson",
+  "lat": 32.22973,
+  "lng": -110.95524,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Mathematics",
+  "lat": 32.22923,
+  "lng": -110.95316
+ },
+ {
+  "name": "Physics-Atmospheric Sciences",
+  "lat": 32.22977,
+  "lng": -110.95397
+ },
+ {
+  "name": "Chemistry",
+  "lat": 32.23126,
+  "lng": -110.95202
+ },
+ {
+  "name": "Koffler",
+  "lat": 32.23111,
+  "lng": -110.95137
+ },
+ {
+  "name": "Chemical Sciences",
+  "lat": 32.23069,
+  "lng": -110.95214
+ },
+ {
+  "name": "Psychology",
+  "lat": 32.2326,
+  "lng": -110.94923
+ },
+ {
+  "name": "Education",
+  "lat": 32.23344,
+  "lng": -110.94979
+ },
+ {
+  "name": "Modern Languages",
+  "lat": 32.23272,
+  "lng": -110.95017
+ },
+ {
+  "name": "Social Sciences",
+  "lat": 32.23114,
+  "lng": -110.95431
+ },
+ {
+  "name": "Communication",
+  "lat": 32.23234,
+  "lng": -110.95475
+ },
+ {
+  "name": "Economics",
+  "lat": 32.23262,
+  "lng": -110.95421
+ },
+ {
+  "name": "Harvill",
+  "lat": 32.23439,
+  "lng": -110.95453
+ },
+ {
+  "name": "Integrated Learning Center",
+  "lat": 32.23183,
+  "lng": -110.94951
+ },
+ {
+  "name": "Bartlett Academic Success Center",
+  "lat": 32.23063,
+  "lng": -110.94997
+ },
+ {
+  "name": "Music",
+  "lat": 32.23473,
+  "lng": -110.95567
+ },
+ {
+  "name": "Museum of Art",
+  "lat": 32.23568,
+  "lng": -110.95593
+ },
+ {
+  "name": "Centennial Hall",
+  "lat": 32.23115,
+  "lng": -110.95543
+ },
+ {
+  "name": "Meinel Optical Sciences",
+  "lat": 32.2313,
+  "lng": -110.94695
+ },
+ {
+  "name": "Kuiper Space Sciences",
+  "lat": 32.23249,
+  "lng": -110.94712
+ },
+ {
+  "name": "Flandrau Planetarium",
+  "lat": 32.23243,
+  "lng": -110.94771
+ },
+ {
+  "name": "McKale Memorial Center",
+  "lat": 32.23044,
+  "lng": -110.94599,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Student Recreation Center",
+  "lat": 32.22722,
+  "lng": -110.95011,
+  "aka": "Rec center"
+ },
+ {
+  "name": "NorthREC",
+  "lat": 32.2391,
+  "lng": -110.95558,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Health Sciences Innovation Building",
+  "lat": 32.23912,
+  "lng": -110.94721
+ },
+ {
+  "name": "Banner University Medical Center Tucson",
+  "lat": 32.24113,
+  "lng": -110.94589,
+  "aka": "Hospital"
+ },
+ {
+  "name": "Nursing",
+  "lat": 32.23907,
+  "lng": -110.94564
+ },
+ {
+  "name": "Pharmacy",
+  "lat": 32.23899,
+  "lng": -110.94643
+ },
+ {
+  "name": "Honors Village",
+  "lat": 32.2391,
+  "lng": -110.95456
+ },
+ {
+  "name": "Likins Residence Hall",
+  "lat": 32.22822,
+  "lng": -110.95046
+ },
+ {
+  "name": "Arbol de la Vida Residence Hall",
+  "lat": 32.22821,
+  "lng": -110.95862
+ },
+ {
+  "name": "Coronado",
+  "lat": 32.22875,
+  "lng": -110.95871
+ },
+ {
+  "name": "Bear Down Gymnasium",
+  "lat": 32.23115,
+  "lng": -110.9501
+ }
+]
