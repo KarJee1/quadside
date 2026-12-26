@@ -617,7 +617,8 @@
   "center": {
    "lat": 40.7965,
    "lng": -77.8628,
-   "label": "Old Main"
+   "label": "Old Main",
+   "bare": true
   },
   "radiusMiles": 5,
   "emailDomains": [
