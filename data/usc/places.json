@@ -1,0 +1,213 @@
+[
+ {
+  "name": "Bovard Administration Building",
+  "lat": 34.02099,
+  "lng": -118.28557
+ },
+ {
+  "name": "Doheny Memorial Library",
+  "lat": 34.02016,
+  "lng": -118.2837,
+  "aka": "Main library"
+ },
+ {
+  "name": "Leavey Library",
+  "lat": 34.02176,
+  "lng": -118.2829
+ },
+ {
+  "name": "Ronald Tutor Campus Center",
+  "lat": 34.02034,
+  "lng": -118.28639,
+  "aka": "Student union"
+ },
+ {
+  "name": "Student Union",
+  "lat": 34.02021,
+  "lng": -118.28577
+ },
+ {
+  "name": "Wallis Annenberg Hall",
+  "lat": 34.02079,
+  "lng": -118.28704
+ },
+ {
+  "name": "Annenberg School for Communication & Journalism",
+  "lat": 34.02199,
+  "lng": -118.28613
+ },
+ {
+  "name": "Popovich Hall",
+  "lat": 34.0188,
+  "lng": -118.28295,
+  "aka": "Business"
+ },
+ {
+  "name": "Jill & Frank Fertitta Hall",
+  "lat": 34.01866,
+  "lng": -118.28254,
+  "aka": "Business"
+ },
+ {
+  "name": "Hoffman Hall",
+  "lat": 34.01874,
+  "lng": -118.28524
+ },
+ {
+  "name": "Bridge Hall",
+  "lat": 34.01885,
+  "lng": -118.2858
+ },
+ {
+  "name": "Ronald Tutor Hall",
+  "lat": 34.02008,
+  "lng": -118.28984,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Olin Hall of Engineering",
+  "lat": 34.02069,
+  "lng": -118.28951
+ },
+ {
+  "name": "Seaver Science Library",
+  "lat": 34.01958,
+  "lng": -118.28875
+ },
+ {
+  "name": "Loker Hall",
+  "lat": 34.01974,
+  "lng": -118.28785
+ },
+ {
+  "name": "Taper Hall",
+  "lat": 34.0222,
+  "lng": -118.28455
+ },
+ {
+  "name": "Waite Phillips Hall",
+  "lat": 34.02196,
+  "lng": -118.28383
+ },
+ {
+  "name": "Social Sciences Building",
+  "lat": 34.02158,
+  "lng": -118.28376
+ },
+ {
+  "name": "Musick Law Building",
+  "lat": 34.01868,
+  "lng": -118.28435,
+  "aka": "Law"
+ },
+ {
+  "name": "Watt Hall",
+  "lat": 34.01912,
+  "lng": -118.28805,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Harris Hall",
+  "lat": 34.01882,
+  "lng": -118.2874
+ },
+ {
+  "name": "Glorya Kaufman International Dance Center",
+  "lat": 34.02364,
+  "lng": -118.28518
+ },
+ {
+  "name": "School of Cinematic Arts",
+  "lat": 34.0234,
+  "lng": -118.28645,
+  "aka": "Film"
+ },
+ {
+  "name": "Bing Theater",
+  "lat": 34.02244,
+  "lng": -118.28604
+ },
+ {
+  "name": "Heritage Hall",
+  "lat": 34.02254,
+  "lng": -118.28685
+ },
+ {
+  "name": "Physical Education Building",
+  "lat": 34.02137,
+  "lng": -118.28644
+ },
+ {
+  "name": "Lyon Recreation Center",
+  "lat": 34.02438,
+  "lng": -118.28842,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Uytengsu Aquatics Center",
+  "lat": 34.024,
+  "lng": -118.28868
+ },
+ {
+  "name": "Galen Center",
+  "lat": 34.02077,
+  "lng": -118.27986,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Shrine Auditorium",
+  "lat": 34.02342,
+  "lng": -118.28134
+ },
+ {
+  "name": "Engemann Student Health Center",
+  "lat": 34.02523,
+  "lng": -118.28892,
+  "aka": "Student health"
+ },
+ {
+  "name": "McCarthy Honors Residential College",
+  "lat": 34.02566,
+  "lng": -118.2856
+ },
+ {
+  "name": "Cale Residential College",
+  "lat": 34.02501,
+  "lng": -118.28587
+ },
+ {
+  "name": "Webb Tower",
+  "lat": 34.02463,
+  "lng": -118.28771
+ },
+ {
+  "name": "Marks Tower",
+  "lat": 34.01971,
+  "lng": -118.28207
+ },
+ {
+  "name": "Pardee Tower",
+  "lat": 34.02001,
+  "lng": -118.28258
+ },
+ {
+  "name": "Parkside Apartments",
+  "lat": 34.01925,
+  "lng": -118.29037
+ },
+ {
+  "name": "USC Bookstore",
+  "lat": 34.02065,
+  "lng": -118.28658
+ },
+ {
+  "name": "Michelson Center for Convergent Biosciences",
+  "lat": 34.02174,
+  "lng": -118.28961
+ },
+ {
+  "name": "Dauterive Hall",
+  "lat": 34.01891,
+  "lng": -118.28375
+ }
+]

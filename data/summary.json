@@ -846,5 +846,53 @@
     "from": 389
    }
   }
+ },
+ "usc": {
+  "places": 40,
+  "from": 900,
+  "rent": {
+   "studio": {
+    "middle": 1675,
+    "from": 1500
+   },
+   "br1": {
+    "middle": 1850,
+    "from": 1725
+   },
+   "br2": {
+    "middle": 1300,
+    "from": 1075
+   },
+   "br3": {
+    "middle": 1267,
+    "from": 1000
+   },
+   "br4plus": {
+    "middle": 1180,
+    "from": 900
+   }
+  }
+ },
+ "calpoly": {
+  "places": 73,
+  "from": 660,
+  "rent": {
+   "br1": {
+    "middle": 1995,
+    "from": 1895
+   },
+   "br2": {
+    "middle": 1400,
+    "from": 1150
+   },
+   "br3": {
+    "middle": 1400,
+    "from": 1167
+   },
+   "br4plus": {
+    "middle": 1700,
+    "from": 660
+   }
+  }
  }
 }

@@ -1,0 +1,212 @@
+[
+ {
+  "name": "Robert E. Kennedy Library",
+  "lat": 35.30185,
+  "lng": -120.66382,
+  "aka": "Main library"
+ },
+ {
+  "name": "McPhee University Union",
+  "lat": 35.30027,
+  "lng": -120.65872,
+  "aka": "Student union"
+ },
+ {
+  "name": "Baker Center for Science and Mathematics",
+  "lat": 35.3013,
+  "lng": -120.66056,
+  "aka": "Science"
+ },
+ {
+  "name": "Frost Center",
+  "lat": 35.30187,
+  "lng": -120.66077
+ },
+ {
+  "name": "Dexter Building",
+  "lat": 35.30111,
+  "lng": -120.66352
+ },
+ {
+  "name": "Administration",
+  "lat": 35.30101,
+  "lng": -120.65858
+ },
+ {
+  "name": "Architecture and Environmental Design",
+  "lat": 35.30083,
+  "lng": -120.66444,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Orfalea College of Business",
+  "lat": 35.30031,
+  "lng": -120.665,
+  "aka": "Business"
+ },
+ {
+  "name": "Cotchett Education Building",
+  "lat": 35.30024,
+  "lng": -120.6645,
+  "aka": "Education"
+ },
+ {
+  "name": "Construction Innovations Center",
+  "lat": 35.29927,
+  "lng": -120.66291
+ },
+ {
+  "name": "Engineering IV",
+  "lat": 35.30291,
+  "lng": -120.66486,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Engineering East",
+  "lat": 35.30034,
+  "lng": -120.66155
+ },
+ {
+  "name": "Engineering South",
+  "lat": 35.29929,
+  "lng": -120.66085
+ },
+ {
+  "name": "Advanced Technologies Laboratory",
+  "lat": 35.3022,
+  "lng": -120.66508
+ },
+ {
+  "name": "Bonderson Projects Center",
+  "lat": 35.30248,
+  "lng": -120.6642
+ },
+ {
+  "name": "Brown Engineering",
+  "lat": 35.30259,
+  "lng": -120.66591
+ },
+ {
+  "name": "Agricultural Sciences",
+  "lat": 35.30286,
+  "lng": -120.66289,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Erhart Agriculture",
+  "lat": 35.30214,
+  "lng": -120.66145
+ },
+ {
+  "name": "Fisher Science",
+  "lat": 35.30219,
+  "lng": -120.65934
+ },
+ {
+  "name": "Mathematics and Science",
+  "lat": 35.30155,
+  "lng": -120.66226
+ },
+ {
+  "name": "Graphic Arts",
+  "lat": 35.2993,
+  "lng": -120.66175
+ },
+ {
+  "name": "English",
+  "lat": 35.30231,
+  "lng": -120.66096
+ },
+ {
+  "name": "Performing Arts Center",
+  "lat": 35.29951,
+  "lng": -120.65727
+ },
+ {
+  "name": "Spanos Theatre",
+  "lat": 35.29974,
+  "lng": -120.6578
+ },
+ {
+  "name": "Davidson Music Center",
+  "lat": 35.29933,
+  "lng": -120.65797
+ },
+ {
+  "name": "Recreation Center",
+  "lat": 35.29828,
+  "lng": -120.65981,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Kinesiology",
+  "lat": 35.29882,
+  "lng": -120.65982
+ },
+ {
+  "name": "Mott Athletics Center",
+  "lat": 35.29877,
+  "lng": -120.65881
+ },
+ {
+  "name": "Health and Counseling Services",
+  "lat": 35.2979,
+  "lng": -120.66124,
+  "aka": "Student health"
+ },
+ {
+  "name": "Cal Poly University Store",
+  "lat": 35.30007,
+  "lng": -120.65923
+ },
+ {
+  "name": "Vista Grande Dining Complex",
+  "lat": 35.2993,
+  "lng": -120.65584
+ },
+ {
+  "name": "Student Services",
+  "lat": 35.29855,
+  "lng": -120.66399
+ },
+ {
+  "name": "Smith Alumni Center",
+  "lat": 35.29757,
+  "lng": -120.66213
+ },
+ {
+  "name": "Sierra Vista Medical Pavilion",
+  "lat": 35.29293,
+  "lng": -120.66531
+ },
+ {
+  "name": "Muir Hall",
+  "lat": 35.30092,
+  "lng": -120.65672
+ },
+ {
+  "name": "Trinity Hall",
+  "lat": 35.30184,
+  "lng": -120.65714
+ },
+ {
+  "name": "Santa Lucia Hall",
+  "lat": 35.3016,
+  "lng": -120.65773
+ },
+ {
+  "name": "Tenaya Hall",
+  "lat": 35.30002,
+  "lng": -120.6565
+ },
+ {
+  "name": "Fremont Hall",
+  "lat": 35.30029,
+  "lng": -120.65583
+ },
+ {
+  "name": "Sequoia Hall",
+  "lat": 35.30071,
+  "lng": -120.65738
+ }
+]
