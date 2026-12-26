@@ -1046,5 +1046,31 @@
     "from": 374
    }
   }
+ },
+ "wku": {
+  "places": 49,
+  "from": 312,
+  "rent": {
+   "studio": {
+    "middle": 645,
+    "from": 615
+   },
+   "br1": {
+    "middle": 820,
+    "from": 615
+   },
+   "br2": {
+    "middle": 518,
+    "from": 390
+   },
+   "br3": {
+    "middle": 500,
+    "from": 312
+   },
+   "br4plus": {
+    "middle": 589,
+    "from": 550
+   }
+  }
  }
 }

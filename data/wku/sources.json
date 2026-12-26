@@ -1,0 +1,17 @@
+{
+ "SK": {
+  "name": "SKY Property Management, current listings",
+  "url": "https://skypm.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BO": {
+  "name": "Booth Property Management, current listings",
+  "url": "https://booth.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AN": {
+  "name": "Columns, current listings",
+  "url": "https://andovermanagement.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

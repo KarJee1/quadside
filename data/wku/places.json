@@ -1,0 +1,228 @@
+[
+ {
+  "name": "Downing Student Union",
+  "lat": 36.98493,
+  "lng": -86.45691,
+  "aka": "Student union, DSU"
+ },
+ {
+  "name": "Cravens Library",
+  "lat": 36.98558,
+  "lng": -86.45256,
+  "aka": "Main library"
+ },
+ {
+  "name": "The Commons",
+  "lat": 36.98605,
+  "lng": -86.45219,
+  "aka": "Library, dining"
+ },
+ {
+  "name": "Cherry Hall",
+  "lat": 36.98738,
+  "lng": -86.45122
+ },
+ {
+  "name": "Van Meter Hall",
+  "lat": 36.98794,
+  "lng": -86.45234
+ },
+ {
+  "name": "Potter Hall",
+  "lat": 36.98743,
+  "lng": -86.45315,
+  "aka": "Admissions"
+ },
+ {
+  "name": "Grise Hall",
+  "lat": 36.98565,
+  "lng": -86.45437,
+  "aka": "Business"
+ },
+ {
+  "name": "Gary A. Ransdell Hall",
+  "lat": 36.98202,
+  "lng": -86.45604,
+  "aka": "Education"
+ },
+ {
+  "name": "Academic Complex",
+  "lat": 36.98375,
+  "lng": -86.45672
+ },
+ {
+  "name": "Fine Arts Center",
+  "lat": 36.98621,
+  "lng": -86.45332,
+  "aka": "FAC"
+ },
+ {
+  "name": "Jody Richards Hall",
+  "lat": 36.98286,
+  "lng": -86.45652,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Gordon Wilson Hall",
+  "lat": 36.9879,
+  "lng": -86.45165
+ },
+ {
+  "name": "Engineering & Biological Sciences",
+  "lat": 36.98586,
+  "lng": -86.44898,
+  "aka": "EBS"
+ },
+ {
+  "name": "Environmental Science & Technology Hall",
+  "lat": 36.98595,
+  "lng": -86.44994,
+  "aka": "EST"
+ },
+ {
+  "name": "Snell Hall",
+  "lat": 36.98636,
+  "lng": -86.44862
+ },
+ {
+  "name": "Ogden Hall",
+  "lat": 36.98679,
+  "lng": -86.44821
+ },
+ {
+  "name": "Kelly Thompson Hall",
+  "lat": 36.9866,
+  "lng": -86.44895,
+  "aka": "Science"
+ },
+ {
+  "name": "Honors College and International Center",
+  "lat": 36.98396,
+  "lng": -86.45428
+ },
+ {
+  "name": "E.A. Diddle Arena",
+  "lat": 36.98644,
+  "lng": -86.45773,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Preston Center",
+  "lat": 36.9829,
+  "lng": -86.45901,
+  "aka": "Rec center, gym"
+ },
+ {
+  "name": "Health Services Building",
+  "lat": 36.98236,
+  "lng": -86.45775,
+  "aka": "Student health"
+ },
+ {
+  "name": "Wetherby Administration Building",
+  "lat": 36.98733,
+  "lng": -86.45377
+ },
+ {
+  "name": "Clinical Education Complex",
+  "lat": 36.99081,
+  "lng": -86.45322
+ },
+ {
+  "name": "Kentucky Building",
+  "lat": 36.9888,
+  "lng": -86.45453
+ },
+ {
+  "name": "Tower Food Court",
+  "lat": 36.98151,
+  "lng": -86.46033,
+  "aka": "Dining"
+ },
+ {
+  "name": "Hardin Planetarium",
+  "lat": 36.98647,
+  "lng": -86.44958
+ },
+ {
+  "name": "Pearce Ford Tower",
+  "lat": 36.9812,
+  "lng": -86.46003,
+  "aka": "PFT"
+ },
+ {
+  "name": "Hugh Poland Hall",
+  "lat": 36.98193,
+  "lng": -86.45972
+ },
+ {
+  "name": "Douglas Keen Hall",
+  "lat": 36.98185,
+  "lng": -86.46068
+ },
+ {
+  "name": "Meredith Hall",
+  "lat": 36.98035,
+  "lng": -86.46007
+ },
+ {
+  "name": "Zacharias Hall",
+  "lat": 36.97961,
+  "lng": -86.4599
+ },
+ {
+  "name": "Minton Hall",
+  "lat": 36.98426,
+  "lng": -86.45606
+ },
+ {
+  "name": "McCormack Hall",
+  "lat": 36.9882,
+  "lng": -86.4559
+ },
+ {
+  "name": "Gilbert Hall",
+  "lat": 36.98762,
+  "lng": -86.45561
+ },
+ {
+  "name": "Rodes Harlin Hall",
+  "lat": 36.98849,
+  "lng": -86.4552
+ },
+ {
+  "name": "McLean Hall",
+  "lat": 36.98617,
+  "lng": -86.45495
+ },
+ {
+  "name": "Bates-Runner Hall",
+  "lat": 36.98574,
+  "lng": -86.45576
+ },
+ {
+  "name": "Munday Hall",
+  "lat": 36.98491,
+  "lng": -86.45464
+ },
+ {
+  "name": "Southwest Hall",
+  "lat": 36.98429,
+  "lng": -86.45538
+ },
+ {
+  "name": "Normal Hall",
+  "lat": 36.98051,
+  "lng": -86.45883
+ },
+ {
+  "name": "Regents Hall",
+  "lat": 36.98154,
+  "lng": -86.45844
+ },
+ {
+  "name": "Hilltopper Hall",
+  "lat": 36.988,
+  "lng": -86.45486
+ }
+]
