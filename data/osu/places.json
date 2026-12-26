@@ -1,0 +1,180 @@
+[
+ {
+  "name": "William Oxley Thompson Memorial Library",
+  "lat": 39.99926,
+  "lng": -83.01488,
+  "aka": "Thompson Library"
+ },
+ {
+  "name": "Ohio Union",
+  "lat": 39.99768,
+  "lng": -83.00865
+ },
+ {
+  "name": "18th Avenue Library",
+  "lat": 40.00164,
+  "lng": -83.01334,
+  "aka": "Science and Engineering Library, SEL"
+ },
+ {
+  "name": "University Hall",
+  "lat": 40.00053,
+  "lng": -83.01442
+ },
+ {
+  "name": "Dreese Laboratories",
+  "lat": 40.00223,
+  "lng": -83.01603,
+  "aka": "CS, engineering"
+ },
+ {
+  "name": "Hitchcock Hall",
+  "lat": 40.00359,
+  "lng": -83.01529
+ },
+ {
+  "name": "Scott Laboratory",
+  "lat": 40.00232,
+  "lng": -83.01417
+ },
+ {
+  "name": "Knowlton Hall",
+  "lat": 40.00361,
+  "lng": -83.01679
+ },
+ {
+  "name": "Schoenbaum Hall",
+  "lat": 40.00433,
+  "lng": -83.01476,
+  "aka": "Fisher College of Business"
+ },
+ {
+  "name": "Fisher Hall",
+  "lat": 40.00492,
+  "lng": -83.01605
+ },
+ {
+  "name": "Physics Research Building",
+  "lat": 40.00334,
+  "lng": -83.01425
+ },
+ {
+  "name": "Celeste Laboratory of Chemistry",
+  "lat": 40.0027,
+  "lng": -83.01179
+ },
+ {
+  "name": "Enarson Classroom Building",
+  "lat": 40.00219,
+  "lng": -83.01685
+ },
+ {
+  "name": "Denney Hall",
+  "lat": 40.00132,
+  "lng": -83.01254
+ },
+ {
+  "name": "Hagerty Hall",
+  "lat": 39.99861,
+  "lng": -83.0103
+ },
+ {
+  "name": "Hopkins Hall",
+  "lat": 40.00087,
+  "lng": -83.01155
+ },
+ {
+  "name": "Wexner Center for the Arts",
+  "lat": 40.00074,
+  "lng": -83.00946
+ },
+ {
+  "name": "Sullivant Hall",
+  "lat": 39.99946,
+  "lng": -83.00875
+ },
+ {
+  "name": "Timashev Family Music Building",
+  "lat": 40.00092,
+  "lng": -83.01003
+ },
+ {
+  "name": "Recreation & Physical Activity Center",
+  "lat": 39.99951,
+  "lng": -83.01839,
+  "aka": "RPAC"
+ },
+ {
+  "name": "Postle Hall",
+  "lat": 39.996,
+  "lng": -83.01598,
+  "aka": "Dentistry"
+ },
+ {
+  "name": "Meiling Hall",
+  "lat": 39.99413,
+  "lng": -83.01689,
+  "aka": "Medicine"
+ },
+ {
+  "name": "Newton Hall",
+  "lat": 39.994,
+  "lng": -83.01483,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Parks Hall",
+  "lat": 39.9964,
+  "lng": -83.02093,
+  "aka": "Pharmacy"
+ },
+ {
+  "name": "Page Hall",
+  "lat": 39.99916,
+  "lng": -83.00965
+ },
+ {
+  "name": "Ramseyer Hall",
+  "lat": 40.00331,
+  "lng": -83.00964,
+  "aka": "Education"
+ },
+ {
+  "name": "Frick Law Building",
+  "lat": 39.98721,
+  "lng": -83.01338,
+  "aka": "Drinko, Moritz Law"
+ },
+ {
+  "name": "Veterinary Medicine Academic Building",
+  "lat": 39.99956,
+  "lng": -83.02661
+ },
+ {
+  "name": "Kottman Hall",
+  "lat": 40.00266,
+  "lng": -83.02684,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Saint John Arena",
+  "lat": 40.00535,
+  "lng": -83.01914
+ },
+ {
+  "name": "Schottenstein Center & Value City Arena",
+  "lat": 40.00761,
+  "lng": -83.02513,
+  "aka": "The Schott"
+ },
+ {
+  "name": "Wilce Student Health Center",
+  "lat": 39.99953,
+  "lng": -83.01644
+ },
+ {
+  "name": "Lane Avenue Parking Garage",
+  "lat": 40.0056,
+  "lng": -83.01617
+ }
+]

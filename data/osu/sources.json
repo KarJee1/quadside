@@ -1,0 +1,37 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "NSR": {
+  "name": "NorthSteppe Realty, current listings",
+  "url": "https://northsteppe.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BRE": {
+  "name": "Buckeye Real Estate, current listings",
+  "url": "https://buckeye.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "OSL": {
+  "name": "OSU Live, current listings",
+  "url": "https://osulive.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RAV": {
+  "name": "Ravine Ridge Apartments, current listings",
+  "url": "https://ravineridge.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "LYK": {
+  "name": "Lykens Companies, current listings",
+  "url": "https://lykens.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "GAS": {
+  "name": "G.A.S. Properties, campus properties list",
+  "url": "https://gasproperties.com/properties-list/",
+  "seen": "2026-12-26"
+ }
+}

@@ -128,5 +128,31 @@
     "from": 849
    }
   }
+ },
+ "osu": {
+  "places": 330,
+  "from": 445,
+  "rent": {
+   "studio": {
+    "middle": 879,
+    "from": 749
+   },
+   "br1": {
+    "middle": 1000,
+    "from": 650
+   },
+   "br2": {
+    "middle": 725,
+    "from": 500
+   },
+   "br3": {
+    "middle": 700,
+    "from": 467
+   },
+   "br4plus": {
+    "middle": 800,
+    "from": 445
+   }
+  }
  }
 }
