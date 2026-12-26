@@ -988,7 +988,8 @@
   "center": {
    "lat": 38.94522,
    "lng": -92.3287,
-   "label": "Jesse Hall"
+   "label": "Jesse Hall",
+   "bare": true
   },
   "radiusMiles": 5,
   "emailDomains": [
