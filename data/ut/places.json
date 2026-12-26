@@ -1,0 +1,307 @@
+[
+ {
+  "name": "Main Building",
+  "lat": 30.28602,
+  "lng": -97.73937,
+  "aka": "UT Tower"
+ },
+ {
+  "name": "Perry-Castañeda Library",
+  "lat": 30.28274,
+  "lng": -97.73822,
+  "aka": "PCL, main library"
+ },
+ {
+  "name": "Peter T. Flawn Academic Center",
+  "lat": 30.28631,
+  "lng": -97.74036,
+  "aka": "FAC"
+ },
+ {
+  "name": "Union Building",
+  "lat": 30.28657,
+  "lng": -97.74115,
+  "aka": "Texas Union"
+ },
+ {
+  "name": "William C. Powers, Jr. Student Activity Center",
+  "lat": 30.28489,
+  "lng": -97.7363,
+  "aka": "WCP"
+ },
+ {
+  "name": "Gregory Gymnasium",
+  "lat": 30.28401,
+  "lng": -97.73638
+ },
+ {
+  "name": "Recreational Sports Center",
+  "lat": 30.28153,
+  "lng": -97.7324,
+  "aka": "RSC"
+ },
+ {
+  "name": "McCombs School of Business",
+  "lat": 30.28421,
+  "lng": -97.73786,
+  "aka": "Business"
+ },
+ {
+  "name": "Robert B. Rowling Hall",
+  "lat": 30.28213,
+  "lng": -97.74151,
+  "aka": "McCombs graduate business"
+ },
+ {
+  "name": "Bill and Melinda Gates Computer Science Complex",
+  "lat": 30.28627,
+  "lng": -97.7365,
+  "aka": "GDC"
+ },
+ {
+  "name": "Engineering Education and Research Center",
+  "lat": 30.28827,
+  "lng": -97.73537,
+  "aka": "EER"
+ },
+ {
+  "name": "Ernest Cockrell, Jr. Hall",
+  "lat": 30.28899,
+  "lng": -97.73552,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Aerospace Engineering Building",
+  "lat": 30.2911,
+  "lng": -97.73753
+ },
+ {
+  "name": "Biomedical Engineering Building",
+  "lat": 30.28919,
+  "lng": -97.73858
+ },
+ {
+  "name": "Chemical and Petroleum Engineering Building",
+  "lat": 30.29023,
+  "lng": -97.73614
+ },
+ {
+  "name": "Robert A. Welch Hall",
+  "lat": 30.28662,
+  "lng": -97.73774,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Norman Hackerman Building",
+  "lat": 30.28763,
+  "lng": -97.73801,
+  "aka": "Natural sciences"
+ },
+ {
+  "name": "Physics, Math, and Astronomy Building",
+  "lat": 30.28891,
+  "lng": -97.7363,
+  "aka": "PMA"
+ },
+ {
+  "name": "T. S. Painter Hall",
+  "lat": 30.28702,
+  "lng": -97.73871
+ },
+ {
+  "name": "Biological Laboratories",
+  "lat": 30.28722,
+  "lng": -97.73976
+ },
+ {
+  "name": "Patton Hall",
+  "lat": 30.28495,
+  "lng": -97.7354,
+  "aka": "Liberal arts"
+ },
+ {
+  "name": "Parlin Hall",
+  "lat": 30.2849,
+  "lng": -97.74011,
+  "aka": "English"
+ },
+ {
+  "name": "Garrison Hall",
+  "lat": 30.28515,
+  "lng": -97.73852,
+  "aka": "History"
+ },
+ {
+  "name": "Batts Hall",
+  "lat": 30.2848,
+  "lng": -97.73892
+ },
+ {
+  "name": "Mezes Hall",
+  "lat": 30.28439,
+  "lng": -97.7389
+ },
+ {
+  "name": "Benedict Hall",
+  "lat": 30.28397,
+  "lng": -97.73902
+ },
+ {
+  "name": "Waggener Hall",
+  "lat": 30.28511,
+  "lng": -97.7376
+ },
+ {
+  "name": "Burdine Hall",
+  "lat": 30.28884,
+  "lng": -97.73845
+ },
+ {
+  "name": "Calhoun Hall",
+  "lat": 30.28447,
+  "lng": -97.74023
+ },
+ {
+  "name": "Homer Rainey Hall",
+  "lat": 30.28406,
+  "lng": -97.74019
+ },
+ {
+  "name": "Sutton Hall",
+  "lat": 30.28495,
+  "lng": -97.74083,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Goldsmith Hall",
+  "lat": 30.28542,
+  "lng": -97.74117,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Battle Hall",
+  "lat": 30.28541,
+  "lng": -97.74033,
+  "aka": "Architecture library"
+ },
+ {
+  "name": "Harry Ransom Center",
+  "lat": 30.28434,
+  "lng": -97.74123
+ },
+ {
+  "name": "Blanton Museum of Art",
+  "lat": 30.28102,
+  "lng": -97.73745
+ },
+ {
+  "name": "Art Building and Museum",
+  "lat": 30.28618,
+  "lng": -97.73301,
+  "aka": "Art"
+ },
+ {
+  "name": "Music Building East",
+  "lat": 30.28735,
+  "lng": -97.73131,
+  "aka": "Butler School of Music"
+ },
+ {
+  "name": "F Loren Winship Drama Building",
+  "lat": 30.28588,
+  "lng": -97.73447,
+  "aka": "Theatre and dance"
+ },
+ {
+  "name": "Dealey Center for New Media",
+  "lat": 30.29021,
+  "lng": -97.74081,
+  "aka": "Communication"
+ },
+ {
+  "name": "Jesse H. Jones Communication Center - A",
+  "lat": 30.28942,
+  "lng": -97.74074,
+  "aka": "Communication"
+ },
+ {
+  "name": "George I. Sanchez Building",
+  "lat": 30.28168,
+  "lng": -97.73877,
+  "aka": "Education"
+ },
+ {
+  "name": "Nursing School",
+  "lat": 30.27773,
+  "lng": -97.7335,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Pharmacy Building",
+  "lat": 30.28815,
+  "lng": -97.73859
+ },
+ {
+  "name": "Texas Law Center",
+  "lat": 30.27711,
+  "lng": -97.74138,
+  "aka": "Law school"
+ },
+ {
+  "name": "Health Learning Building",
+  "lat": 30.27551,
+  "lng": -97.73334,
+  "aka": "Dell Medical School"
+ },
+ {
+  "name": "Jackson Geological Sciences Building",
+  "lat": 30.28585,
+  "lng": -97.73569
+ },
+ {
+  "name": "University Teaching Center",
+  "lat": 30.2831,
+  "lng": -97.7388,
+  "aka": "UTC"
+ },
+ {
+  "name": "Student Services Building",
+  "lat": 30.29006,
+  "lng": -97.73839
+ },
+ {
+  "name": "Jester Center",
+  "lat": 30.28288,
+  "lng": -97.73684,
+  "aka": "Dorm and dining"
+ },
+ {
+  "name": "Kinsolving Dormitory",
+  "lat": 30.29037,
+  "lng": -97.73964
+ },
+ {
+  "name": "DKR Memorial Stadium",
+  "lat": 30.28388,
+  "lng": -97.73261,
+  "aka": "Football"
+ },
+ {
+  "name": "Moody Center",
+  "lat": 30.28097,
+  "lng": -97.73064,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Lyndon Baines Johnson Presidential Library and Museum",
+  "lat": 30.28589,
+  "lng": -97.72929,
+  "aka": "LBJ Library"
+ },
+ {
+  "name": "Texas Hillel Foundation",
+  "lat": 30.2842,
+  "lng": -97.74274,
+  "aka": "Hillel"
+ }
+]

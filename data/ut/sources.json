@@ -1,0 +1,22 @@
+{
+ "PT": {
+  "name": "Property Management of Texas, current listings",
+  "url": "https://utpmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MP": {
+  "name": "ManagePro, current listings",
+  "url": "https://managepro.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "FP": {
+  "name": "Fairway, current listings",
+  "url": "https://fairway.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "UC": {
+  "name": "Urban Choice Realty, current listings",
+  "url": "https://urbanchoice.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

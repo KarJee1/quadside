@@ -24,7 +24,7 @@ for (const c of read('data/campuses.json')) {
     if (!c.neighborhoods.includes(p.neighborhood)) err(`${at}: unknown neighborhood ${p.neighborhood}`);
     if (!['perPerson', 'perUnit'].includes(p.priceBasis)) err(`${at}: bad priceBasis`);
     if (!S[p.source]) err(`${at}: unknown source ${p.source}`);
-    for (const [k, v] of Object.entries(p.prices || {})) { if (!PLAN.has(k)) err(`${at}: unknown plan ${k}`); if (!(v >= 200 && v <= 10000)) err(`${at}: implausible price ${k}=${v}`); }
+    for (const [k, v] of Object.entries(p.prices || {})) { if (!PLAN.has(k)) err(`${at}: unknown plan ${k}`); /* a house with many bedrooms may cost more, up to $2,400 a bedroom */ const top = k === 'br4plus' && p.priceBasis === 'perUnit' && p.bigBeds ? Math.max(10000, 2400 * p.bigBeds) : 10000; if (!(v >= 200 && v <= top)) err(`${at}: implausible price ${k}=${v}`); }
     if (!Object.keys(p.prices || {}).length) err(`${at}: no prices`);
     for (const a of p.amenities || []) if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`);
     for (const a of p.amenitiesNo || []) { if (!AMEN.has(a)) err(`${at}: unknown amenity ${a}`); if ((p.amenities || []).includes(a)) err(`${at}: ${a} is both yes and no`); }

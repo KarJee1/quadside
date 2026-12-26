@@ -1602,5 +1602,70 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Boulder covers fall listings from three local rental companies. The large student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "ut",
+  "name": "University of Texas at Austin",
+  "short": "UT",
+  "state": "TX",
+  "center": {
+   "lat": 30.286,
+   "lng": -97.7394,
+   "label": "Main Building"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "utexas.edu"
+  ],
+  "emailHint": "you@utexas.edu",
+  "city": "Austin",
+  "neighborhoods": [
+   "West Campus",
+   "North Campus",
+   "Hyde Park & North Loop",
+   "East Austin & Cherrywood",
+   "Clarksville & Enfield",
+   "South & Downtown"
+  ],
+  "areas": [
+   "West Campus",
+   "North Campus",
+   "Hyde Park & North Loop",
+   "East Austin & Cherrywood",
+   "Clarksville & Enfield",
+   "South & Downtown",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "AUSTIN",
+     "lat": 30.269,
+     "lng": -97.743,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "WEST CAMPUS",
+     "lat": 30.2895,
+     "lng": -97.747
+    },
+    {
+     "label": "HYDE PARK",
+     "lat": 30.306,
+     "lng": -97.729
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Austin covers current listings from four local rental companies, mostly condos, houses and small buildings. The large student high-rises are not listed yet.",
+  "board": false
  }
 ]
