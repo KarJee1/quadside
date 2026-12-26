@@ -928,6 +928,8 @@ async function loadCampus(id) {
   setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates(); route();
 }
 Promise.all([getJSON('data/campuses.json'), getJSON('data/summary.json').catch(() => null)]).then(([list, summary]) => {
+  // Schools are listed A to Z by the short name people see, with UIUC, the first campus, on top.
+  list.sort((a, b) => (b.id === 'uiuc') - (a.id === 'uiuc') || a.short.localeCompare(b.short, 'en', { sensitivity: 'base' }));
   CAMPUSES = list; SUMMARY = summary || {}; const opts = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city)}</option>`).join('');
   $('campus').innerHTML = $('hCampus').innerHTML = opts;
   // The campus in the address wins. Links shared before there were other campuses name a listing without one and mean the first.
