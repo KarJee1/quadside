@@ -584,5 +584,31 @@
     "from": 674
    }
   }
+ },
+ "pitt": {
+  "places": 87,
+  "from": 383,
+  "rent": {
+   "studio": {
+    "middle": 910,
+    "from": 695
+   },
+   "br1": {
+    "middle": 1063,
+    "from": 850
+   },
+   "br2": {
+    "middle": 798,
+    "from": 498
+   },
+   "br3": {
+    "middle": 650,
+    "from": 383
+   },
+   "br4plus": {
+    "middle": 710,
+    "from": 549
+   }
+  }
  }
 }

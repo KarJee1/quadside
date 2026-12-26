@@ -1,0 +1,248 @@
+[
+ {
+  "name": "Cathedral of Learning",
+  "lat": 40.44431,
+  "lng": -79.95319
+ },
+ {
+  "name": "William Pitt Union",
+  "lat": 40.44341,
+  "lng": -79.95484,
+  "aka": "Student union"
+ },
+ {
+  "name": "Hillman Library",
+  "lat": 40.44255,
+  "lng": -79.95411,
+  "aka": "Main library"
+ },
+ {
+  "name": "David Lawrence Hall",
+  "lat": 40.44238,
+  "lng": -79.95513
+ },
+ {
+  "name": "Wesley W. Posvar Hall",
+  "lat": 40.44168,
+  "lng": -79.95415,
+  "aka": "Posvar"
+ },
+ {
+  "name": "Sennott Square",
+  "lat": 40.44153,
+  "lng": -79.95637,
+  "aka": "Business and computer science"
+ },
+ {
+  "name": "Mervis Hall",
+  "lat": 40.44082,
+  "lng": -79.95333,
+  "aka": "Katz, business"
+ },
+ {
+  "name": "Barco Law Building",
+  "lat": 40.44189,
+  "lng": -79.95559,
+  "aka": "Law school"
+ },
+ {
+  "name": "Allen Hall",
+  "lat": 40.44459,
+  "lng": -79.95835,
+  "aka": "Physics"
+ },
+ {
+  "name": "Thaw Hall",
+  "lat": 40.44516,
+  "lng": -79.95763
+ },
+ {
+  "name": "Old Engineering Hall",
+  "lat": 40.445,
+  "lng": -79.95807
+ },
+ {
+  "name": "Clapp Hall",
+  "lat": 40.4462,
+  "lng": -79.95314,
+  "aka": "Biology"
+ },
+ {
+  "name": "Langley Hall",
+  "lat": 40.44669,
+  "lng": -79.9537,
+  "aka": "Biology and neuroscience"
+ },
+ {
+  "name": "Crawford Hall",
+  "lat": 40.44695,
+  "lng": -79.95419
+ },
+ {
+  "name": "Cheveron Science Center",
+  "lat": 40.44587,
+  "lng": -79.95766,
+  "aka": "Chemistry, Chevron"
+ },
+ {
+  "name": "Alumni Hall",
+  "lat": 40.44584,
+  "lng": -79.94637
+ },
+ {
+  "name": "Eberly Hall",
+  "lat": 40.44584,
+  "lng": -79.95837
+ },
+ {
+  "name": "Thackeray Hall",
+  "lat": 40.44431,
+  "lng": -79.95726,
+  "aka": "Math and registrar"
+ },
+ {
+  "name": "Information Sciences Building",
+  "lat": 40.44738,
+  "lng": -79.95269
+ },
+ {
+  "name": "Bellefield Hall",
+  "lat": 40.4454,
+  "lng": -79.95087
+ },
+ {
+  "name": "Music Building",
+  "lat": 40.44664,
+  "lng": -79.9523
+ },
+ {
+  "name": "Frick Fine Arts Building",
+  "lat": 40.44161,
+  "lng": -79.95106
+ },
+ {
+  "name": "Stephen Foster Memorial",
+  "lat": 40.44381,
+  "lng": -79.95275,
+  "aka": "Theatre"
+ },
+ {
+  "name": "Heinz Memorial Chapel",
+  "lat": 40.44527,
+  "lng": -79.95187
+ },
+ {
+  "name": "Victoria Building",
+  "lat": 40.4413,
+  "lng": -79.96065,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Salk Hall",
+  "lat": 40.4428,
+  "lng": -79.96312,
+  "aka": "Pharmacy and dental"
+ },
+ {
+  "name": "Scaife Hall",
+  "lat": 40.44291,
+  "lng": -79.96135,
+  "aka": "Medical school"
+ },
+ {
+  "name": "Biomedical Science Tower III",
+  "lat": 40.44103,
+  "lng": -79.96009
+ },
+ {
+  "name": "Pitt Public Health",
+  "lat": 40.44277,
+  "lng": -79.95849
+ },
+ {
+  "name": "Forbes Tower",
+  "lat": 40.44045,
+  "lng": -79.95747,
+  "aka": "Health and rehabilitation"
+ },
+ {
+  "name": "Falk Medical Building",
+  "lat": 40.44154,
+  "lng": -79.95934
+ },
+ {
+  "name": "UPMC Presbyterian Hospital",
+  "lat": 40.44257,
+  "lng": -79.9601
+ },
+ {
+  "name": "Litchfield Towers Complex",
+  "lat": 40.44266,
+  "lng": -79.95644,
+  "aka": "Towers"
+ },
+ {
+  "name": "Mark A. Nordenberg Hall",
+  "lat": 40.44391,
+  "lng": -79.95627
+ },
+ {
+  "name": "Panther Hall",
+  "lat": 40.44525,
+  "lng": -79.96169
+ },
+ {
+  "name": "Bruce Hall",
+  "lat": 40.44296,
+  "lng": -79.95511
+ },
+ {
+  "name": "Petersen Events Center",
+  "lat": 40.44393,
+  "lng": -79.96233,
+  "aka": "The Pete"
+ },
+ {
+  "name": "Trees Hall",
+  "lat": 40.44403,
+  "lng": -79.96538
+ },
+ {
+  "name": "Recreation and Wellness Center",
+  "lat": 40.44427,
+  "lng": -79.95927
+ },
+ {
+  "name": "Soldiers and Sailors Memorial Hall",
+  "lat": 40.44505,
+  "lng": -79.95644
+ },
+ {
+  "name": "Carnegie Library of Pittsburgh - Main (Oakland)",
+  "lat": 40.44279,
+  "lng": -79.95055,
+  "aka": "Carnegie Library"
+ },
+ {
+  "name": "Carnegie Museum of Art",
+  "lat": 40.44369,
+  "lng": -79.94916
+ },
+ {
+  "name": "Phipps Conservatory",
+  "lat": 40.43891,
+  "lng": -79.94774
+ },
+ {
+  "name": "Cohon University Center",
+  "lat": 40.44348,
+  "lng": -79.94198,
+  "aka": "Carnegie Mellon"
+ },
+ {
+  "name": "Schenley Plaza Pavillion",
+  "lat": 40.4425,
+  "lng": -79.9525,
+  "aka": "Schenley Plaza"
+ }
+]

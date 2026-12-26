@@ -1667,5 +1667,79 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Austin covers current listings from four local rental companies, mostly condos, houses and small buildings. The large student high-rises are not listed yet.",
   "board": false
+ },
+ {
+  "id": "pitt",
+  "name": "University of Pittsburgh",
+  "short": "Pitt",
+  "state": "PA",
+  "center": {
+   "lat": 40.44435,
+   "lng": -79.95313,
+   "label": "Cathedral of Learning"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "pitt.edu"
+  ],
+  "emailHint": "you@pitt.edu",
+  "city": "Pittsburgh",
+  "neighborhoods": [
+   "South & Central Oakland",
+   "North Oakland",
+   "Shadyside",
+   "South Side",
+   "Squirrel Hill & East",
+   "Bloomfield, Lawrenceville & North",
+   "Uptown & Hill District",
+   "Downtown"
+  ],
+  "areas": [
+   "South & Central Oakland",
+   "North Oakland",
+   "Shadyside",
+   "South Side",
+   "Squirrel Hill & East",
+   "Bloomfield, Lawrenceville & North",
+   "Uptown & Hill District",
+   "Downtown",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "PITTSBURGH",
+     "lat": 40.442,
+     "lng": -79.995,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "SOUTH OAKLAND",
+     "lat": 40.4365,
+     "lng": -79.956
+    },
+    {
+     "label": "SOUTH SIDE",
+     "lat": 40.4285,
+     "lng": -79.979
+    },
+    {
+     "label": "SHADYSIDE",
+     "lat": 40.4525,
+     "lng": -79.934
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Pittsburgh covers current listings from four local rental companies in Oakland, the South Side and nearby. Many other landlords and the large student buildings are not listed yet.",
+  "board": false
  }
 ]
