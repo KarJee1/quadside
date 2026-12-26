@@ -1072,5 +1072,31 @@
     "from": 550
    }
   }
+ },
+ "uvm": {
+  "places": 110,
+  "from": 780,
+  "rent": {
+   "studio": {
+    "middle": 1500,
+    "from": 1285
+   },
+   "br1": {
+    "middle": 1745,
+    "from": 1520
+   },
+   "br2": {
+    "middle": 1070,
+    "from": 825
+   },
+   "br3": {
+    "middle": 867,
+    "from": 800
+   },
+   "br4plus": {
+    "middle": 975,
+    "from": 780
+   }
+  }
  }
 }

@@ -1,0 +1,227 @@
+[
+ {
+  "name": "Davis Center",
+  "lat": 44.47591,
+  "lng": -73.19656,
+  "aka": "Student union"
+ },
+ {
+  "name": "Howe Library",
+  "lat": 44.47726,
+  "lng": -73.19672,
+  "aka": "Main library"
+ },
+ {
+  "name": "Waterman Building",
+  "lat": 44.47828,
+  "lng": -73.20116
+ },
+ {
+  "name": "Old Mill",
+  "lat": 44.47783,
+  "lng": -73.19885
+ },
+ {
+  "name": "Lafayette Hall",
+  "lat": 44.4779,
+  "lng": -73.19848
+ },
+ {
+  "name": "Billings Library",
+  "lat": 44.47931,
+  "lng": -73.199
+ },
+ {
+  "name": "Ira Allen Chapel",
+  "lat": 44.47983,
+  "lng": -73.19907
+ },
+ {
+  "name": "Williams Hall",
+  "lat": 44.47858,
+  "lng": -73.19889
+ },
+ {
+  "name": "Votey Hall",
+  "lat": 44.47933,
+  "lng": -73.19811,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Innovation Hall",
+  "lat": 44.47839,
+  "lng": -73.19753,
+  "aka": "STEM"
+ },
+ {
+  "name": "Discovery Hall",
+  "lat": 44.47854,
+  "lng": -73.19803,
+  "aka": "STEM"
+ },
+ {
+  "name": "Kalkin Building",
+  "lat": 44.4794,
+  "lng": -73.19752,
+  "aka": "Business"
+ },
+ {
+  "name": "Ifshin Hall",
+  "lat": 44.47929,
+  "lng": -73.19766,
+  "aka": "Business"
+ },
+ {
+  "name": "Perkins Building",
+  "lat": 44.47985,
+  "lng": -73.19781
+ },
+ {
+  "name": "Fleming Museum of Art",
+  "lat": 44.47994,
+  "lng": -73.19712
+ },
+ {
+  "name": "Royall Tyler Theatre",
+  "lat": 44.47741,
+  "lng": -73.19825
+ },
+ {
+  "name": "Morrill Hall",
+  "lat": 44.47659,
+  "lng": -73.1984
+ },
+ {
+  "name": "Hills Agricultural Science Building",
+  "lat": 44.47697,
+  "lng": -73.19477
+ },
+ {
+  "name": "Marsh Life Science",
+  "lat": 44.47665,
+  "lng": -73.19537
+ },
+ {
+  "name": "Jeffords Hall",
+  "lat": 44.47544,
+  "lng": -73.19401
+ },
+ {
+  "name": "Aiken Center",
+  "lat": 44.47594,
+  "lng": -73.19523,
+  "aka": "Environment, Rubenstein School"
+ },
+ {
+  "name": "Stafford Hall",
+  "lat": 44.4764,
+  "lng": -73.19438
+ },
+ {
+  "name": "Given Complex",
+  "lat": 44.47775,
+  "lng": -73.19366,
+  "aka": "Medicine, Larner College"
+ },
+ {
+  "name": "Rowell Hall",
+  "lat": 44.4724,
+  "lng": -73.2057,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Dana Health Sciences Library",
+  "lat": 44.47839,
+  "lng": -73.19381
+ },
+ {
+  "name": "University of Vermont Medical Center",
+  "lat": 44.4796,
+  "lng": -73.19439,
+  "aka": "Hospital"
+ },
+ {
+  "name": "Pomeroy Hall",
+  "lat": 44.47607,
+  "lng": -73.19935
+ },
+ {
+  "name": "Dewey Hall",
+  "lat": 44.48101,
+  "lng": -73.20027
+ },
+ {
+  "name": "Terrill Building",
+  "lat": 44.47613,
+  "lng": -73.19617
+ },
+ {
+  "name": "Music Building",
+  "lat": 44.46994,
+  "lng": -73.1975
+ },
+ {
+  "name": "Southwick Hall",
+  "lat": 44.46962,
+  "lng": -73.19776
+ },
+ {
+  "name": "Patrick Gymnasium",
+  "lat": 44.47011,
+  "lng": -73.19475,
+  "aka": "Rec center, basketball"
+ },
+ {
+  "name": "Gutterson Parking Garage",
+  "lat": 44.47037,
+  "lng": -73.19298
+ },
+ {
+  "name": "Harris-Millis Commons",
+  "lat": 44.47175,
+  "lng": -73.19376,
+  "aka": "Dining"
+ },
+ {
+  "name": "Living/Learning Commons",
+  "lat": 44.47367,
+  "lng": -73.19484,
+  "aka": "Dining"
+ },
+ {
+  "name": "Converse Hall",
+  "lat": 44.47843,
+  "lng": -73.19451
+ },
+ {
+  "name": "Redstone Hall",
+  "lat": 44.47005,
+  "lng": -73.19794
+ },
+ {
+  "name": "Interfaith Center",
+  "lat": 44.47103,
+  "lng": -73.19745
+ },
+ {
+  "name": "Admissions Visitor Center",
+  "lat": 44.47527,
+  "lng": -73.19978,
+  "aka": "Admissions"
+ },
+ {
+  "name": "Central Campus Residence Hall",
+  "lat": 44.47801,
+  "lng": -73.19587
+ },
+ {
+  "name": "Mann Hall",
+  "lat": 44.48258,
+  "lng": -73.19356
+ },
+ {
+  "name": "Joyce Learning Center, Champlain College",
+  "lat": 44.47295,
+  "lng": -73.20391
+ }
+]
