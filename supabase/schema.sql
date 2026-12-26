@@ -1,4 +1,4 @@
--- Quadmere roommate board and listing reports. Run once in the Supabase SQL editor.
+-- Quadmere roommate and sublease boards, and listing reports. Run once in the Supabase SQL editor.
 -- Only signed-in users whose verified email is on a campus domain can read or write posts, on that campus's board.
 
 -- Which campus an email address belongs to. The domain is whatever follows the last @ and must match exactly,
@@ -120,6 +120,50 @@ begin new.updated_at := now(); return new; end $$;
 revoke execute on function public.stamp_post from public, anon, authenticated;
 drop trigger if exists stamp_post on public.roommate_posts;
 create trigger stamp_post before insert or update on public.roommate_posts for each row execute function public.stamp_post();
+
+-- Subleases: one post per student, on their own campus's board. Same access rules as roommate_posts.
+create table if not exists public.sublease_posts (
+  user_id     uuid primary key references auth.users(id) on delete cascade,
+  campus      text not null,
+  place       text not null check (char_length(place) between 1 and 80),
+  listing     text check (char_length(listing) <= 60),  -- id of the building in data/<campus>/listings.json, if it is there
+  room        text not null check (room in ('private','shared','whole')),
+  plan        text not null check (plan in ('studio','br1','br2','br3','br4plus')),
+  rent        int  not null check (rent between 50 and 10000),
+  starts      date not null,
+  ends        date not null,
+  extras      text[] not null default '{}' check (cardinality(extras) <= 10 and char_length(array_to_string(extras, '')) <= 300),
+  landlord_ok text not null check (landlord_ok in ('yes','asked','no')),
+  about       text check (char_length(about) <= 400),
+  name        text not null check (char_length(name) between 1 and 40),
+  contact     text not null check (char_length(contact) between 1 and 80),
+  updated_at  timestamptz not null default now(),
+  check (ends > starts and ends <= starts + interval '2 years')
+);
+create index if not exists sublease_posts_campus on public.sublease_posts (campus, updated_at desc);
+
+alter table public.sublease_posts enable row level security;
+revoke all on public.sublease_posts from anon, authenticated;
+grant select, insert, update, delete on public.sublease_posts to authenticated;
+
+drop policy if exists "students read subleases" on public.sublease_posts;
+create policy "students read subleases" on public.sublease_posts
+  for select to authenticated using (campus = (select public.my_campus()));
+
+drop policy if exists "students write own sublease" on public.sublease_posts;
+create policy "students write own sublease" on public.sublease_posts
+  for insert to authenticated with check (campus = (select public.my_campus()) and user_id = (select auth.uid()));
+
+drop policy if exists "students update own sublease" on public.sublease_posts;
+create policy "students update own sublease" on public.sublease_posts
+  for update to authenticated using (user_id = (select auth.uid())) with check (campus = (select public.my_campus()) and user_id = (select auth.uid()));
+
+drop policy if exists "students delete own sublease" on public.sublease_posts;
+create policy "students delete own sublease" on public.sublease_posts
+  for delete to authenticated using (campus = (select public.my_campus()) and user_id = (select auth.uid()));
+
+drop trigger if exists stamp_post on public.sublease_posts;
+create trigger stamp_post before insert or update on public.sublease_posts for each row execute function public.stamp_post();
 
 -- Optional but recommended: refuse sign-ups from other domains entirely.
 -- Register this as a "Before User Created" hook under Authentication > Hooks (type: Postgres function).

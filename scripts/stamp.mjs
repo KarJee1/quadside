@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 const at = path => new URL('../' + path, import.meta.url), read = path => readFileSync(at(path), 'utf8');
 const html = read('index.html').replace(/(href|src)="\/(assets\/style\.css|assets\/app\.js|config\.js)(\?v=\w+)?"/g, (_, attr, file) =>
   `${attr}="/${file}?v=${createHash('sha256').update(readFileSync(at(file))).digest('hex').slice(0, 8)}"`);
-const views = ['apartments', 'compare', 'deals', 'roommates', 'about', 'terms', 'privacy', 'removal'];
+const views = ['apartments', 'compare', 'deals', 'roommates', 'subleases', 'about', 'terms', 'privacy', 'removal'];
 const pages = ['index.html', '404.html', ...JSON.parse(read('data/campuses.json')).flatMap(c => [`${c.id}/index.html`, ...views.map(v => `${c.id}/${v}.html`)])];
 // Rent per person by floor plan, worked out the way perPerson() does in assets/app.js.
 const BEDS = { studio: 1, br1: 1, br2: 2, br3: 3, br4plus: 4 }, rad = Math.PI / 180;

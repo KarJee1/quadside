@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=122c69c5">
+<link rel="stylesheet" href="/assets/style.css?v=c5a17b82">
 </head>
 <body>
 <header class="bar">
  <a class="logo" href="#home" aria-label="Quadmere home"><span class="mark" aria-hidden="true"></span><span class="word">Quadmere</span></a>
  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search buildings, streets, companies" aria-label="Search listings"></label>
- <nav aria-label="Sections"><a href="#apartments">Search</a><a href="#deals">Deals</a><a href="#roommates">Roommates</a><a href="#about">About</a></nav>
+ <nav aria-label="Sections"><a href="#apartments">Search</a><a href="#deals">Deals</a><a href="#roommates">Roommates</a><a href="#subleases">Subleases</a><a href="#about">About</a></nav>
  <select id="campus" aria-label="Campus"></select>
 </header>
 
@@ -82,9 +82,10 @@
  <div id="cmpTable"></div>
 </section>
 
-<section class="view" id="v-roommates">
- <h2 class="h">Find a roommate</h2>
- <p class="lede" id="rmStatus">Only verified students can see and post. Sign in with your university email to get started.</p>
+<!-- Roommates and subleases share one page, so they also share the sign-in box. #v-board[data-board] says which one shows. -->
+<section class="view" id="v-board" data-board="roommates">
+ <div data-in="roommates"><h2 class="h">Find a roommate</h2><p class="lede" id="rmStatus">Only verified students can see and post. Sign in with your university email to get started.</p></div>
+ <div data-in="subleases"><h2 class="h">Subleases</h2><p class="lede" id="sbStatus">Take over a room for a summer or a semester, or find someone for yours. Only verified students can see and post. Sign in with your university email to get started.</p></div>
  <div class="auth" id="authBox">
   <div id="signedOut"><b>Verify your student email</b>
    <form class="inline" id="authForm"><input type="email" id="authEmail" placeholder="you@university.edu" required aria-label="University email"><button class="btn" type="submit">Email me a code</button></form>
@@ -93,7 +94,7 @@
    <p class="note" id="authMsg" role="status">We send a one-time code. No password needed.</p><p class="note">By signing in you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p></div>
   <div id="signedIn" hidden class="inline between"><span>Signed in as <b id="whoami"></b></span><button class="btn ghost" type="button" id="signOut">Sign out</button></div>
  </div>
- <div class="cols" id="rmArea" hidden>
+ <div class="cols" id="rmArea" data-in="roommates" hidden>
   <form class="form" id="rmForm" autocomplete="off">
    <b class="ft" id="rmFormTitle">Your post</b>
    <div class="two"><label>First name or handle<input type="text" id="rName" maxlength="40" required></label><label>Year<select id="rYear"><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Grad student</option><option>Other</option></select></label></div>
@@ -112,6 +113,30 @@
    <div id="rmList" class="rmlist"></div>
   </div>
  </div>
+ <div class="cols" id="sbArea" data-in="subleases" hidden>
+  <form class="form" id="sbForm" autocomplete="off">
+   <b class="ft" id="sbFormTitle">Post your sublease</b>
+   <div class="sfind"><label>Building or street<input type="text" id="sPlace" maxlength="80" placeholder="Start typing a building name" required></label>
+    <div class="shits" id="sHits" hidden></div><p class="note" id="sPlaceNote">Pick a building from the list to show its distance and page. Leave out your unit number.</p></div>
+   <div class="two"><label>What you are offering<select id="sRoom"><option value="private">Private bedroom</option><option value="shared">Shared bedroom</option><option value="whole">The whole place</option></select></label><label>Floor plan<select id="sPlan"><option value="">Choose</option><option value="studio">Studio</option><option value="br1">1 bedroom</option><option value="br2">2 bedrooms</option><option value="br3">3 bedrooms</option><option value="br4plus">4+ bedrooms</option></select></label></div>
+   <label>Rent they would pay each month ($)<input type="number" id="sRent" min="50" max="10000" step="1" required></label>
+   <div class="two"><div class="sdate"><label>From<select id="sFromM" aria-label="Start month"></select></label><select id="sFromD" aria-label="Start day"></select></div>
+    <div class="sdate"><label>Until<select id="sToM" aria-label="End month"></select></label><select id="sToD" aria-label="End day"></select></div></div>
+   <div><span class="lbl">Included</span><div class="chips" id="sExtras"></div></div>
+   <label>Has your landlord agreed to a sublease?<select id="sOk"><option value="no">I have not asked yet</option><option value="asked">I asked and am waiting</option><option value="yes">Yes, in writing</option></select></label>
+   <label>A few words<textarea id="sAbout" rows="3" maxlength="400" placeholder="Roommates who are staying, fees, furniture, how to see it"></textarea></label>
+   <div class="two"><label>First name or handle<input type="text" id="sName" maxlength="40" required></label><label>How to reach you<input type="text" id="sContact" maxlength="80" placeholder="Email or Instagram" required></label></div>
+   <p class="note">Only signed-in students of your campus can read your post. It stops showing once the end date passes. Many leases need the landlord's approval before you sublease, so check yours first.</p>
+   <div class="inline"><button class="btn" type="submit">Save post</button><button class="btn ghost" type="button" id="sDel" hidden>Remove my post</button></div>
+   <p class="note" id="sMsg" role="status"></p>
+  </form>
+  <div>
+   <div class="inline between"><b class="ft" id="sbCount">Subleases</b><button type="button" class="btn ghost sm" id="sbJump">Post yours</button><select id="sbSort" aria-label="Sort subleases"><option value="soon">Starts soonest</option><option value="price">Cheapest</option><option value="new">Newest post</option></select></div>
+   <div class="sfilter"><select id="sbMonth" aria-label="Month you need a place"><option value="">Any month</option></select><select id="sbRoom" aria-label="Type of place"><option value="">Any type</option><option value="private">Private bedroom</option><option value="shared">Shared bedroom</option><option value="whole">Whole place</option></select></div>
+   <p class="note safe">See the place in person or on a live video call first. Ask to see the landlord's approval in writing, and never send money to someone you have not met.</p>
+   <div id="sbList" class="rmlist"></div>
+  </div>
+ </div>
 </section>
 
 <section class="view" id="v-about">
@@ -121,7 +146,7 @@
  <h3>How to read a price</h3>
  <p class="lede">Student buildings that lease by the bed quote rent per person, so "4BR $829" means $829 for your room. Whole-unit rentals quote rent for the apartment, and Quadmere also shows an even split per person. Where a page did not say which, the basis was inferred from its price pattern and the listing says so. "Any plan" means the page gave one starting price without a floor plan.</p>
  <h3>What is missing</h3>
- <p class="lede"><span data-put="coverage"></span> Buildings that publish no prices, houses, sublets and many small private landlords are not included. Anything a page does not mention counts as unknown rather than no; turn on "Include unknowns" under More to see those places. Monthly totals only add fees a landlord publishes, so ask about anything marked as not listed.</p>
+ <p class="lede"><span data-put="coverage"></span> Buildings that publish no prices, houses and many small private landlords are not included. Subleases are on their <a href="#subleases">own board</a>, written by students and not checked by Quadmere. Anything a page does not mention counts as unknown rather than no; turn on "Include unknowns" under More to see those places. Monthly totals only add fees a landlord publishes, so ask about anything marked as not listed.</p>
  <h3>Maps and distances</h3>
  <p class="lede">Distances are straight-line from <span data-put="center"></span>, or from any point you choose; walk times assume 3 mph on a route 25% longer than straight-line. Pins come from public address records, the US Census address finder, OpenStreetMap or the landlord's own map, and can be off by a building or two. Street and building data © OpenStreetMap contributors, some of it through the Overture Maps Foundation. Pictures are views from above by the USDA and USGS, so newer buildings may not appear.</p>
  <h3>Who runs this</h3>
@@ -130,15 +155,17 @@
 
 <section class="view legal" id="v-terms">
  <h2 class="h">Terms of use</h2>
- <p class="lede">Last updated December 25, 2026. By using Quadmere you agree to these terms. If you do not agree, please do not use the site.</p>
+ <p class="lede">Last updated December 26, 2026. By using Quadmere you agree to these terms. If you do not agree, please do not use the site.</p>
  <h3>What Quadmere is</h3>
  <p class="lede">A free search tool that gathers rents landlords have published, with a link to each source. Quadmere is not a landlord, broker, real estate agent or property manager. It does not show apartments, take applications, handle money or take part in any lease, and it does not recommend any property.</p>
  <h3>Check before you sign</h3>
  <p class="lede">Prices, fees, deals, amenities, distances and locations can be wrong, incomplete or out of date. They are not an offer, and a unit shown here may not be available. Confirm everything with the leasing office, and read the lease, before you pay or sign anything.</p>
- <h3>Roommate board</h3>
+ <h3>Roommate and sublease boards</h3>
  <p class="lede">You must be at least 18 and a student using your own university email. Be truthful, post only about yourself, and do not post anything unlawful, harassing, discriminatory or misleading, or anyone else's private information. Fair housing laws apply to housing posts. A university email shows only that someone has that address: Quadmere does not run background checks and does not vouch for anyone. Meet in public first, and never send money to someone you have not met. Posts that break these rules can be removed, and access can be ended.</p>
+ <h3>Subleases</h3>
+ <p class="lede">Only offer a place you hold the lease to, and only if your lease and local law allow it. Many leases need the landlord's written approval. Sublease posts are written by students, and Quadmere does not check the place, the price, the approval or the person. Quadmere is not part of any sublease and does not handle rent or deposits. Before you pay anything, see the place, see the lease and the landlord's approval, and put your agreement in writing.</p>
  <h3>Fair use of the site</h3>
- <p class="lede">Do not try to break in, get around the student check, overload the site, or collect other people's roommate posts.</p>
+ <p class="lede">Do not try to break in, get around the student check, overload the site, or collect other people's posts.</p>
  <h3>Names and links</h3>
  <p class="lede">University, building and company names belong to their owners. Quadmere is not affiliated with or endorsed by any of them. Links lead to sites Quadmere does not control. Street views come from Google Maps and are covered by the <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Google Maps terms</a>. Owners can <a href="#removal">ask for a correction or removal</a> at any time.</p>
  <h3>No warranty, limited liability</h3>
@@ -152,14 +179,14 @@
  <p class="lede">Last updated December 26, 2026. Quadmere collects as little as it can. There are no ads and no analytics trackers, and your information is not sold.</p>
  <h3>Searching</h3>
  <p class="lede">You can search without an account. Your filters, saved places, chosen campus and distance point stay in your own browser.</p>
- <h3>Signing in and roommate posts</h3>
- <p class="lede">If you sign in, your university email address is stored to run your account. If you post on the roommate board, what you write is stored and shown to signed-in students of your campus, including the contact you give. Your sign-in email is not shown to them. Remove your post at any time with "Remove my post". To delete your account too, send a request through the <a href="#removal">request form</a> and include the email you signed in with.</p>
+ <h3>Signing in and posting</h3>
+ <p class="lede">If you sign in, your university email address is stored to run your account. If you post on the roommate or sublease board, what you write is stored and shown to signed-in students of your campus, including the contact you give. Your sign-in email is not shown to them. Remove your post at any time with "Remove my post". To delete your account too, send a request through the <a href="#removal">request form</a> and include the email you signed in with.</p>
  <h3>Reports and requests</h3>
  <p class="lede">If you report a mistake or send a request, what you type is stored so it can be handled. Leave out anything you would not want kept.</p>
  <h3>Services that help run the site</h3>
- <p class="lede">These companies process data to do their part, and your browser contacts some of them directly, which shares your IP address: GitHub (hosting), Supabase (accounts and database), Amazon Web Services (sign-in emails), Google Fonts (typefaces), the US Geological Survey (satellite pictures), OpenStreetMap (address search, only when you look one up), Wikimedia Commons and a landlord’s own website (some building photos) and Google Maps (the street view when you open a listing, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>). Accounts and roommate posts are backed up nightly, and each backup is deleted after 30 days, so something you delete can stay in a backup for up to 30 days. If the sign-in bot check is on, Cloudflare runs it.</p>
+ <p class="lede">These companies process data to do their part, and your browser contacts some of them directly, which shares your IP address: GitHub (hosting), Supabase (accounts and database), Amazon Web Services (sign-in emails), Google Fonts (typefaces), the US Geological Survey (satellite pictures), OpenStreetMap (address search, only when you look one up), Wikimedia Commons and a landlord’s own website (some building photos) and Google Maps (the street view when you open a listing, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>). Accounts and posts are backed up nightly, and each backup is deleted after 30 days, so something you delete can stay in a backup for up to 30 days. If the sign-in bot check is on, Cloudflare runs it.</p>
  <h3>Age and changes</h3>
- <p class="lede">The roommate board is for students 18 and older. If this policy changes, the date above will change with it.</p>
+ <p class="lede">The roommate and sublease boards are for students 18 and older. If this policy changes, the date above will change with it.</p>
 </section>
 
 <section class="view legal" id="v-removal">
@@ -177,6 +204,6 @@
 <footer class="foot" id="foot"><p>Independent, and not affiliated with any university or landlord. Always confirm prices with the leasing office.</p><nav aria-label="Legal"><a href="#about">Sources</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#removal">Corrections and removals</a></nav></footer>
 <script src="/assets/vendor/supabase-2.121.0.js"></script>
 <script src="/config.js?v=14ce27d3"></script>
-<script src="/assets/app.js?v=9656a8b0"></script>
+<script src="/assets/app.js?v=45ddeb5c"></script>
 </body>
 </html>

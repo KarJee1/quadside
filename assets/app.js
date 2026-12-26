@@ -1,6 +1,6 @@
 // Quadmere front end. Plain JavaScript, no build step.
 // Listings: data/<campus>/*.json (or window.QUADSIDE_DATA when inlined).
-// Roommates: Supabase when config.js has keys (live site); the Claude artifact database in the preview.
+// Roommates and subleases: Supabase when config.js has keys (live site); the Claude artifact database in the preview.
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -81,7 +81,8 @@ const from = () => origin || campus.center, fromName = () => origin ? origin.lab
 const centerName = () => (campus.center.bare ? '' : 'the ') + campus.center.label;
 /* Addresses look like /uf, /uf/deals and /uf/apartments#social28. scripts/stamp.mjs writes a real file for each page.
    The one-page preview has no paths, so there the same places are #deals and #apartments/social28. */
-const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about', 'terms', 'privacy', 'removal'];
+const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'subleases', 'about', 'terms', 'privacy', 'removal'];
+const BOARDS = ['roommates', 'subleases'], section = v => $(BOARDS.includes(v) ? 'v-board' : 'v-' + v);   // both boards are one section
 const inline = window.QUADSIDE_DATA;
 const link = (to, id = campus?.id || here().c || store.get('campus', 'uiuc')) => { if (inline) return '#' + to; const [v, listing] = to.split('/'); return '/' + (id || '') + (v === 'home' ? '' : '/' + v) + (listing ? '#' + listing : ''); };
 // Where the address bar points: campus id, view and listing. Old addresses (?c=uf#apartments/social28) still count.
@@ -780,8 +781,11 @@ function fillForm(p) {
 }
 // The campus an email address belongs to. The database applies the same rule to every read and write.
 const homeOf = email => CAMPUSES.find(c => c.emailDomains.includes(email.toLowerCase().split('@').pop()));
-const boardLink = c => !c.board ? 'That board is not open yet.' : `<a href="${esc(link('roommates', c.id))}">Go to the ${esc(c.short)} board</a>`;
-const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
+const boardLink = (c, v) => !c.board ? 'That board is not open yet.' : `<a href="${esc(link(v, c.id))}">Go to the ${esc(c.short)} board</a>`;
+const boardNow = () => BOARDS.includes(here().v) ? here().v : 'roommates';
+const statusOut = 'Only verified students can see and post. Sign in with your university email to get started.';
+const statusReady = { roommates: 'Post what you are looking for, then browse everyone else sorted by how well they match you.', subleases: 'Offer your room for a summer or a semester, or find one below. Students write these posts, and Quadmere does not check them.' };
+function setStatus(html) { $('rmStatus').innerHTML = html('roommates'); $('sbStatus').innerHTML = html('subleases'); }
 // Bot check (Cloudflare Turnstile). Supabase refuses to send a code without a fresh token once CAPTCHA is on there.
 // A token works once, so the widget is reset after every try.
 const bot = { id: null, token: '', wait: null };
@@ -802,12 +806,15 @@ function supabaseBackend(cfg) {
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
   const load = async () => { const { data, error } = await sb.from('roommate_posts').select('*').eq('campus', campus.id).order('updated_at', { ascending: false }).limit(500);
     if (error) { $('rmStatus').textContent = 'Could not load posts: ' + error.message; return; } posts = data || []; const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); };
+  // Subleases that are over stay visible to their owner only, so they can be updated or removed.
+  const loadSubs = async () => { const { data, error } = await sb.from('sublease_posts').select('*').eq('campus', campus.id).or(`ends.gte.${isoToday()},user_id.eq.${me}`).order('updated_at', { ascending: false }).limit(500);
+    if (error) { $('sbStatus').textContent = 'Could not load subleases: ' + error.message; return; } subs = data || []; fillSub(subs.find(s => s.user_id === me)); drawSubs(); };
   const onSession = async session => { const u = session?.user || null, home = u && homeOf(u.email || ''), ok = home?.id === campus.id;
-    $('signedOut').hidden = !!home; $('signedIn').hidden = !home; $('rmArea').hidden = !ok; me = ok ? u.id : null;
+    $('signedOut').hidden = !!home; $('signedIn').hidden = !home; $('rmArea').hidden = $('sbArea').hidden = !ok; me = ok ? u.id : null;
     if (u && !home) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
-    if (!u) return; $('whoami').textContent = u.email;
-    if (ok) { $('rmStatus').textContent = statusReady; load(); }
-    else $('rmStatus').innerHTML = `You are signed in as a ${esc(home.short)} student. Each board is only for students of that campus. ${boardLink(home)}`; };
+    if (!u) { posts = []; subs = []; setStatus(() => statusOut); return; } $('whoami').textContent = u.email;
+    if (ok) { setStatus(v => statusReady[v]); load(); loadSubs(); }
+    else setStatus(v => `You are signed in as a ${esc(home.short)} student. Each board is only for students of that campus. ${boardLink(home, v)}`); };
   // The emailed link returns here with ?signin=1. Read any error, then tidy the address and show the board.
   const back = new URLSearchParams(location.search).has('signin'), fail = new URLSearchParams(location.hash.slice(1)).get('error_description');
   sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', link('roommates')); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
@@ -822,7 +829,9 @@ function supabaseBackend(cfg) {
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
     async signOut() { await sb.auth.signOut(); onSession(null); },
     async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) await load(); return error?.message; },
-    async remove() { const { error } = await sb.from('roommate_posts').delete().eq('user_id', me); if (!error) load(); return error?.message; }
+    async remove() { const { error } = await sb.from('roommate_posts').delete().eq('user_id', me); if (!error) load(); return error?.message; },
+    async saveSub(s) { const { error } = await sb.from('sublease_posts').upsert({ ...s, user_id: me, campus: campus.id }); if (!error) await loadSubs(); return error?.message; },
+    async removeSub() { const { error } = await sb.from('sublease_posts').delete().eq('user_id', me); if (!error) await loadSubs(); return error?.message; }
   };
 }
 // Claude artifact database backend (preview only; no email check there)
@@ -831,6 +840,7 @@ async function artifactBackend() {
   me = await user.id(); let all = [];
   $('authBox').hidden = true; $('rmArea').hidden = false;
   $('rmStatus').textContent = 'Preview: anyone who can open this page can post here. The live site requires a verified @' + campus.emailDomains[0] + ' email.';
+  $('sbStatus').textContent = 'Subleases only work on the live site, not in this preview.';
   $('rPrivacy').textContent = 'Anyone who can open this preview can read your post. Share a school email or social handle rather than a phone number.';
   db.collection('roommates').onSnapshot(snap => { all = snap.docs.map(x => ({ user_id: x.id, ...x.data() })); show(); },
     () => { $('rmStatus').textContent = 'The roommate board could not load here.'; });
@@ -839,18 +849,18 @@ async function artifactBackend() {
            async remove() { try { await db.doc('roommates/' + me).delete(); } catch (e) { return 'try again'; } } };
 }
 async function initRoommates() {
-  $('authEmail').placeholder = campus.emailHint; rSel.areas = rSel.areas.filter(a => campus.areas.includes(a)); drawRChips(); drawPosts();
-  if (!inline && !campus.board) { $('authBox').hidden = true; $('rmStatus').textContent = `The ${campus.short} roommate board is not open yet. Apartment search already works.`; return; }
+  $('authEmail').placeholder = campus.emailHint; rSel.areas = rSel.areas.filter(a => campus.areas.includes(a)); drawRChips(); drawPosts(); drawSubs();
+  if (!inline && !campus.board) { $('authBox').hidden = true; setStatus(v => `The ${esc(campus.short)} ${v === 'roommates' ? 'roommate' : 'sublease'} board is not open yet. Apartment search already works.`); return; }
   if (backend) return backend.refresh?.();
   const cfg = window.QUADSIDE_CONFIG || {};
-  if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); if ($('v-roommates').classList.contains('on')) loadBotCheck(cfg.turnstileKey); return; }
+  if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); if ($('v-board').classList.contains('on')) loadBotCheck(cfg.turnstileKey); return; }
   $('authBox').hidden = true;
   if (window.claude?.use) { try { backend = await artifactBackend(); return; } catch (e) {} }
-  $('rmStatus').textContent = 'The roommate board could not load. Refresh the page to try again.';
+  setStatus(() => 'The board could not load. Refresh the page to try again.');
 }
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
-  const home = homeOf(email); if (home && home.id !== campus.id) { $('authMsg').innerHTML = `That is a ${esc(home.short)} address, and this is the ${esc(campus.short)} board. ${boardLink(home)}`; return; }
+  const home = homeOf(email); if (home && home.id !== campus.id) { $('authMsg').innerHTML = `That is a ${esc(home.short)} address, and this is the ${esc(campus.short)} board. ${boardLink(home, boardNow())}`; return; }
   if (!home) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
   $('authMsg').textContent = 'Sending…'; const err = await backend.signIn(email);
   $('authMsg').textContent = err ? 'Could not send the code: ' + err : 'Check ' + email + ' for your code, then type it here. It may take a minute, so check spam too.';
@@ -875,6 +885,79 @@ $('rDel').addEventListener('click', async () => {
   if (!err) { $('rDel').hidden = true; $('rmFormTitle').textContent = 'Your post'; }
 });
 
+/* ---------- Subleases ---------- */
+const SEXTRAS = ['Furnished', 'Utilities included', 'Parking included', 'Private bathroom', 'In-unit laundry', 'Pets allowed', 'Price negotiable'];
+const SROOM = { private: 'Private bedroom', shared: 'Shared bedroom', whole: 'Whole place' }, SPLAN = { studio: 'studio', br1: '1 bedroom', br2: '2 bedroom', br3: '3 bedroom', br4plus: '4+ bedroom' };
+const SOK = { yes: 'Says the landlord agreed in writing', asked: 'Waiting on the landlord', no: 'Landlord not asked yet' };
+let subs = [], sExtras = [], sListing = null;
+const pad = n => String(n).padStart(2, '0'), isoToday = () => `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+const dayText = (d, year = true) => ymd(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year && { year: 'numeric' }) });
+const shortMonth = ym => ymd(ym + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const drawSChips = () => { $('sExtras').innerHTML = chipHTML(SEXTRAS.map(a => [a, a]), v => sExtras.includes(v), 'se'); };
+function setDays(m, d) {   // as many days as the chosen month has
+  const [y, mo] = $(m).value.split('-').map(Number), n = y ? new Date(y, mo, 0).getDate() : 31, was = +$(d).value || 0;
+  $(d).innerHTML = '<option value="">Day</option>' + Array.from({ length: n }, (_, i) => `<option>${i + 1}</option>`).join(''); $(d).value = was ? Math.min(was, n) : ''; syncMenus();
+}
+const readDate = (m, d) => $(m).value && $(d).value ? `${$(m).value}-${pad($(d).value)}` : '';
+function writeDate(m, d, v) { const ym = v.slice(0, 7); if (![...$(m).options].some(o => o.value === ym)) $(m).add(new Option(shortMonth(ym), ym), 1); $(m).value = ym; setDays(m, d); $(d).value = String(+v.slice(8)); }
+function setPlace(p) { sListing = p?.id || null; $('sPlaceNote').textContent = p ? `${p.address}. Your post will show its distance and link to its page.` : 'Pick a building from the list to show its distance and page. Leave out your unit number.'; }
+function fillSub(s) {
+  if (!s) return; $('sPlace').value = s.place; setPlace(P.find(p => p.id === s.listing)); $('sRoom').value = s.room; $('sPlan').value = s.plan; $('sRent').value = s.rent;
+  writeDate('sFromM', 'sFromD', s.starts); writeDate('sToM', 'sToD', s.ends); sExtras = s.extras || []; $('sOk').value = s.landlord_ok; $('sAbout').value = s.about || ''; $('sName').value = s.name; $('sContact').value = s.contact;
+  drawSChips(); syncMenus(); $('sDel').hidden = false; $('sbFormTitle').textContent = 'Your sublease (saved)';
+}
+function subHTML(s, own) {
+  const p = P.find(x => x.id === s.listing), list = p && perPerson(p, s.plan), over = s.ends < isoToday();
+  return `<div class="mate${own ? ' own' : ''}"><div class="top"><b style="font-size:17px">${esc(s.place)}</b><span class="match">${money(s.rent)}/mo</span></div>
+   <div>${s.room === 'whole' ? `Whole ${SPLAN[s.plan]} place` : `${SROOM[s.room]} in a ${SPLAN[s.plan]}${s.plan === 'studio' ? '' : ' place'}`}, ${dayText(s.starts, s.starts.slice(0, 4) !== s.ends.slice(0, 4))} to ${dayText(s.ends)}</div>
+   ${p ? `<div class="note">${miles(campus.center, p).toFixed(1)} miles from ${esc(centerName())}${list && s.room === 'private' ? `. The landlord lists this floor plan at ${money(list)} per person` : ''}. <a href="${esc(link('apartments/' + p.id))}">See the building</a></div>` : ''}
+   ${s.about ? `<div>${esc(s.about)}</div>` : ''}<div class="badges">${[SOK[s.landlord_ok], ...(s.extras || [])].map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div>
+   <div class="note">${esc(s.name)}: <b style="color:var(--ink)">${esc(s.contact)}</b></div>
+   ${own ? `<div class="note">${over ? 'Your post. Its end date has passed, so only you can see it.' : 'Your post, as others see it.'}</div>` : `<div class="note" data-rep="${esc(s.user_id)}"><button type="button" class="tlink">Report this post</button></div>`}</div>`;
+}
+function drawSubs() {
+  const m = $('sbMonth').value, r = $('sbRoom').value, by = $('sbSort').value, mine = subs.find(s => s.user_id === me), others = subs.filter(s => s.user_id !== me);
+  // A month matches when any part of it falls inside the sublease.
+  const list = others.filter(s => (!r || s.room === r) && (!m || s.starts.slice(0, 7) <= m && s.ends.slice(0, 7) >= m))
+    .sort((a, b) => by === 'price' ? a.rent - b.rent : by === 'new' ? b.updated_at.localeCompare(a.updated_at) : a.starts.localeCompare(b.starts));
+  $('sbCount').textContent = `${list.length} ${mine ? 'other ' : ''}${list.length === 1 ? 'sublease' : 'subleases'}`;
+  $('sbList').innerHTML = (mine ? subHTML(mine, true) : '') + (list.length ? list.map(s => subHTML(s)).join('')
+    : `<div class="empty">${others.length ? 'Nothing matches those choices yet.' : `No ${mine ? 'other ' : ''}subleases yet. Know someone leaving for the summer? Send them this page.`}</div>`);
+}
+$('sPlace').addEventListener('input', () => {
+  const q = $('sPlace').value.trim().toLowerCase(), hits = q.length < 2 ? [] : P.filter(p => (p.name + ' ' + p.address).toLowerCase().includes(q)).slice(0, 6); setPlace(null);
+  $('sHits').hidden = !hits.length; $('sHits').innerHTML = hits.map(p => `<button type="button" class="fopt" data-place="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc(p.address)}</small></button>`).join('');
+});
+$('sHits').addEventListener('click', e => { const p = P.find(x => x.id === e.target.closest('[data-place]')?.dataset.place); if (!p) return; $('sPlace').value = p.name.slice(0, 80); setPlace(p); $('sHits').hidden = true; });
+$('sbForm').addEventListener('focusout', e => { if (e.target.closest('.sfind') && !e.relatedTarget?.closest('.sfind')) setTimeout(() => { $('sHits').hidden = true; }, 200); });
+$('sExtras').addEventListener('click', e => { const v = e.target.dataset.se; if (v) { sExtras = tog(sExtras, v); drawSChips(); } });
+[['sFromM', 'sFromD'], ['sToM', 'sToD']].forEach(([m, d]) => $(m).addEventListener('change', () => setDays(m, d)));
+['sbMonth', 'sbRoom', 'sbSort'].forEach(k => $(k).addEventListener('change', drawSubs));
+$('sbForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!backend?.saveSub || !me) return;
+  const v = id => $(id).value.trim(), starts = readDate('sFromM', 'sFromD'), ends = readDate('sToM', 'sToD');
+  const wrong = !v('sPlan') ? 'Choose the floor plan first.' : !starts || !ends ? 'Choose the start and end dates first.' : ends <= starts ? 'The end date has to be after the start date.' : ends < isoToday() ? 'That end date has already passed.' : ends > `${+starts.slice(0, 4) + 2}${starts.slice(4)}` ? 'A sublease can be at most two years long.' : '';
+  if (wrong) { $('sMsg').textContent = wrong; return; }
+  const s = { place: v('sPlace'), listing: sListing, room: v('sRoom'), plan: v('sPlan'), rent: Math.round(+v('sRent')), starts, ends, extras: sExtras, landlord_ok: v('sOk'), about: v('sAbout'), name: v('sName'), contact: v('sContact') };
+  $('sMsg').textContent = 'Saving…'; const err = await backend.saveSub(s);
+  $('sMsg').textContent = err ? 'Could not save: ' + err + '. Your text is still in the form.' : 'Posted. Your sublease is at the top of the list.';
+  if (!err) $('sbList').querySelector('.own')?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+});
+$('sbJump').addEventListener('click', () => $('sbForm').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }));
+$('sDel').addEventListener('click', async () => {
+  const err = await backend.removeSub(); $('sMsg').textContent = err ? 'Could not remove the post: ' + err : 'Your post was removed.';
+  if (!err) { $('sDel').hidden = true; $('sbFormTitle').textContent = 'Post your sublease'; }
+});
+// Reports land with the listing reports, under "sub-" and the id of the account that posted.
+$('sbList').addEventListener('click', e => { const b = e.target.closest('[data-rep] button.tlink'); if (b) { b.parentNode.innerHTML = '<form class="report"><label class="vh" for="srText">What is wrong with this post?</label><textarea id="srText" rows="2" minlength="3" maxlength="500" required placeholder="What is wrong with this post?"></textarea><div class="inline"><button type="submit" class="btn sm">Send report</button><span class="note" role="status"></span></div></form>'; $('srText').focus(); } });
+$('sbList').addEventListener('submit', async e => {
+  e.preventDefault(); const cfg = window.QUADSIDE_CONFIG || {}, box = e.target.closest('[data-rep]'), msg = box.querySelector('[role=status]'); msg.textContent = 'Sending…';
+  try {
+    const res = await fetch(cfg.supabaseUrl + '/rest/v1/listing_reports', { method: 'POST', headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ campus: campus.id, listing: 'sub-' + box.dataset.rep, field: 'other', details: 'SUBLEASE POST\n' + box.querySelector('textarea').value.trim() }) });
+    if (!res.ok) throw new Error(res.status); box.textContent = 'Thank you. We will look at this post.';
+  } catch (err) { msg.textContent = 'That did not send. Try again in a minute.'; }
+});
+
 /* ---------- Routing ---------- */
 const safeDecode = s => { try { return decodeURIComponent(s); } catch { return null; } };   // a mangled link opens the list
 /* Moving between pages. Leaving home, the search box shrinks into the header and the map and list slide in; going home
@@ -892,15 +975,17 @@ function route(e) {
 }
 function showView() {
   const at = here(), v = at.v, id = at.listing ? safeDecode(at.listing) : null;
-  VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
+  VIEWS.forEach(x => section(x).classList.remove('on')); section(v).classList.add('on'); if (BOARDS.includes(v)) $('v-board').dataset.board = v;
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home'; $('foot').hidden = v === 'apartments';
   document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare(); if (v === 'roommates' && backend && !inline) loadBotCheck((window.QUADSIDE_CONFIG || {}).turnstileKey);
+  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare(); if (BOARDS.includes(v) && backend && !inline) loadBotCheck((window.QUADSIDE_CONFIG || {}).turnstileKey);
   if (v === 'apartments') { if (id && id !== selected) openDetail(id); else if (!id && selected) closeDetail(); requestAnimationFrame(drawMap); } else scrollTo(0, 0);
 }
 for (let i = 0; i < 18; i++) { const d = new Date(today.getFullYear(), today.getMonth() + i, 1); addMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 $('rMove').value = '2027-08'; if (!$('rMove').value) $('rMove').selectedIndex = 0;
-document.querySelectorAll('select').forEach(dropdown);
+['sFromM', 'sToM'].forEach(k => { $(k).innerHTML = '<option value="">Month</option>' + [...$('rMove').options].map(o => `<option value="${o.value}">${shortMonth(o.value)}</option>`).join(''); });
+$('sbMonth').insertAdjacentHTML('beforeend', [...$('rMove').options].slice(0, 12).map(o => `<option value="${o.value}">${o.textContent}</option>`).join('')); drawSChips();
+document.querySelectorAll('select').forEach(dropdown); setDays('sFromM', 'sFromD'); setDays('sToM', 'sToD');
 // Links to the site's own pages change the view without reloading. Opening one in a new tab uses its real address.
 document.querySelectorAll('a[href^="#"]').forEach(a => { a.dataset.v = a.getAttribute('href').slice(1); });
 document.addEventListener('click', e => { const a = e.target.closest?.('a[data-v]'); if (!a || inline || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(a.dataset.v); });

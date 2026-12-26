@@ -11,7 +11,7 @@ Student apartment search for UIUC, UF, UCF, FSU, UMD (College Park), Ohio State,
 - **Roommates**: a board only verified students can read or post to. Sign-in is a one-time email link, and only addresses at a supported university are accepted. Each student sees only their own campus's board (enforced in the database, not just the page).
 - **Honest data**: every price and deal shows its source and the date it was seen; prices older than 45 days are flagged on the card, and a weekly GitHub Action lists them.
 
-It is a static site (HTML, CSS, plain JavaScript, no build step) plus Supabase for accounts and roommate posts.
+It is a static site (HTML, CSS, plain JavaScript, no build step) plus Supabase for accounts, roommate posts and sublease posts.
 
 ## Run locally
 
