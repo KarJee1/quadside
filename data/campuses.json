@@ -2733,5 +2733,67 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Cedar Falls covers current listings from one local rental company. Many other landlords are not listed yet.",
   "board": false
+ },
+ {
+  "id": "gasou",
+  "name": "Georgia Southern University",
+  "short": "GA So",
+  "state": "GA",
+  "center": {
+   "lat": 32.42482,
+   "lng": -81.78334,
+   "label": "Henderson Library"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "georgiasouthern.edu"
+  ],
+  "emailHint": "you@georgiasouthern.edu",
+  "city": "Statesboro",
+  "neighborhoods": [
+   "East of Campus",
+   "South Main Street",
+   "South of Campus",
+   "Downtown Statesboro",
+   "Farther Out"
+  ],
+  "areas": [
+   "East of Campus",
+   "South Main Street",
+   "South of Campus",
+   "Downtown Statesboro",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "STATESBORO",
+     "lat": 32.449,
+     "lng": -81.79,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 32.448,
+     "lng": -81.783
+    },
+    {
+     "label": "SOUTH MAIN",
+     "lat": 32.427,
+     "lng": -81.793
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Statesboro covers current listings from two local rental companies and five student communities. Many other landlords are not listed yet.",
+  "board": false
  }
 ]

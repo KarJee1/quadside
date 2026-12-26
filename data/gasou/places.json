@@ -1,0 +1,199 @@
+[
+ {
+  "name": "Henderson Library",
+  "lat": 32.42482,
+  "lng": -81.78334,
+  "aka": "Main library"
+ },
+ {
+  "name": "Russell Union",
+  "lat": 32.42496,
+  "lng": -81.77972,
+  "aka": "Student union"
+ },
+ {
+  "name": "Parker College of Business",
+  "lat": 32.42254,
+  "lng": -81.78601,
+  "aka": "Business"
+ },
+ {
+  "name": "College of Education Building",
+  "lat": 32.42219,
+  "lng": -81.78827,
+  "aka": "Education"
+ },
+ {
+  "name": "Information Technology Building",
+  "lat": 32.42322,
+  "lng": -81.78642,
+  "aka": "IT"
+ },
+ {
+  "name": "Interdisciplinary Academic Building",
+  "lat": 32.42373,
+  "lng": -81.78543
+ },
+ {
+  "name": "Engineering Building",
+  "lat": 32.42177,
+  "lng": -81.78576
+ },
+ {
+  "name": "Engineering Research Building",
+  "lat": 32.41974,
+  "lng": -81.78888
+ },
+ {
+  "name": "Biological Sciences Building",
+  "lat": 32.4207,
+  "lng": -81.78972,
+  "aka": "Biology"
+ },
+ {
+  "name": "Chemistry and Nursing",
+  "lat": 32.42152,
+  "lng": -81.78729
+ },
+ {
+  "name": "Math/Physics Building",
+  "lat": 32.4261,
+  "lng": -81.77917
+ },
+ {
+  "name": "Natural Sciences Building",
+  "lat": 32.42595,
+  "lng": -81.78003
+ },
+ {
+  "name": "Carroll Building",
+  "lat": 32.42436,
+  "lng": -81.78439
+ },
+ {
+  "name": "Newton Building",
+  "lat": 32.42297,
+  "lng": -81.78461
+ },
+ {
+  "name": "Foy Building",
+  "lat": 32.42453,
+  "lng": -81.78073
+ },
+ {
+  "name": "Herty Building",
+  "lat": 32.42629,
+  "lng": -81.78119
+ },
+ {
+  "name": "Hollis Building",
+  "lat": 32.42717,
+  "lng": -81.7807
+ },
+ {
+  "name": "Carruth Building",
+  "lat": 32.42402,
+  "lng": -81.78134
+ },
+ {
+  "name": "Center for Art and Theatre",
+  "lat": 32.42521,
+  "lng": -81.78549
+ },
+ {
+  "name": "Arts Building",
+  "lat": 32.42505,
+  "lng": -81.78464
+ },
+ {
+  "name": "Performing Arts Center",
+  "lat": 32.42049,
+  "lng": -81.78341
+ },
+ {
+  "name": "Landrum Dining Commons",
+  "lat": 32.42371,
+  "lng": -81.77871,
+  "aka": "Dining"
+ },
+ {
+  "name": "Lakeside Dining Commons",
+  "lat": 32.42345,
+  "lng": -81.78398,
+  "aka": "Dining"
+ },
+ {
+  "name": "Recreational Activities Center",
+  "lat": 32.41728,
+  "lng": -81.79228,
+  "aka": "Rec center, RAC"
+ },
+ {
+  "name": "Hanner Fieldhouse",
+  "lat": 32.42779,
+  "lng": -81.77966,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Health Services Building",
+  "lat": 32.41862,
+  "lng": -81.78389,
+  "aka": "Student health"
+ },
+ {
+  "name": "Lewis Hall",
+  "lat": 32.42615,
+  "lng": -81.78406,
+  "aka": "Admissions"
+ },
+ {
+  "name": "Williams Center",
+  "lat": 32.42555,
+  "lng": -81.7813
+ },
+ {
+  "name": "University Store",
+  "lat": 32.42431,
+  "lng": -81.77916
+ },
+ {
+  "name": "Parking & Transportation",
+  "lat": 32.42385,
+  "lng": -81.77764
+ },
+ {
+  "name": "Eagle Village",
+  "lat": 32.41981,
+  "lng": -81.77731
+ },
+ {
+  "name": "Centennial Place",
+  "lat": 32.42312,
+  "lng": -81.77973
+ },
+ {
+  "name": "Kennedy Hall",
+  "lat": 32.41873,
+  "lng": -81.77866
+ },
+ {
+  "name": "Southern Courtyard",
+  "lat": 32.41733,
+  "lng": -81.77984
+ },
+ {
+  "name": "Southern Pines",
+  "lat": 32.41758,
+  "lng": -81.78474
+ },
+ {
+  "name": "Watson Hall",
+  "lat": 32.42185,
+  "lng": -81.78236
+ },
+ {
+  "name": "Center for Wildlife Education",
+  "lat": 32.42521,
+  "lng": -81.78834
+ }
+]

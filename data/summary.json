@@ -998,5 +998,27 @@
     "from": 325
    }
   }
+ },
+ "gasou": {
+  "places": 50,
+  "from": 375,
+  "rent": {
+   "br1": {
+    "middle": 1140,
+    "from": 750
+   },
+   "br2": {
+    "middle": 700,
+    "from": 475
+   },
+   "br3": {
+    "middle": 583,
+    "from": 450
+   },
+   "br4plus": {
+    "middle": 500,
+    "from": 375
+   }
+  }
  }
 }

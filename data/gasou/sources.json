@@ -1,0 +1,37 @@
+{
+ "G3": {
+  "name": "G3 Rentals, current listings",
+  "url": "https://g3rentals.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "PM": {
+  "name": "PMG Rentals, current listings",
+  "url": "https://premiermgmtgroup.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "HU": {
+  "name": "The Hudson, floor plans",
+  "url": "https://www.hudsonstatesboro.com/floor-plans/",
+  "seen": "2026-12-26"
+ },
+ "MO": {
+  "name": "Monarch 301, floor plans",
+  "url": "https://monarch301.com/floor-plans/",
+  "seen": "2026-12-26"
+ },
+ "CB": {
+  "name": "Copper Beech Statesboro, floor plans",
+  "url": "https://copperbeechstatesboro.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ },
+ "CA": {
+  "name": "Cambridge at Southern, floor plans",
+  "url": "https://cambridge-southern.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ },
+ "CR": {
+  "name": "Cottage Row, floor plans",
+  "url": "https://cottagerowliving.com/floor-plans/",
+  "seen": "2026-12-26"
+ }
+}
