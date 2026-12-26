@@ -684,5 +684,27 @@
     "from": 300
    }
   }
+ },
+ "ilstu": {
+  "places": 88,
+  "from": 379,
+  "rent": {
+   "br1": {
+    "middle": 1150,
+    "from": 849
+   },
+   "br2": {
+    "middle": 682,
+    "from": 549
+   },
+   "br3": {
+    "middle": 699,
+    "from": 499
+   },
+   "br4plus": {
+    "middle": 625,
+    "from": 379
+   }
+  }
  }
 }

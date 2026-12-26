@@ -1,0 +1,217 @@
+[
+ {
+  "name": "Bone Student Center",
+  "lat": 40.51184,
+  "lng": -88.99237,
+  "aka": "Student union"
+ },
+ {
+  "name": "Milner Library",
+  "lat": 40.51135,
+  "lng": -88.99084,
+  "aka": "Main library"
+ },
+ {
+  "name": "Schroeder Hall",
+  "lat": 40.51047,
+  "lng": -88.99214
+ },
+ {
+  "name": "Stevenson Hall",
+  "lat": 40.50817,
+  "lng": -88.98895
+ },
+ {
+  "name": "Williams Hall",
+  "lat": 40.50821,
+  "lng": -88.9899
+ },
+ {
+  "name": "Hovey Hall",
+  "lat": 40.50938,
+  "lng": -88.99,
+  "aka": "Administration"
+ },
+ {
+  "name": "Moulton Hall",
+  "lat": 40.50989,
+  "lng": -88.99042,
+  "aka": "Physics"
+ },
+ {
+  "name": "Julian Hall",
+  "lat": 40.50986,
+  "lng": -88.98909
+ },
+ {
+  "name": "Felmley Hall of Science",
+  "lat": 40.51037,
+  "lng": -88.99091
+ },
+ {
+  "name": "Science Lab Building",
+  "lat": 40.50986,
+  "lng": -88.9883
+ },
+ {
+  "name": "Edwards Hall",
+  "lat": 40.50989,
+  "lng": -88.9922
+ },
+ {
+  "name": "DeGarmo Hall",
+  "lat": 40.50894,
+  "lng": -88.99269,
+  "aka": "Education"
+ },
+ {
+  "name": "Fairchild Hall",
+  "lat": 40.50868,
+  "lng": -88.99407
+ },
+ {
+  "name": "Fell Hall",
+  "lat": 40.50841,
+  "lng": -88.99215,
+  "aka": "Communication"
+ },
+ {
+  "name": "Cook Hall",
+  "lat": 40.50935,
+  "lng": -88.99219,
+  "aka": "Music"
+ },
+ {
+  "name": "Old Union",
+  "lat": 40.50878,
+  "lng": -88.98999
+ },
+ {
+  "name": "Turner Hall",
+  "lat": 40.51081,
+  "lng": -88.99711
+ },
+ {
+  "name": "State Farm Hall of Business",
+  "lat": 40.50702,
+  "lng": -88.99177
+ },
+ {
+  "name": "Center for the Visual Arts",
+  "lat": 40.50657,
+  "lng": -88.99074
+ },
+ {
+  "name": "Centennial West Hall",
+  "lat": 40.50656,
+  "lng": -88.99035
+ },
+ {
+  "name": "McCormick Hall",
+  "lat": 40.50766,
+  "lng": -88.99232,
+  "aka": "Kinesiology"
+ },
+ {
+  "name": "Rachel Cooper Building",
+  "lat": 40.50873,
+  "lng": -88.99348
+ },
+ {
+  "name": "Student Health Services Building",
+  "lat": 40.51128,
+  "lng": -88.99378
+ },
+ {
+  "name": "Honors Program Building",
+  "lat": 40.50914,
+  "lng": -88.99512
+ },
+ {
+  "name": "Watterson Commons",
+  "lat": 40.50899,
+  "lng": -88.98771
+ },
+ {
+  "name": "Hewett Hall",
+  "lat": 40.51066,
+  "lng": -88.98751
+ },
+ {
+  "name": "Manchester Hall",
+  "lat": 40.51104,
+  "lng": -88.98803
+ },
+ {
+  "name": "Wright Hall",
+  "lat": 40.51265,
+  "lng": -89.00077
+ },
+ {
+  "name": "Wilkins Hall",
+  "lat": 40.51169,
+  "lng": -89.00032
+ },
+ {
+  "name": "Haynie Hall",
+  "lat": 40.51234,
+  "lng": -88.99992
+ },
+ {
+  "name": "Linkins Center",
+  "lat": 40.51218,
+  "lng": -89.00055
+ },
+ {
+  "name": "Vrooman Center",
+  "lat": 40.51064,
+  "lng": -88.98803
+ },
+ {
+  "name": "Braden Auditorium",
+  "lat": 40.51139,
+  "lng": -88.9923
+ },
+ {
+  "name": "Westhoff Theater",
+  "lat": 40.50725,
+  "lng": -88.98998
+ },
+ {
+  "name": "CEFCU Arena",
+  "lat": 40.51068,
+  "lng": -88.99879
+ },
+ {
+  "name": "Horton Field House",
+  "lat": 40.51225,
+  "lng": -88.9981
+ },
+ {
+  "name": "Ropp Agriculture Building",
+  "lat": 40.51339,
+  "lng": -88.99557
+ },
+ {
+  "name": "Hansen Student Center",
+  "lat": 40.4926,
+  "lng": -88.99028
+ },
+ {
+  "name": "Uptown Station",
+  "lat": 40.50877,
+  "lng": -88.9845,
+  "aka": "Amtrak and buses"
+ },
+ {
+  "name": "Normal Theater",
+  "lat": 40.50922,
+  "lng": -88.98648
+ },
+ {
+  "name": "St. John Paul II Catholic Newman Center",
+  "lat": 40.50641,
+  "lng": -88.99523,
+  "aka": "Newman Center"
+ }
+]
