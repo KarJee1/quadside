@@ -1,0 +1,32 @@
+{
+ "DM": {
+  "name": "Duckworth-Morris, current listings",
+  "url": "https://duckworthmorris.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "PM": {
+  "name": "Pritchett-Moore, current listings",
+  "url": "https://pritchettmoore.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RP": {
+  "name": "Rumsey Properties, current listings",
+  "url": "https://rproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CS": {
+  "name": "College Station Properties, listings and rents",
+  "url": "https://www.collegestationproperties.com/rental-properties",
+  "seen": "2026-12-26"
+ },
+ "SH": {
+  "name": "Sherrill Realty, apartment rents for 2027-28",
+  "url": "https://www.sherrillrealty.com/apartment-rentals",
+  "seen": "2026-12-26"
+ },
+ "RD": {
+  "name": "Redpoint Tuscaloosa, rates and floor plans",
+  "url": "https://redpoint-tuscaloosa.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ }
+}

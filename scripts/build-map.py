@@ -18,9 +18,23 @@ SHORT = {'Northwest': 'NW', 'Northeast': 'NE', 'Southwest': 'SW', 'Southeast': '
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 
+DIRECTIONS = {k for k, v in SHORT.items() if v in ('N', 'S', 'E', 'W', 'NE', 'NW', 'SE', 'SW')}
+
+
 def short(name):
+    """Shorten only the leading direction, the street type and a trailing direction: "West North Street" -> "W North St", "Circle Park Drive" -> "Circle Park Dr"."""
     w = name.split()
-    return ' '.join(SHORT.get(x, x) if i in (0, len(w) - 1, len(w) - 2) and len(w) > 1 else x for i, x in enumerate(w))
+    if len(w) < 2:
+        return name
+    out, end = list(w), len(w) - 1
+    if w[end] in DIRECTIONS and len(w) > 2:
+        out[end] = SHORT[w[end]]
+        end -= 1
+    if w[end] in SHORT and w[end] not in DIRECTIONS:
+        out[end] = SHORT[w[end]]
+    if w[0] in DIRECTIONS and end > 1:
+        out[0] = SHORT[w[0]]
+    return ' '.join(out)
 
 
 def filesystem():

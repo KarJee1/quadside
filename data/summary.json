@@ -436,5 +436,49 @@
     "from": 400
    }
   }
+ },
+ "ua": {
+  "places": 100,
+  "from": 292,
+  "rent": {
+   "br1": {
+    "middle": 1000,
+    "from": 625
+   },
+   "br2": {
+    "middle": 650,
+    "from": 375
+   },
+   "br3": {
+    "middle": 683,
+    "from": 292
+   },
+   "br4plus": {
+    "middle": 700,
+    "from": 300
+   }
+  }
+ },
+ "uark": {
+  "places": 70,
+  "from": 425,
+  "rent": {
+   "br1": {
+    "middle": 860,
+    "from": 695
+   },
+   "br2": {
+    "middle": 698,
+    "from": 438
+   },
+   "br3": {
+    "middle": 600,
+    "from": 433
+   },
+   "br4plus": {
+    "middle": 600,
+    "from": 425
+   }
+  }
  }
 }

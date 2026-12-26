@@ -1260,5 +1260,140 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Auburn covers current listings from six local rental companies and two student communities. The large downtown student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "ua",
+  "name": "University of Alabama",
+  "short": "Bama",
+  "state": "AL",
+  "center": {
+   "lat": 33.21177,
+   "lng": -87.54605,
+   "label": "Gorgas Library"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "ua.edu",
+   "crimson.ua.edu"
+  ],
+  "emailHint": "you@ua.edu",
+  "city": "Tuscaloosa",
+  "neighborhoods": [
+   "The Strip",
+   "South of campus",
+   "Downtown & West End",
+   "South Tuscaloosa",
+   "Alberta & East Tuscaloosa",
+   "North of the river",
+   "Northport"
+  ],
+  "areas": [
+   "The Strip",
+   "South of campus",
+   "Downtown & West End",
+   "South Tuscaloosa",
+   "North of the river",
+   "Northport",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "TUSCALOOSA",
+     "lat": 33.196,
+     "lng": -87.525,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "THE STRIP",
+     "lat": 33.2105,
+     "lng": -87.556
+    },
+    {
+     "label": "NORTHPORT",
+     "lat": 33.229,
+     "lng": -87.58,
+     "minR": 1
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Tuscaloosa covers current listings from five local rental companies and one student community. Many large student buildings are not listed yet.",
+  "board": false
+ },
+ {
+  "id": "uark",
+  "name": "University of Arkansas",
+  "short": "UArk",
+  "state": "AR",
+  "center": {
+   "lat": 36.06868,
+   "lng": -94.17598,
+   "label": "Arkansas Union"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "uark.edu"
+  ],
+  "emailHint": "you@uark.edu",
+  "city": "Fayetteville",
+  "neighborhoods": [
+   "Campus",
+   "Downtown",
+   "South Fayetteville",
+   "East Fayetteville",
+   "Uptown",
+   "West Fayetteville",
+   "Farmington"
+  ],
+  "areas": [
+   "Campus",
+   "Downtown",
+   "South Fayetteville",
+   "East Fayetteville",
+   "Uptown",
+   "West Fayetteville",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "FAYETTEVILLE",
+     "lat": 36.07,
+     "lng": -94.145,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 36.0625,
+     "lng": -94.1605
+    },
+    {
+     "label": "FARMINGTON",
+     "lat": 36.042,
+     "lng": -94.247,
+     "minR": 1
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Fayetteville covers current listings from six local rental companies and one student community. Many large student buildings are not listed yet.",
+  "board": false
  }
 ]

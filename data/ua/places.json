@@ -1,0 +1,333 @@
+[
+ {
+  "name": "Amelia Gayle Gorgas Library",
+  "lat": 33.21177,
+  "lng": -87.54605,
+  "aka": "Gorgas Library"
+ },
+ {
+  "name": "University of Alabama Student Center",
+  "lat": 33.21441,
+  "lng": -87.54567,
+  "aka": "Ferguson Center"
+ },
+ {
+  "name": "Denny Chimes",
+  "lat": 33.2099,
+  "lng": -87.54632
+ },
+ {
+  "name": "Rose Administration Building",
+  "lat": 33.20896,
+  "lng": -87.54751
+ },
+ {
+  "name": "Student Services Center",
+  "lat": 33.2145,
+  "lng": -87.54683
+ },
+ {
+  "name": "Bidgood Hall",
+  "lat": 33.21173,
+  "lng": -87.54837,
+  "aka": "Culverhouse College of Business"
+ },
+ {
+  "name": "Alston Hall",
+  "lat": 33.21188,
+  "lng": -87.54896,
+  "aka": "Business"
+ },
+ {
+  "name": "Hewson Hall",
+  "lat": 33.2118,
+  "lng": -87.55027,
+  "aka": "Business"
+ },
+ {
+  "name": "Angelo Bruno Business Library",
+  "lat": 33.21108,
+  "lng": -87.54929,
+  "aka": "Business library"
+ },
+ {
+  "name": "Mary Burke Hall",
+  "lat": 33.20656,
+  "lng": -87.5438
+ },
+ {
+  "name": "Lloyd Hall",
+  "lat": 33.21102,
+  "lng": -87.54381
+ },
+ {
+  "name": "Smith Hall",
+  "lat": 33.21188,
+  "lng": -87.5439
+ },
+ {
+  "name": "Gallalee Hall",
+  "lat": 33.20957,
+  "lng": -87.54389,
+  "aka": "Physics"
+ },
+ {
+  "name": "Shelby Hall",
+  "lat": 33.21526,
+  "lng": -87.54195,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Science and Engineering Complex",
+  "lat": 33.2142,
+  "lng": -87.54175,
+  "aka": "SEC"
+ },
+ {
+  "name": "North Engineering Research Center",
+  "lat": 33.21556,
+  "lng": -87.54359,
+  "aka": "NERC, engineering"
+ },
+ {
+  "name": "South Engineering Research Center",
+  "lat": 33.21435,
+  "lng": -87.54384,
+  "aka": "SERC, engineering"
+ },
+ {
+  "name": "H.M. Comer Hall",
+  "lat": 33.21558,
+  "lng": -87.5443,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Hardaway Hall",
+  "lat": 33.21325,
+  "lng": -87.54457,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Houser Hall",
+  "lat": 33.21437,
+  "lng": -87.54457,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Cyber Hall",
+  "lat": 33.21955,
+  "lng": -87.53622
+ },
+ {
+  "name": "Tom Bevill Building",
+  "lat": 33.21652,
+  "lng": -87.54377
+ },
+ {
+  "name": "Rodgers Library",
+  "lat": 33.21348,
+  "lng": -87.54279,
+  "aka": "Science and engineering library"
+ },
+ {
+  "name": "Reese Phifer Hall",
+  "lat": 33.20957,
+  "lng": -87.54901,
+  "aka": "Communication"
+ },
+ {
+  "name": "ten Hoor Hall",
+  "lat": 33.21288,
+  "lng": -87.54934
+ },
+ {
+  "name": "Gordon Palmer Hall",
+  "lat": 33.21084,
+  "lng": -87.54233,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "English Building",
+  "lat": 33.21238,
+  "lng": -87.54816
+ },
+ {
+  "name": "B.B. Comer Hall",
+  "lat": 33.21357,
+  "lng": -87.54709,
+  "aka": "Languages"
+ },
+ {
+  "name": "Clark Hall",
+  "lat": 33.21254,
+  "lng": -87.54593
+ },
+ {
+  "name": "Garland Hall",
+  "lat": 33.21256,
+  "lng": -87.54552,
+  "aka": "Art"
+ },
+ {
+  "name": "Woods Hall",
+  "lat": 33.21326,
+  "lng": -87.54582,
+  "aka": "Art"
+ },
+ {
+  "name": "Farrah Hall",
+  "lat": 33.20877,
+  "lng": -87.54388,
+  "aka": "Geography"
+ },
+ {
+  "name": "Doster Hall",
+  "lat": 33.20905,
+  "lng": -87.54824,
+  "aka": "Human environmental sciences"
+ },
+ {
+  "name": "Carmichael Hall",
+  "lat": 33.21118,
+  "lng": -87.54835,
+  "aka": "Education"
+ },
+ {
+  "name": "Autherine Lucy Hall",
+  "lat": 33.21053,
+  "lng": -87.54861,
+  "aka": "Education"
+ },
+ {
+  "name": "McLure Education Library",
+  "lat": 33.21047,
+  "lng": -87.54902
+ },
+ {
+  "name": "Russell Hall",
+  "lat": 33.20947,
+  "lng": -87.54242
+ },
+ {
+  "name": "Capstone College of Nursing",
+  "lat": 33.20678,
+  "lng": -87.52657,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Little Hall",
+  "lat": 33.20858,
+  "lng": -87.54553,
+  "aka": "Social work"
+ },
+ {
+  "name": "Rowand Johnson Hall",
+  "lat": 33.213,
+  "lng": -87.54837,
+  "aka": "Theatre"
+ },
+ {
+  "name": "Moody Music Building",
+  "lat": 33.20744,
+  "lng": -87.53839,
+  "aka": "Music"
+ },
+ {
+  "name": "University of Alabama School of Law",
+  "lat": 33.20382,
+  "lng": -87.53545,
+  "aka": "Law"
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 33.21757,
+  "lng": -87.53995
+ },
+ {
+  "name": "Speech and Hearing Center",
+  "lat": 33.20784,
+  "lng": -87.52719
+ },
+ {
+  "name": "Foster Auditorium",
+  "lat": 33.20775,
+  "lng": -87.544
+ },
+ {
+  "name": "Coleman Coliseum",
+  "lat": 33.20279,
+  "lng": -87.5397,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Paul W. Bryant Museum",
+  "lat": 33.20664,
+  "lng": -87.53965
+ },
+ {
+  "name": "Bryant Conference Center",
+  "lat": 33.20632,
+  "lng": -87.53887
+ },
+ {
+  "name": "University of Alabama Recreation Center",
+  "lat": 33.21232,
+  "lng": -87.53178,
+  "aka": "Gym"
+ },
+ {
+  "name": "Robert E. Witt Student Activity Center",
+  "lat": 33.22073,
+  "lng": -87.54456,
+  "aka": "Gym"
+ },
+ {
+  "name": "Aquatic Center",
+  "lat": 33.20524,
+  "lng": -87.54221
+ },
+ {
+  "name": "Lakeside Dining Hall",
+  "lat": 33.21763,
+  "lng": -87.54627,
+  "aka": "Dining"
+ },
+ {
+  "name": "Bryant Dining Hall",
+  "lat": 33.21075,
+  "lng": -87.5411,
+  "aka": "Dining"
+ },
+ {
+  "name": "Julia Tutwiler Hall",
+  "lat": 33.2045,
+  "lng": -87.54947,
+  "aka": "Tutwiler"
+ },
+ {
+  "name": "Presidential Village I",
+  "lat": 33.22049,
+  "lng": -87.5435
+ },
+ {
+  "name": "Presidential Village II",
+  "lat": 33.22006,
+  "lng": -87.54517
+ },
+ {
+  "name": "Ridgecrest East",
+  "lat": 33.21743,
+  "lng": -87.54819
+ },
+ {
+  "name": "Riverside North",
+  "lat": 33.21905,
+  "lng": -87.54408
+ },
+ {
+  "name": "Bryce Main",
+  "lat": 33.2163,
+  "lng": -87.53834,
+  "aka": "Welcome center"
+ }
+]

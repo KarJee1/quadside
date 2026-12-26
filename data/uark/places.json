@@ -1,0 +1,307 @@
+[
+ {
+  "name": "Arkansas Union",
+  "lat": 36.06868,
+  "lng": -94.17598
+ },
+ {
+  "name": "Old Main",
+  "lat": 36.06868,
+  "lng": -94.17171
+ },
+ {
+  "name": "David W. Mullins Library",
+  "lat": 36.06868,
+  "lng": -94.17383,
+  "aka": "Mullins Library"
+ },
+ {
+  "name": "Administration Building",
+  "lat": 36.06999,
+  "lng": -94.17695
+ },
+ {
+  "name": "Business Building",
+  "lat": 36.06499,
+  "lng": -94.1743,
+  "aka": "Walton College of Business"
+ },
+ {
+  "name": "Willard Walker Hal",
+  "lat": 36.06533,
+  "lng": -94.17344,
+  "aka": "Willard J. Walker Hall, business"
+ },
+ {
+  "name": "Reynolds Center for Enterprise Development",
+  "lat": 36.06465,
+  "lng": -94.17367,
+  "aka": "Business"
+ },
+ {
+  "name": "Kimpel Hall",
+  "lat": 36.06611,
+  "lng": -94.17435
+ },
+ {
+  "name": "Daniel E. Ferritor Hall",
+  "lat": 36.06719,
+  "lng": -94.17236,
+  "aka": "Biology"
+ },
+ {
+  "name": "Gearhart Hall",
+  "lat": 36.06773,
+  "lng": -94.17138,
+  "aka": "Honors College"
+ },
+ {
+  "name": "Champions Hall",
+  "lat": 36.06593,
+  "lng": -94.17138,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Science Engineering Hall",
+  "lat": 36.06697,
+  "lng": -94.17237
+ },
+ {
+  "name": "Hillside Auditorium",
+  "lat": 36.06708,
+  "lng": -94.17307
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 36.06798,
+  "lng": -94.17292
+ },
+ {
+  "name": "Physics Building",
+  "lat": 36.06624,
+  "lng": -94.17184
+ },
+ {
+  "name": "Bell Engineering Center",
+  "lat": 36.06701,
+  "lng": -94.17141,
+  "aka": "Engineering"
+ },
+ {
+  "name": "John A. White, Jr. Engineering Hall",
+  "lat": 36.06707,
+  "lng": -94.17052,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Mechanical Engineering Building",
+  "lat": 36.06634,
+  "lng": -94.17289,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Nanoscale Material Science and Engineering Building",
+  "lat": 36.06598,
+  "lng": -94.16944
+ },
+ {
+  "name": "Agricultural, Food, and Life Sciences Building",
+  "lat": 36.0711,
+  "lng": -94.17694,
+  "aka": "AFLS, Bumpers College"
+ },
+ {
+  "name": "Agriculture Building",
+  "lat": 36.0694,
+  "lng": -94.17291
+ },
+ {
+  "name": "Plant Sciences Building",
+  "lat": 36.0699,
+  "lng": -94.17261
+ },
+ {
+  "name": "Human Environmental Sciences Building",
+  "lat": 36.0694,
+  "lng": -94.17384
+ },
+ {
+  "name": "Vol Walker Hall",
+  "lat": 36.06867,
+  "lng": -94.17295,
+  "aka": "Fay Jones School of Architecture"
+ },
+ {
+  "name": "Peabody Hall",
+  "lat": 36.06958,
+  "lng": -94.17075,
+  "aka": "Education"
+ },
+ {
+  "name": "Graduate Education Building",
+  "lat": 36.06955,
+  "lng": -94.17004,
+  "aka": "Education"
+ },
+ {
+  "name": "Epley Center for Health Professions",
+  "lat": 36.07202,
+  "lng": -94.17958,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Health, Physical Education, and Recreation Building",
+  "lat": 36.06455,
+  "lng": -94.17793,
+  "aka": "HPER, gym"
+ },
+ {
+  "name": "Leflar Law Center",
+  "lat": 36.06973,
+  "lng": -94.17483,
+  "aka": "School of Law"
+ },
+ {
+  "name": "Fine Arts Center",
+  "lat": 36.0678,
+  "lng": -94.17504
+ },
+ {
+  "name": "George and Boyce Billingsley Music Building",
+  "lat": 36.06786,
+  "lng": -94.17416,
+  "aka": "Music"
+ },
+ {
+  "name": "Jim and Joyce Faulkner Performing Arts Center",
+  "lat": 36.06944,
+  "lng": -94.17615
+ },
+ {
+  "name": "School of Art",
+  "lat": 36.05613,
+  "lng": -94.16969
+ },
+ {
+  "name": "Chi Omega Greek Theatre",
+  "lat": 36.06702,
+  "lng": -94.17368,
+  "aka": "Greek Theatre"
+ },
+ {
+  "name": "Davis Hall",
+  "lat": 36.07061,
+  "lng": -94.1752
+ },
+ {
+  "name": "Memorial Hall",
+  "lat": 36.06986,
+  "lng": -94.17142,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Discovery Hall",
+  "lat": 36.06756,
+  "lng": -94.17275
+ },
+ {
+  "name": "Walker Health Center",
+  "lat": 36.07082,
+  "lng": -94.17603,
+  "aka": "Student health"
+ },
+ {
+  "name": "Barnhill Arena",
+  "lat": 36.06661,
+  "lng": -94.17802
+ },
+ {
+  "name": "Bud Walton Arena",
+  "lat": 36.06156,
+  "lng": -94.17811,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Razorback Stadium",
+  "lat": 36.0679,
+  "lng": -94.17888,
+  "aka": "Football"
+ },
+ {
+  "name": "Brough Commons",
+  "lat": 36.06631,
+  "lng": -94.1752,
+  "aka": "Dining"
+ },
+ {
+  "name": "Pomfret Hall",
+  "lat": 36.06281,
+  "lng": -94.17685
+ },
+ {
+  "name": "Yocum Hall",
+  "lat": 36.06492,
+  "lng": -94.17509
+ },
+ {
+  "name": "Humphreys Hall",
+  "lat": 36.06558,
+  "lng": -94.17524
+ },
+ {
+  "name": "Futrall Hall",
+  "lat": 36.07145,
+  "lng": -94.1748
+ },
+ {
+  "name": "Gibson Hall",
+  "lat": 36.06695,
+  "lng": -94.17516
+ },
+ {
+  "name": "Holcombe Hall",
+  "lat": 36.07107,
+  "lng": -94.17516
+ },
+ {
+  "name": "Reid Hall",
+  "lat": 36.07324,
+  "lng": -94.17924
+ },
+ {
+  "name": "Hotz Hall",
+  "lat": 36.07288,
+  "lng": -94.17696
+ },
+ {
+  "name": "Founders Hall",
+  "lat": 36.06612,
+  "lng": -94.17488
+ },
+ {
+  "name": "Maple Hill East",
+  "lat": 36.0735,
+  "lng": -94.1778
+ },
+ {
+  "name": "Maple Hill South",
+  "lat": 36.07287,
+  "lng": -94.17807
+ },
+ {
+  "name": "Maple Hill West",
+  "lat": 36.07351,
+  "lng": -94.17847
+ },
+ {
+  "name": "Adohi Hall A",
+  "lat": 36.06182,
+  "lng": -94.17634,
+  "aka": "Adohi Hall"
+ },
+ {
+  "name": "University Bookstore",
+  "lat": 36.07209,
+  "lng": -94.17489
+ }
+]

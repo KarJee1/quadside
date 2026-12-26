@@ -1,0 +1,37 @@
+{
+ "BD": {
+  "name": "Blue Dog Realty, current listings",
+  "url": "https://bluedog.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "LA": {
+  "name": "Legacy Asset Management, current listings",
+  "url": "https://legacyassetmgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AL": {
+  "name": "Allred Properties, current listings",
+  "url": "https://allredproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "JB": {
+  "name": "JB Group Properties, layouts and pricing",
+  "url": "https://jbgroupproperties.com/",
+  "seen": "2026-12-26"
+ },
+ "FL": {
+  "name": "Fayetteville Leasing, listings",
+  "url": "https://www.fayettevilleleasing.com/fayetteville-rental-listings",
+  "seen": "2026-12-26"
+ },
+ "NW": {
+  "name": "NWA Realty, availability",
+  "url": "https://nwarealtypm.com/availability/",
+  "seen": "2026-12-26"
+ },
+ "UV": {
+  "name": "University House Fayetteville, rates and floor plans",
+  "url": "https://uhfayetteville.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ }
+}
