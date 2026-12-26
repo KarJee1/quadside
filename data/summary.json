@@ -154,5 +154,31 @@
     "from": 445
    }
   }
+ },
+ "tamu": {
+  "places": 232,
+  "from": 348,
+  "rent": {
+   "studio": {
+    "middle": 1320,
+    "from": 699
+   },
+   "br1": {
+    "middle": 1212,
+    "from": 755
+   },
+   "br2": {
+    "middle": 700,
+    "from": 348
+   },
+   "br3": {
+    "middle": 650,
+    "from": 433
+   },
+   "br4plus": {
+    "middle": 715,
+    "from": 374
+   }
+  }
  }
 }

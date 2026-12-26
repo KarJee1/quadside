@@ -1,0 +1,32 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "AGP": {
+  "name": "AgPads, 2027-28 rentals",
+  "url": "https://agpads.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ },
+ "AGG": {
+  "name": "Aggieland Properties, current listings",
+  "url": "https://aggielandproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "PRE": {
+  "name": "Precision Property Management, current listings",
+  "url": "https://precisionpropertymanagement.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "TWC": {
+  "name": "Twin City Properties, current listings",
+  "url": "https://twincitypropmgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "C21": {
+  "name": "Century 21 Beal, current listings",
+  "url": "https://brazoscentury21.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

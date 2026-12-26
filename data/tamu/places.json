@@ -1,0 +1,188 @@
+[
+ {
+  "name": "Sterling C. Evans Library",
+  "lat": 30.6168,
+  "lng": -96.33927,
+  "aka": "Evans Library"
+ },
+ {
+  "name": "Memorial Student Center",
+  "lat": 30.61229,
+  "lng": -96.34143,
+  "aka": "MSC"
+ },
+ {
+  "name": "Academic Building",
+  "lat": 30.61576,
+  "lng": -96.34079
+ },
+ {
+  "name": "Zachry Engineering Education Complex",
+  "lat": 30.62136,
+  "lng": -96.34032,
+  "aka": "Zachry"
+ },
+ {
+  "name": "Kyle Field",
+  "lat": 30.60989,
+  "lng": -96.3404
+ },
+ {
+  "name": "Rudder Tower",
+  "lat": 30.61286,
+  "lng": -96.34034
+ },
+ {
+  "name": "Jack K. Williams Administration Building",
+  "lat": 30.6187,
+  "lng": -96.33649
+ },
+ {
+  "name": "Student Recreation Center",
+  "lat": 30.60707,
+  "lng": -96.34272,
+  "aka": "Rec"
+ },
+ {
+  "name": "Blocker Building",
+  "lat": 30.61956,
+  "lng": -96.34213
+ },
+ {
+  "name": "Wehner Building",
+  "lat": 30.61053,
+  "lng": -96.3509,
+  "aka": "Mays Business School"
+ },
+ {
+  "name": "West Campus Library",
+  "lat": 30.61155,
+  "lng": -96.35019
+ },
+ {
+  "name": "Mitchell Physics Building",
+  "lat": 30.62025,
+  "lng": -96.34244
+ },
+ {
+  "name": "Wisenbaker Engineering Building",
+  "lat": 30.6208,
+  "lng": -96.33886
+ },
+ {
+  "name": "Emerging Technologies Building",
+  "lat": 30.62272,
+  "lng": -96.33919,
+  "aka": "ETB"
+ },
+ {
+  "name": "Joe C. Richardson Petroleum Engineering Building",
+  "lat": 30.61947,
+  "lng": -96.33939
+ },
+ {
+  "name": "Halbouty Geosciences Building",
+  "lat": 30.61892,
+  "lng": -96.34059
+ },
+ {
+  "name": "Harrington Education Center",
+  "lat": 30.61655,
+  "lng": -96.34092,
+  "aka": "Education"
+ },
+ {
+  "name": "Innovative Learning Classroom Building",
+  "lat": 30.61197,
+  "lng": -96.34425,
+  "aka": "ILCB"
+ },
+ {
+  "name": "Interdisciplinary Life Sciences Building",
+  "lat": 30.6143,
+  "lng": -96.3437,
+  "aka": "ILSB"
+ },
+ {
+  "name": "Biological Sciences Building East",
+  "lat": 30.61583,
+  "lng": -96.33937
+ },
+ {
+  "name": "HEEP Center",
+  "lat": 30.6114,
+  "lng": -96.34807
+ },
+ {
+  "name": "Kleberg Center",
+  "lat": 30.61062,
+  "lng": -96.34737
+ },
+ {
+  "name": "Langford Architecture Center Building A",
+  "lat": 30.61881,
+  "lng": -96.33764,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Peterson Building",
+  "lat": 30.61597,
+  "lng": -96.33859
+ },
+ {
+  "name": "Koldus Building",
+  "lat": 30.61217,
+  "lng": -96.3393
+ },
+ {
+  "name": "Student Services Building",
+  "lat": 30.61416,
+  "lng": -96.34135
+ },
+ {
+  "name": "Student Computing Center",
+  "lat": 30.61593,
+  "lng": -96.33801
+ },
+ {
+  "name": "A. P. Beutel Health Center",
+  "lat": 30.61562,
+  "lng": -96.34272,
+  "aka": "Student Health"
+ },
+ {
+  "name": "Reed Arena",
+  "lat": 30.6057,
+  "lng": -96.34614
+ },
+ {
+  "name": "Sbisa Dining Hall",
+  "lat": 30.61717,
+  "lng": -96.34379
+ },
+ {
+  "name": "Commons",
+  "lat": 30.61536,
+  "lng": -96.33603
+ },
+ {
+  "name": "Medical Sciences Library",
+  "lat": 30.61198,
+  "lng": -96.35168
+ },
+ {
+  "name": "Veterinary Medical Sciences Building",
+  "lat": 30.61342,
+  "lng": -96.35214
+ },
+ {
+  "name": "Glasscock Building",
+  "lat": 30.61732,
+  "lng": -96.3385
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 30.61468,
+  "lng": -96.33978
+ }
+]
