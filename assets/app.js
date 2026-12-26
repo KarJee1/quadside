@@ -720,9 +720,7 @@ $('hsearch').addEventListener('submit', e => {
   F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value, hoods: n ? [n] : [] });
   $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); apply();
   if (selected) { selected = null; $('detail').hidden = true; watchStreet(); }
-  const open = () => { $('v-home').classList.remove('leaving'); const s = $('split'); s.classList.add('enter'); setTimeout(() => s.classList.remove('enter'), 900); go('apartments'); };
-  if (reduced) { go('apartments'); return; }
-  $('v-home').classList.add('leaving'); setTimeout(open, 560);
+  go('apartments');
 });
 /* Campus row and typical rents. The numbers come from data/summary.json, which scripts/stamp.mjs works out from the
    listings, so the row can show every campus without loading each one's data. The row scrolls once it is full. */
@@ -879,7 +877,20 @@ $('rDel').addEventListener('click', async () => {
 
 /* ---------- Routing ---------- */
 const safeDecode = s => { try { return decodeURIComponent(s); } catch { return null; } };   // a mangled link opens the list
-function route() {
+/* Moving between pages. Leaving home, the search box shrinks into the header and the map and list slide in; going home
+   plays the same in reverse; other pages only fade. The styles read html[data-nav]. The page is usable throughout, a new
+   move replaces one still playing, and browsers without view transitions get the plain entrance animations. */
+let onView = null, navTurn = 0;
+function route(e) {
+  const v = here().v, was = onView; onView = v;
+  if (!was || was === v || reduced) return showView();
+  const root = document.documentElement, turn = ++navTurn, done = () => { if (turn === navTurn) delete root.dataset.nav; };
+  root.dataset.nav = v === 'home' ? 'close' : was === 'home' ? 'open' : 'page';
+  if (e?.hasUAVisualTransition) { delete root.dataset.nav; return showView(); }   // the browser's own swipe-back already animates
+  if (!document.startViewTransition) { showView(); setTimeout(done, 700); return; }
+  const t = document.startViewTransition(showView); t.ready.catch(() => {}); t.finished.then(done, done);
+}
+function showView() {
   const at = here(), v = at.v, id = at.listing ? safeDecode(at.listing) : null;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home'; $('foot').hidden = v === 'apartments';
@@ -893,7 +904,7 @@ document.querySelectorAll('select').forEach(dropdown);
 // Links to the site's own pages change the view without reloading. Opening one in a new tab uses its real address.
 document.querySelectorAll('a[href^="#"]').forEach(a => { a.dataset.v = a.getAttribute('href').slice(1); });
 document.addEventListener('click', e => { const a = e.target.closest?.('a[data-v]'); if (!a || inline || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(a.dataset.v); });
-window.addEventListener(inline ? 'hashchange' : 'popstate', () => { const c = here().c; if (!inline && campus && c && c !== campus.id && CAMPUSES.some(x => x.id === c)) location.reload(); else route(); });
+window.addEventListener(inline ? 'hashchange' : 'popstate', e => { const c = here().c; if (!inline && campus && c && c !== campus.id && CAMPUSES.some(x => x.id === c)) location.reload(); else route(e); });
 route();
 
 /* ---------- Data ---------- */

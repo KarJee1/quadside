@@ -210,13 +210,35 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertic
 .rent-g>*{border:0;border-left:1px solid var(--line);background:none;border-radius:0;color:inherit;font:inherit;text-align:left;padding:0 0 0 18px;transition:border-color .2s var(--ease)}.rent-g button{cursor:pointer}.rent-g button:hover{border-color:var(--ink)}
 .rent-g span{display:block;font-size:14px;font-weight:600}.rent-g b{display:block;font:300 clamp(32px,min(3.9vw,6.4vh),52px)/1.15 var(--disp);letter-spacing:-.045em}.rent-g small{font-size:14px;color:var(--mute)}
 .at-home .bar{border-color:transparent}.at-home .bar .search{visibility:hidden}
-.home-in>*,.camps,.rent{transition:opacity .4s var(--ease),transform .48s var(--ease)}
-.leaving .display,.leaving .hero-lede,.leaving .camps,.leaving .rent{opacity:0;transform:translateY(-28px)}
-.leaving .hsearch{opacity:0;transform:translateY(-44vh) scale(.5);transition:transform .56s cubic-bezier(.6,0,.2,1),opacity .2s linear .34s}
-.split.enter .mapcol{animation:fromleft .8s var(--ease) both}
-.split.enter .listcol{animation:fromright .8s var(--ease) both}
-@keyframes fromleft{from{opacity:0;transform:translateX(-60px)}}
-@keyframes fromright{from{opacity:0;transform:translateX(60px)}}
+
+/* Moving between pages (see route() in app.js). Names tell the browser which parts carry over from one page to the next. */
+::view-transition{pointer-events:none}
+.bar{view-transition-name:bar}
+html[data-nav=open] .at-home .hsearch,html[data-nav=close] .at-home .hsearch,html[data-nav=open] body:not(.at-home) .bar .search,html[data-nav=close] body:not(.at-home) .bar .search{view-transition-name:search}
+@media (min-width:861px){html[data-nav=close] body:not(.at-home) .mapcol{view-transition-name:map}html[data-nav=close] body:not(.at-home) .listcol{view-transition-name:list}}
+::view-transition-old(root){animation:fadeout .14s linear both}
+::view-transition-new(root){animation:fadein .24s linear .1s both}
+::view-transition-group(bar){animation:none}
+::view-transition-old(bar){display:none}::view-transition-new(bar){animation:none}
+::view-transition-group(search){animation-duration:.46s;animation-timing-function:cubic-bezier(.5,0,.1,1);z-index:2}
+::view-transition-old(search),::view-transition-new(search){height:100%;width:100%;object-fit:cover;object-position:left;overflow:clip}
+::view-transition-old(search){animation:fadeout .2s linear both}::view-transition-new(search){animation:fadein .26s linear .16s both}
+::view-transition-old(search):only-child{animation:lift .26s var(--ease) both}::view-transition-new(search):only-child{animation:rise .4s var(--ease) .12s both}
+::view-transition-old(map){animation:toleft .18s ease-out both}::view-transition-old(list){animation:toright .18s ease-out both}
+html[data-nav=open] .split .mapcol{animation:fromleft .5s var(--ease) backwards}
+html[data-nav=open] .split:not(:has(.detail:not([hidden]))) .listcol{animation:fromright .5s var(--ease) backwards}
+html[data-nav=close] :is(.display,.hero-lede,.camps,.rent),html[data-nav] .page .view.on{animation:rise .42s var(--ease) backwards}
+html[data-nav=close] :is(.display,.hero-lede){animation-delay:.12s}html[data-nav=close] .camps{animation-delay:.17s}html[data-nav=close] .rent{animation-delay:.22s}
+html[data-nav=page] .page .view.on{animation-duration:.3s}
+.rent-g{animation:fadein .3s linear}
+@keyframes fadeout{to{opacity:0}}
+@keyframes fadein{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes lift{to{opacity:0;transform:translateY(-32px) scale(.97)}}
+@keyframes toleft{to{opacity:0;transform:translateX(-48px)}}
+@keyframes toright{to{opacity:0;transform:translateX(48px)}}
+@keyframes fromleft{from{opacity:0;transform:translateX(-48px)}}
+@keyframes fromright{from{opacity:0;transform:translateX(48px)}}
 .btn.sm{min-height:42px;padding:0 16px;font-size:14px;font-weight:500;white-space:nowrap}
 
 /* Dropdowns */
@@ -266,7 +288,7 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertic
 input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{appearance:none;margin:0}
 .split.nomap .detail{padding-inline:max(24px,calc((100% - 820px)/2))}
 @media (max-width:600px){.listhead{flex-wrap:wrap}.lhr{width:100%}.sortl{width:100%}.sortl .dd{flex:1}.row h3{flex-direction:column;gap:0}.mapnote{display:none}}
-@media (prefers-reduced-motion:reduce){.split,.row,.home-in>*,.dd-btn svg{transition:none}.dd-list,.split.enter .mapcol,.split.enter .listcol{animation:none}}
+@media (prefers-reduced-motion:reduce){.split,.row,.dd-btn svg,.camps a::after{transition:none}.dd-list,.rent-g{animation:none}}
 .msearch{display:none}
 @media (max-width:600px){.msearch{display:flex;margin:12px 14px 0;max-width:none;flex:none}}
 .thumb{background:var(--soft)}
