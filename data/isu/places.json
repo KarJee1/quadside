@@ -1,0 +1,343 @@
+[
+ {
+  "name": "Campanile",
+  "lat": 42.02543,
+  "lng": -93.64604
+ },
+ {
+  "name": "Memorial Union",
+  "lat": 42.02366,
+  "lng": -93.64583
+ },
+ {
+  "name": "Parks Library",
+  "lat": 42.02809,
+  "lng": -93.64884,
+  "aka": "Main library"
+ },
+ {
+  "name": "Beardshear Hall",
+  "lat": 42.02619,
+  "lng": -93.64845,
+  "aka": "Administration"
+ },
+ {
+  "name": "Curtiss Hall",
+  "lat": 42.02618,
+  "lng": -93.64478,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Student Innovation Center",
+  "lat": 42.02724,
+  "lng": -93.65134
+ },
+ {
+  "name": "Gerdin Business Building",
+  "lat": 42.02536,
+  "lng": -93.64432,
+  "aka": "Ivy, business"
+ },
+ {
+  "name": "Hoover Hall",
+  "lat": 42.02666,
+  "lng": -93.65106
+ },
+ {
+  "name": "Howe Hall",
+  "lat": 42.0269,
+  "lng": -93.65296,
+  "aka": "Aerospace"
+ },
+ {
+  "name": "Marston Hall",
+  "lat": 42.02681,
+  "lng": -93.64985,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Coover Hall",
+  "lat": 42.02842,
+  "lng": -93.65096,
+  "aka": "Electrical and computer engineering"
+ },
+ {
+  "name": "Black Engineering",
+  "lat": 42.02608,
+  "lng": -93.65122,
+  "aka": "Mechanical"
+ },
+ {
+  "name": "Sweeney Hall",
+  "lat": 42.02783,
+  "lng": -93.65115,
+  "aka": "Chemical engineering"
+ },
+ {
+  "name": "Town Engineering Building",
+  "lat": 42.02955,
+  "lng": -93.65272,
+  "aka": "Civil"
+ },
+ {
+  "name": "Therkildsen Industrial Engineering Building",
+  "lat": 42.02656,
+  "lng": -93.65371
+ },
+ {
+  "name": "Sukup Hall",
+  "lat": 42.02764,
+  "lng": -93.65324
+ },
+ {
+  "name": "Elings Hall",
+  "lat": 42.02739,
+  "lng": -93.65266
+ },
+ {
+  "name": "Atanasoff Hall",
+  "lat": 42.02817,
+  "lng": -93.64973,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Durham Center",
+  "lat": 42.02757,
+  "lng": -93.64984
+ },
+ {
+  "name": "Pearson Hall",
+  "lat": 42.02593,
+  "lng": -93.64986
+ },
+ {
+  "name": "Carver Hall",
+  "lat": 42.02526,
+  "lng": -93.64833,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Snedecor Hall",
+  "lat": 42.02854,
+  "lng": -93.64971,
+  "aka": "Statistics"
+ },
+ {
+  "name": "Physics Hall",
+  "lat": 42.02943,
+  "lng": -93.64736
+ },
+ {
+  "name": "Zaffarano Physics Addition",
+  "lat": 42.0299,
+  "lng": -93.64728
+ },
+ {
+  "name": "Hach Hall",
+  "lat": 42.03016,
+  "lng": -93.64973,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Gilman Hall",
+  "lat": 42.02942,
+  "lng": -93.64859,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Molecular Biology Building",
+  "lat": 42.0311,
+  "lng": -93.64973
+ },
+ {
+  "name": "Bessey Hall",
+  "lat": 42.02848,
+  "lng": -93.64463
+ },
+ {
+  "name": "Science Hall",
+  "lat": 42.02932,
+  "lng": -93.64631
+ },
+ {
+  "name": "Agronomy Hall",
+  "lat": 42.02835,
+  "lng": -93.64263
+ },
+ {
+  "name": "Horticulture Hall",
+  "lat": 42.02786,
+  "lng": -93.64478
+ },
+ {
+  "name": "Kildee Hall",
+  "lat": 42.02959,
+  "lng": -93.64382,
+  "aka": "Animal science"
+ },
+ {
+  "name": "Food Sciences Building",
+  "lat": 42.02689,
+  "lng": -93.64273
+ },
+ {
+  "name": "MacKay Hall",
+  "lat": 42.02859,
+  "lng": -93.64649
+ },
+ {
+  "name": "LeBaron Hall",
+  "lat": 42.02853,
+  "lng": -93.64742
+ },
+ {
+  "name": "Palmer Building",
+  "lat": 42.02838,
+  "lng": -93.6456
+ },
+ {
+  "name": "Lagomarcino Hall",
+  "lat": 42.02985,
+  "lng": -93.64541,
+  "aka": "Education"
+ },
+ {
+  "name": "Ross Hall",
+  "lat": 42.02661,
+  "lng": -93.64419
+ },
+ {
+  "name": "Heady Hall",
+  "lat": 42.02635,
+  "lng": -93.64317,
+  "aka": "Economics"
+ },
+ {
+  "name": "East Hall",
+  "lat": 42.02604,
+  "lng": -93.64337
+ },
+ {
+  "name": "Hamilton Hall",
+  "lat": 42.02755,
+  "lng": -93.64198,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Morrill Hall",
+  "lat": 42.02724,
+  "lng": -93.64804
+ },
+ {
+  "name": "Catt Hall",
+  "lat": 42.0279,
+  "lng": -93.64567
+ },
+ {
+  "name": "Troxel Hall",
+  "lat": 42.02779,
+  "lng": -93.64406
+ },
+ {
+  "name": "Jischke Honors Building",
+  "lat": 42.02715,
+  "lng": -93.64456
+ },
+ {
+  "name": "College of Design",
+  "lat": 42.02858,
+  "lng": -93.65315
+ },
+ {
+  "name": "Simon Estes Music Hall",
+  "lat": 42.02463,
+  "lng": -93.64819
+ },
+ {
+  "name": "Communications Building",
+  "lat": 42.03103,
+  "lng": -93.65086
+ },
+ {
+  "name": "Armory",
+  "lat": 42.02963,
+  "lng": -93.65093
+ },
+ {
+  "name": "Enrollment Services Center",
+  "lat": 42.0251,
+  "lng": -93.64914
+ },
+ {
+  "name": "Hixson-Lied Student Success Center",
+  "lat": 42.02402,
+  "lng": -93.63974
+ },
+ {
+  "name": "Thielen Student Health Center",
+  "lat": 42.02577,
+  "lng": -93.6539
+ },
+ {
+  "name": "State Gymnasium",
+  "lat": 42.02477,
+  "lng": -93.65357,
+  "aka": "State Gym"
+ },
+ {
+  "name": "Beyer Hall",
+  "lat": 42.02591,
+  "lng": -93.65294
+ },
+ {
+  "name": "Lied Recreation Center",
+  "lat": 42.02666,
+  "lng": -93.63722
+ },
+ {
+  "name": "Friley Residence Hall",
+  "lat": 42.02387,
+  "lng": -93.65072
+ },
+ {
+  "name": "Helser Residence Hall",
+  "lat": 42.0241,
+  "lng": -93.65182
+ },
+ {
+  "name": "Maple Residence Hall",
+  "lat": 42.02365,
+  "lng": -93.63871
+ },
+ {
+  "name": "Geoffroy Hall",
+  "lat": 42.02216,
+  "lng": -93.6426
+ },
+ {
+  "name": "Fredrickson Court Community Center",
+  "lat": 42.03392,
+  "lng": -93.6429,
+  "aka": "Frederiksen Court"
+ },
+ {
+  "name": "Hilton Coliseum",
+  "lat": 42.02101,
+  "lng": -93.63482
+ },
+ {
+  "name": "Jack Trice Stadium",
+  "lat": 42.01376,
+  "lng": -93.6357
+ },
+ {
+  "name": "Stephens Auditorium",
+  "lat": 42.0202,
+  "lng": -93.63801
+ },
+ {
+  "name": "Iowa State University Alumni Center",
+  "lat": 42.01815,
+  "lng": -93.63865
+ }
+]

@@ -1753,7 +1753,8 @@
    "label": "Storke Tower"
   },
   "radiusMiles": 5,
-  "maxPerBedroom": 4200, "emailDomains": [
+  "maxPerBedroom": 4200,
+  "emailDomains": [
    "ucsb.edu"
   ],
   "emailHint": "you@ucsb.edu",
@@ -1798,6 +1799,78 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Isla Vista covers published 2027-2028 rates from two local rental companies. Many other landlords and the large student buildings are not listed yet.",
+  "board": false
+ },
+ {
+  "id": "isu",
+  "name": "Iowa State University",
+  "short": "Iowa St",
+  "state": "IA",
+  "center": {
+   "lat": 42.027,
+   "lng": -93.647,
+   "label": "Campanile"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "iastate.edu"
+  ],
+  "emailHint": "you@iastate.edu",
+  "city": "Ames",
+  "neighborhoods": [
+   "Hyland & West Street",
+   "Campustown & South Campus",
+   "Downtown & East Ames",
+   "North Ames & Somerset",
+   "West Ames",
+   "South Ames"
+  ],
+  "areas": [
+   "Hyland & West Street",
+   "Campustown & South Campus",
+   "Downtown & East Ames",
+   "North Ames & Somerset",
+   "West Ames",
+   "South Ames",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "AMES",
+     "lat": 42.0345,
+     "lng": -93.62,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "CAMPUSTOWN",
+     "lat": 42.0208,
+     "lng": -93.6505
+    },
+    {
+     "label": "SOMERSET",
+     "lat": 42.0525,
+     "lng": -93.644,
+     "minR": 1.0
+    },
+    {
+     "label": "WEST AMES",
+     "lat": 42.028,
+     "lng": -93.676,
+     "minR": 1.0
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Ames covers published August 2027 listings from two local rental companies. Many other landlords and the large student buildings are not listed yet.",
   "board": false
  }
 ]
