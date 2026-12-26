@@ -972,5 +972,31 @@
     "from": 450
    }
   }
+ },
+ "uni": {
+  "places": 46,
+  "from": 325,
+  "rent": {
+   "studio": {
+    "middle": 800,
+    "from": 700
+   },
+   "br1": {
+    "middle": 970,
+    "from": 625
+   },
+   "br2": {
+    "middle": 698,
+    "from": 500
+   },
+   "br3": {
+    "middle": 450,
+    "from": 367
+   },
+   "br4plus": {
+    "middle": 488,
+    "from": 325
+   }
+  }
  }
 }

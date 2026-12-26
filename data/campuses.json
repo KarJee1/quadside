@@ -2670,5 +2670,68 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Tucson covers current listings from one local rental company, most of them within a mile of campus. Many other landlords and the large student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "uni",
+  "name": "University of Northern Iowa",
+  "short": "UNI",
+  "state": "IA",
+  "center": {
+   "lat": 42.51474,
+   "lng": -92.45818,
+   "label": "Maucker Union",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "uni.edu"
+  ],
+  "emailHint": "you@uni.edu",
+  "city": "Cedar Falls",
+  "neighborhoods": [
+   "College Hill",
+   "Between Campus & Downtown",
+   "East of Campus",
+   "Downtown Cedar Falls",
+   "Farther Out"
+  ],
+  "areas": [
+   "College Hill",
+   "Between Campus & Downtown",
+   "East of Campus",
+   "Downtown Cedar Falls",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "CEDAR FALLS",
+     "lat": 42.527,
+     "lng": -92.456,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 42.5365,
+     "lng": -92.445
+    },
+    {
+     "label": "COLLEGE HILL",
+     "lat": 42.5185,
+     "lng": -92.4545
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Cedar Falls covers current listings from one local rental company. Many other landlords are not listed yet.",
+  "board": false
  }
 ]

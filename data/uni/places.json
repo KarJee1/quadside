@@ -1,0 +1,216 @@
+[
+ {
+  "name": "Maucker Union",
+  "lat": 42.51474,
+  "lng": -92.45818,
+  "aka": "Student union"
+ },
+ {
+  "name": "Rod Library",
+  "lat": 42.51473,
+  "lng": -92.4596,
+  "aka": "Main library"
+ },
+ {
+  "name": "Gilchrist Hall",
+  "lat": 42.51257,
+  "lng": -92.45967
+ },
+ {
+  "name": "Curris Business Building",
+  "lat": 42.51394,
+  "lng": -92.46187,
+  "aka": "Business"
+ },
+ {
+  "name": "Schindler Education Center",
+  "lat": 42.51577,
+  "lng": -92.4631,
+  "aka": "Education"
+ },
+ {
+  "name": "Lang Hall",
+  "lat": 42.5156,
+  "lng": -92.45751
+ },
+ {
+  "name": "Seerley Hall",
+  "lat": 42.51407,
+  "lng": -92.45741
+ },
+ {
+  "name": "Sabin Hall",
+  "lat": 42.51399,
+  "lng": -92.45822
+ },
+ {
+  "name": "McCollum Science Hall",
+  "lat": 42.51344,
+  "lng": -92.45783,
+  "aka": "Science"
+ },
+ {
+  "name": "Wright Hall",
+  "lat": 42.51403,
+  "lng": -92.45903,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Bartlett Hall",
+  "lat": 42.51644,
+  "lng": -92.45962
+ },
+ {
+  "name": "Innovative Teaching and Technology Center",
+  "lat": 42.51557,
+  "lng": -92.45919
+ },
+ {
+  "name": "Applied Engineering Building",
+  "lat": 42.51044,
+  "lng": -92.45729
+ },
+ {
+  "name": "Latham Hall",
+  "lat": 42.5125,
+  "lng": -92.45828
+ },
+ {
+  "name": "Biology Research Complex",
+  "lat": 42.51224,
+  "lng": -92.45634
+ },
+ {
+  "name": "Begeman Hall",
+  "lat": 42.51579,
+  "lng": -92.45822
+ },
+ {
+  "name": "Communication Arts Center",
+  "lat": 42.5145,
+  "lng": -92.46462
+ },
+ {
+  "name": "Kamerick Art Building",
+  "lat": 42.51394,
+  "lng": -92.46497,
+  "aka": "Art"
+ },
+ {
+  "name": "Russell Hall",
+  "lat": 42.51382,
+  "lng": -92.46334,
+  "aka": "Music"
+ },
+ {
+  "name": "Strayer-Wood Theatre",
+  "lat": 42.51385,
+  "lng": -92.46412
+ },
+ {
+  "name": "Gallagher Bluedorn Performing Arts Center",
+  "lat": 42.5109,
+  "lng": -92.46111
+ },
+ {
+  "name": "McLeod Center",
+  "lat": 42.51436,
+  "lng": -92.4673,
+  "aka": "Basketball"
+ },
+ {
+  "name": "UNI-Dome",
+  "lat": 42.51569,
+  "lng": -92.46727,
+  "aka": "Football"
+ },
+ {
+  "name": "Wellness and Recreation Center",
+  "lat": 42.51718,
+  "lng": -92.467,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Student Health Center",
+  "lat": 42.5165,
+  "lng": -92.46322,
+  "aka": "Student health"
+ },
+ {
+  "name": "Admissions Welcome Center",
+  "lat": 42.5136,
+  "lng": -92.46089
+ },
+ {
+  "name": "Business and Community Services",
+  "lat": 42.50887,
+  "lng": -92.45663
+ },
+ {
+  "name": "Center for Energy and Environmental Education",
+  "lat": 42.50927,
+  "lng": -92.45596
+ },
+ {
+  "name": "Redeker Center",
+  "lat": 42.51194,
+  "lng": -92.46348,
+  "aka": "Dining"
+ },
+ {
+  "name": "Towers Center",
+  "lat": 42.51847,
+  "lng": -92.46217,
+  "aka": "Dining"
+ },
+ {
+  "name": "The Commons",
+  "lat": 42.51594,
+  "lng": -92.46057
+ },
+ {
+  "name": "Lawther Hall",
+  "lat": 42.51644,
+  "lng": -92.46152
+ },
+ {
+  "name": "Bender Hall",
+  "lat": 42.51843,
+  "lng": -92.46291
+ },
+ {
+  "name": "Dancer Hall",
+  "lat": 42.51842,
+  "lng": -92.46148
+ },
+ {
+  "name": "Hagemann Hall",
+  "lat": 42.51249,
+  "lng": -92.46418
+ },
+ {
+  "name": "Noehren Hall",
+  "lat": 42.5114,
+  "lng": -92.46432
+ },
+ {
+  "name": "Rider Hall",
+  "lat": 42.51248,
+  "lng": -92.46275
+ },
+ {
+  "name": "Shull Hall",
+  "lat": 42.51122,
+  "lng": -92.46276
+ },
+ {
+  "name": "UNI Bookstore",
+  "lat": 42.51715,
+  "lng": -92.45707
+ },
+ {
+  "name": "Panther Village",
+  "lat": 42.51059,
+  "lng": -92.46358
+ }
+]
