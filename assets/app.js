@@ -657,13 +657,16 @@ function score(o) {
 }
 function drawPosts() {
   const f = $('rmFilter').value, list = posts.filter(p => p.user_id !== me && (!f || p.kind === f)).map(p => ({ ...p, m: score(p) })).sort((a, b) => b.m - a.m);
-  $('rmCount').textContent = `${list.length} ${list.length === 1 ? 'post' : 'posts'}`;
-  $('rmList').innerHTML = list.length ? list.map(p => `<div class="mate"><div class="top"><b style="font-size:17px">${esc(p.name)} <span class="note" style="display:inline">· ${esc(p.year)}</span></b><span class="match">${p.m}% match</span></div>
-   <div class="note">${esc(KL[p.kind] || '')} · up to ${money(+p.budget || 0)}/person · moving ${esc(p.move || 'flexible')}</div>${p.about ? `<div>${esc(p.about)}</div>` : ''}
-   <div class="badges">${[...(p.areas || []), ...(p.tags || [])].map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div><div class="note">Reach out: <b style="color:var(--ink)">${esc(p.contact)}</b></div></div>`).join('')
-    : '<div class="empty">No other posts yet. Share the site with classmates so they can add theirs.</div>';
+  const mine = posts.find(p => p.user_id === me), card = (p, own) => `<div class="mate${own ? ' own' : ''}"><div class="top"><b style="font-size:17px">${esc(p.name)} <span class="note" style="display:inline">· ${esc(p.year)}</span></b><span class="match">${own ? 'Your post' : p.m + '% match'}</span></div>
+   <div class="note">${esc(KL[p.kind] || '')} · up to ${money(+p.budget || 0)}/person · moving ${esc(monthName(p.move))}</div>${p.about ? `<div>${esc(p.about)}</div>` : ''}
+   <div class="badges">${[...(p.areas || []), ...(p.tags || [])].map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div><div class="note">Reach out: <b style="color:var(--ink)">${esc(p.contact)}</b></div></div>`;
+  $('rmCount').textContent = `${list.length} ${mine ? 'other ' : ''}${list.length === 1 ? 'post' : 'posts'}`;
+  // Your own post stays on top as others see it, whatever the filter.
+  $('rmList').innerHTML = (mine ? card(mine, true) : '') + (list.length ? list.map(p => card(p)).join('')
+    : `<div class="empty">${f && posts.some(p => p.user_id !== me) ? 'No posts of this kind yet.' : 'No other posts yet. Share the site with classmates so they can add theirs.'}</div>`);
 }
-function addMonth(ym) { const [y, m] = ym.split('-').map(Number); $('rMove').add(new Option(new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), ym)); }
+const monthName = ym => { const [y, m] = (ym || '').split('-').map(Number); return y && m ? new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : 'any time'; };
+function addMonth(ym) { $('rMove').add(new Option(monthName(ym), ym)); }
 function fillForm(p) {
   if (!p) return; $('rName').value = p.name || ''; $('rYear').value = p.year || 'Junior'; $('rBudget').value = p.budget || 900; if (p.move && ![...$('rMove').options].some(o => o.value === p.move)) addMonth(p.move); if (p.move) $('rMove').value = p.move;
   $('rKind').value = p.kind || 'need'; $('rAbout').value = p.about || ''; $('rContact').value = p.contact || ''; rSel = { areas: p.areas || [], tags: p.tags || [] };
@@ -688,7 +691,7 @@ function supabaseBackend(cfg) {
     async signIn(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '?signin=1' } }); return error?.message; },
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
     async signOut() { await sb.auth.signOut(); onSession(null); },
-    async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) load(); return error?.message; },
+    async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) await load(); return error?.message; },
     async remove() { const { error } = await sb.from('roommate_posts').delete().eq('user_id', me); if (!error) load(); return error?.message; }
   };
 }
@@ -730,8 +733,8 @@ $('rmForm').addEventListener('submit', async e => {
   const p = { name: $('rName').value.trim().slice(0, 40), year: $('rYear').value, budget: +$('rBudget').value, move: $('rMove').value || null, kind: $('rKind').value,
     areas: rSel.areas, tags: rSel.tags, about: $('rAbout').value.trim().slice(0, 400), contact: $('rContact').value.trim().slice(0, 80), updated_at: new Date().toISOString() };
   $('rMsg').textContent = 'Saving…'; const err = await backend.save(p);
-  $('rMsg').textContent = err ? 'Could not save: ' + err + '. Your text is still in the form.' : 'Posted.';
-  if (!err) { $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)'; }
+  $('rMsg').textContent = err ? 'Could not save: ' + err + '. Your text is still in the form.' : 'Posted. Your post is at the top of the list.';
+  if (!err) { $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)'; document.querySelector('.mate.own')?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); }
 });
 $('rDel').addEventListener('click', async () => {
   const err = await backend.remove(); $('rMsg').textContent = err ? 'Could not remove the post: ' + err : 'Your post was removed.';

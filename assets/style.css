@@ -335,3 +335,5 @@ input[type=search]::-webkit-search-cancel-button{appearance:none;-webkit-appeara
 
 /* List header: controls drop to their own row when the panel is narrow */
 .listhead{flex-wrap:wrap}.listhead>div:first-child{flex:1 1 260px}.lhr{flex:none}.lhr .btn{white-space:nowrap}.sortl .dd{min-width:150px}
+
+.mate.own{outline:1px solid var(--ink);outline-offset:-1px}
