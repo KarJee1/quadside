@@ -1,0 +1,268 @@
+[
+ {
+  "name": "Student Union",
+  "lat": 35.9568,
+  "lng": -83.92889
+ },
+ {
+  "name": "John C. Hodges Library",
+  "lat": 35.95509,
+  "lng": -83.92983,
+  "aka": "Main library"
+ },
+ {
+  "name": "Ayres Hall",
+  "lat": 35.9575,
+  "lng": -83.92598,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "James A. Haslam II Business Building",
+  "lat": 35.95572,
+  "lng": -83.92868,
+  "aka": "Haslam College of Business"
+ },
+ {
+  "name": "Zeanah Engineering Complex",
+  "lat": 35.95578,
+  "lng": -83.92355
+ },
+ {
+  "name": "Min H. Kao Electrical Engineering and Computer Science Building",
+  "lat": 35.95857,
+  "lng": -83.92458
+ },
+ {
+  "name": "J.D. Tickle Engineering Building",
+  "lat": 35.9557,
+  "lng": -83.92269
+ },
+ {
+  "name": "Ferris Hall",
+  "lat": 35.95672,
+  "lng": -83.92342
+ },
+ {
+  "name": "Perkins Hall",
+  "lat": 35.95647,
+  "lng": -83.92401
+ },
+ {
+  "name": "Dabney-Buehler Hall",
+  "lat": 35.95812,
+  "lng": -83.92504,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Nielsen Physics Building",
+  "lat": 35.95656,
+  "lng": -83.92552,
+  "aka": "Physics"
+ },
+ {
+  "name": "Ken and Blaire Mossman Building",
+  "lat": 35.95912,
+  "lng": -83.92719,
+  "aka": "Biology, nutrition"
+ },
+ {
+  "name": "Hesler Hall",
+  "lat": 35.95654,
+  "lng": -83.92635,
+  "aka": "Biology"
+ },
+ {
+  "name": "Burchfiel Geography Building",
+  "lat": 35.9566,
+  "lng": -83.9275
+ },
+ {
+  "name": "Sophronia Strong Hall",
+  "lat": 35.95753,
+  "lng": -83.93141,
+  "aka": "Strong Hall"
+ },
+ {
+  "name": "Walters Academic Building",
+  "lat": 35.9572,
+  "lng": -83.9277
+ },
+ {
+  "name": "Humanities and Social Sciences",
+  "lat": 35.95367,
+  "lng": -83.92902
+ },
+ {
+  "name": "McClung Tower",
+  "lat": 35.95408,
+  "lng": -83.92897,
+  "aka": "English, history"
+ },
+ {
+  "name": "McClung Museum",
+  "lat": 35.95202,
+  "lng": -83.92722
+ },
+ {
+  "name": "Austin Peay Hall",
+  "lat": 35.95713,
+  "lng": -83.927,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Communication and Information Building",
+  "lat": 35.95313,
+  "lng": -83.92588
+ },
+ {
+  "name": "Art and Architecture",
+  "lat": 35.95254,
+  "lng": -83.92959
+ },
+ {
+  "name": "Natalie L. Haslam Music Center",
+  "lat": 35.95197,
+  "lng": -83.93072
+ },
+ {
+  "name": "Clarence Brown Theatre",
+  "lat": 35.95324,
+  "lng": -83.93065
+ },
+ {
+  "name": "Alumni Memorial Building",
+  "lat": 35.95601,
+  "lng": -83.92631
+ },
+ {
+  "name": "Taylor Law Center",
+  "lat": 35.95819,
+  "lng": -83.92959,
+  "aka": "College of Law"
+ },
+ {
+  "name": "Jane and David Bailey Education Complex",
+  "lat": 35.95438,
+  "lng": -83.92759
+ },
+ {
+  "name": "Claxton Hall",
+  "lat": 35.95476,
+  "lng": -83.92807
+ },
+ {
+  "name": "Jessie Harris Building",
+  "lat": 35.9593,
+  "lng": -83.92632
+ },
+ {
+  "name": "Nursing Building",
+  "lat": 35.954,
+  "lng": -83.92715
+ },
+ {
+  "name": "Stokely Management Center",
+  "lat": 35.95621,
+  "lng": -83.92901
+ },
+ {
+  "name": "Andy Holt Tower",
+  "lat": 35.95207,
+  "lng": -83.92586,
+  "aka": "Administration"
+ },
+ {
+  "name": "Student Health Center",
+  "lat": 35.9504,
+  "lng": -83.93069
+ },
+ {
+  "name": "RecSports (TRECS)",
+  "lat": 35.94905,
+  "lng": -83.93432,
+  "aka": "TRECS, gym"
+ },
+ {
+  "name": "HPER (Physical Education)",
+  "lat": 35.95173,
+  "lng": -83.93276
+ },
+ {
+  "name": "Student Aquatic Center",
+  "lat": 35.94994,
+  "lng": -83.93517
+ },
+ {
+  "name": "Neyland Stadium",
+  "lat": 35.95503,
+  "lng": -83.92502,
+  "aka": "Football"
+ },
+ {
+  "name": "Thompson-Boling Arena",
+  "lat": 35.95109,
+  "lng": -83.92512,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Agricultural Sciences and Natural Resources",
+  "lat": 35.94771,
+  "lng": -83.94062,
+  "aka": "Ag campus"
+ },
+ {
+  "name": "C.E. Brehm Animal Sciences Building",
+  "lat": 35.94743,
+  "lng": -83.94165
+ },
+ {
+  "name": "Plant Biotechnology Building",
+  "lat": 35.9482,
+  "lng": -83.94131
+ },
+ {
+  "name": "UT Veterinary Medical Center",
+  "lat": 35.94558,
+  "lng": -83.94011
+ },
+ {
+  "name": "Hess Hall",
+  "lat": 35.95402,
+  "lng": -83.93138
+ },
+ {
+  "name": "Fred D. Brown Hall",
+  "lat": 35.95295,
+  "lng": -83.93242
+ },
+ {
+  "name": "Stokely Hall",
+  "lat": 35.9517,
+  "lng": -83.92883
+ },
+ {
+  "name": "Laurel Residence Hall",
+  "lat": 35.95973,
+  "lng": -83.93236
+ },
+ {
+  "name": "Massey Hall",
+  "lat": 35.95596,
+  "lng": -83.93137
+ },
+ {
+  "name": "Magnolia Hall",
+  "lat": 35.95028,
+  "lng": -83.9363
+ },
+ {
+  "name": "Dogwood Hall",
+  "lat": 35.9507,
+  "lng": -83.93683
+ },
+ {
+  "name": "International House",
+  "lat": 35.95495,
+  "lng": -83.93159
+ }
+]

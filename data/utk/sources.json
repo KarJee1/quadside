@@ -1,0 +1,22 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "UR": {
+  "name": "University Real Estate, current listings",
+  "url": "https://universityrealestate.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "BR": {
+  "name": "Brun Property Management, current listings",
+  "url": "https://brunpm.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "HO": {
+  "name": "Holmes Property Management, current listings",
+  "url": "https://holmespm.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ }
+}

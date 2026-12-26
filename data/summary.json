@@ -284,5 +284,31 @@
     "from": 612
    }
   }
+ },
+ "utk": {
+  "places": 46,
+  "from": 475,
+  "rent": {
+   "studio": {
+    "middle": 1690,
+    "from": 975
+   },
+   "br1": {
+    "middle": 1490,
+    "from": 945
+   },
+   "br2": {
+    "middle": 1275,
+    "from": 550
+   },
+   "br3": {
+    "middle": 1134,
+    "from": 617
+   },
+   "br4plus": {
+    "middle": 1067,
+    "from": 475
+   }
+  }
  }
 }
