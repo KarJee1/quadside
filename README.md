@@ -50,7 +50,7 @@ Amenities a source does not mention are left out and treated as unknown, not as 
 
 ## Building pictures
 
-Each listing shows the first of these that loads: `photos` (`{"url", "by", "license", "link", "year"}`, only openly licensed pictures or ones the owner gave permission for), Google Street View if `googleMapsKey` is set in `config.js`, the aerial crop, then a drawn icon. With a key, an open listing without photos gets a Street View you can look around in (Maps Embed API, free). Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static and Maps Embed APIs, and set a daily quota, because Google bills above its free allowance.
+Each listing shows the first of these that loads: `photos` (`{"url", "by", "license", "link", "year"}`, only openly licensed pictures or ones the owner gave permission for), a Google Street View picture if `googleMapsKey` and `streetThumbs` are set in `config.js` (billed above 10,000 a month), the aerial crop, then a drawn icon. With a key, an open listing without photos gets a Street View you can look around in (Maps Embed API, free). Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static and Maps Embed APIs, and set a daily quota, because Google bills above its free allowance.
 
 ## Where data may come from
 

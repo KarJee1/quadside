@@ -171,10 +171,10 @@ async function paintTiles(c) {
 }
 const tileWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { tileWatch.unobserve(e.target); paintTiles(e.target); } }, { rootMargin: '300px' });
 function pictures(p) {
-  const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, out = [];
+  const { googleMapsKey: key, streetThumbs } = window.QUADSIDE_CONFIG || {}, out = [];
   // Openly licensed photos, or ones the owner gave permission for. The credit and license links are required.
   for (const f of p.photos || []) if (!inline) out.push({ src: f.url, alt: p.name, credit: `Photo: ${f.by}${f.year ? ', ' + f.year : ''}`, link: f.link, license: f.license });
-  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Maps', street: true });
+  if (key && streetThumbs) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Maps', street: true });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
   else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
   else if (!p.noAerial && canTile()) out.push({ tiles: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block · USGS', pin: true });
@@ -188,10 +188,17 @@ function picHTML(p, i = 0) {
 const LICENSE = { 'CC BY-SA 4.0': 'by-sa/4.0', 'CC BY-SA 3.0': 'by-sa/3.0', 'CC BY 3.0': 'by/3.0' };
 const creditHTML = x => `<span class="credit"${x.street ? ' translate="no"' : ''}>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.credit)}</a>` : esc(x.credit)}${LICENSE[x.license] ? ` · <a href="https://creativecommons.org/licenses/${LICENSE[x.license]}/" target="_blank" rel="noopener">${esc(x.license)}</a>` : ''}</span>`;
 // The open listing shows a Street View you can look around in, turned to face the building. Google does not charge for this one.
+// Google's own street pictures come first: the nearest one can be a visitor's, taken inside or from the air, so look a few steps around it too.
+async function findPano(p, key) {
+  const at = (n, e) => fetch(`https://maps.googleapis.com/maps/api/streetview/metadata?source=outdoor&radius=80&location=${p.lat + n / 111e3},${p.lng + e / (111e3 * Math.cos(p.lat * Math.PI / 180))}&key=${encodeURIComponent(key)}`).then(r => r.json()).catch(() => ({}));
+  const near = await at(0, 0), own = m => m.status === 'OK' && /Google/.test(m.copyright || ''), far = m => Math.hypot(m.location.lat - p.lat, (m.location.lng - p.lng) * Math.cos(p.lat * Math.PI / 180));
+  if (near.status !== 'OK' || own(near)) return near;
+  return (await Promise.all([[35, 0], [-35, 0], [0, 35], [0, -35]].map(a => at(...a)))).filter(own).sort((a, b) => far(a) - far(b))[0] || near;
+}
 async function lookAround(p) {
   const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, box = $('dpic'); if (!key || inline || !box || p.photos?.length) return;
   try {
-    const m = await (await fetch(`https://maps.googleapis.com/maps/api/streetview/metadata?source=outdoor&radius=80&location=${p.lat},${p.lng}&key=${encodeURIComponent(key)}`)).json();
+    const m = await findPano(p, key);
     if (m.status !== 'OK' || selected !== p.id || !box.isConnected) return;
     const r = Math.PI / 180, dl = (p.lng - m.location.lng) * r, a = m.location.lat * r, b = p.lat * r, face = (Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360;
     box.innerHTML = `<iframe title="Street View of ${esc(p.address)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&pano=${encodeURIComponent(m.pano_id)}&heading=${Math.round(face)}&pitch=8&fov=80"></iframe>`;
