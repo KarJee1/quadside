@@ -1,0 +1,17 @@
+{
+ "BPM": {
+  "name": "Boulder Property Management, pre-leasing listings",
+  "url": "https://www.bpmco.com/view-all-pre-leasing-properties/",
+  "seen": "2026-12-26"
+ },
+ "SS": {
+  "name": "Sunnyside Property Management, current listings",
+  "url": "https://sunnyside.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "FW": {
+  "name": "Fowler Property Management, August pre-leasing listings",
+  "url": "https://fowlerrentals.com/august-pre-leasing/",
+  "seen": "2026-12-26"
+ }
+}

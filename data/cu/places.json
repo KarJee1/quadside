@@ -1,0 +1,245 @@
+[
+ {
+  "name": "Norlin Library",
+  "lat": 40.00874,
+  "lng": -105.27075,
+  "aka": "Main library"
+ },
+ {
+  "name": "University Memorial Center",
+  "lat": 40.00678,
+  "lng": -105.27156,
+  "aka": "UMC, student union"
+ },
+ {
+  "name": "Old Main",
+  "lat": 40.00922,
+  "lng": -105.27335
+ },
+ {
+  "name": "Macky Auditorium",
+  "lat": 40.00996,
+  "lng": -105.27277
+ },
+ {
+  "name": "Hale Science",
+  "lat": 40.0092,
+  "lng": -105.27496
+ },
+ {
+  "name": "Eaton Humanities",
+  "lat": 40.0092,
+  "lng": -105.27183
+ },
+ {
+  "name": "Hellems Arts and Sciences",
+  "lat": 40.00747,
+  "lng": -105.27276
+ },
+ {
+  "name": "Woodbury Arts and Sciences",
+  "lat": 40.00923,
+  "lng": -105.27231
+ },
+ {
+  "name": "Ketchum Arts and Sciences Building",
+  "lat": 40.00806,
+  "lng": -105.27022
+ },
+ {
+  "name": "Guggenheim Geography",
+  "lat": 40.00817,
+  "lng": -105.27423
+ },
+ {
+  "name": "Muenzinger Psychology",
+  "lat": 40.00853,
+  "lng": -105.26901
+ },
+ {
+  "name": "Ramaley Biology",
+  "lat": 40.00896,
+  "lng": -105.26974
+ },
+ {
+  "name": "Porter Biosciences",
+  "lat": 40.00894,
+  "lng": -105.26892
+ },
+ {
+  "name": "Gold Biosciences Building",
+  "lat": 40.00867,
+  "lng": -105.26824
+ },
+ {
+  "name": "Cristol Chemistry and Biochemistry",
+  "lat": 40.00752,
+  "lng": -105.27125
+ },
+ {
+  "name": "Ekeley Sciences Building",
+  "lat": 40.0081,
+  "lng": -105.27176
+ },
+ {
+  "name": "Benson Earth Sciences",
+  "lat": 40.00796,
+  "lng": -105.26587
+ },
+ {
+  "name": "Duane Physics and Astrophysics",
+  "lat": 40.00795,
+  "lng": -105.2675
+ },
+ {
+  "name": "Chemistry and Applied Mathematics",
+  "lat": 40.0057,
+  "lng": -105.26234
+ },
+ {
+  "name": "Department of Economics",
+  "lat": 40.00783,
+  "lng": -105.27454,
+  "aka": "Economics"
+ },
+ {
+  "name": "Environmental Design",
+  "lat": 40.00697,
+  "lng": -105.26924
+ },
+ {
+  "name": "Visual Arts Complex",
+  "lat": 40.00749,
+  "lng": -105.27048
+ },
+ {
+  "name": "CU Art Museum",
+  "lat": 40.00726,
+  "lng": -105.26992
+ },
+ {
+  "name": "ATLAS Center",
+  "lat": 40.0076,
+  "lng": -105.26994
+ },
+ {
+  "name": "Gallogly Discovery Learning Center",
+  "lat": 40.00759,
+  "lng": -105.26183,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Classroom Wing",
+  "lat": 40.00691,
+  "lng": -105.26358,
+  "aka": "Engineering Center"
+ },
+ {
+  "name": "Aerospace Wing",
+  "lat": 40.00788,
+  "lng": -105.26314,
+  "aka": "Engineering Center"
+ },
+ {
+  "name": "Koelbel Building/Leeds School of Business",
+  "lat": 40.00572,
+  "lng": -105.26346,
+  "aka": "Leeds, business"
+ },
+ {
+  "name": "Rustandy Building",
+  "lat": 40.00633,
+  "lng": -105.26346,
+  "aka": "Business and engineering"
+ },
+ {
+  "name": "The Center for Academic Success and Engagement",
+  "lat": 40.00628,
+  "lng": -105.27016,
+  "aka": "CASE"
+ },
+ {
+  "name": "Wolf Law",
+  "lat": 40.00117,
+  "lng": -105.26235,
+  "aka": "Law school"
+ },
+ {
+  "name": "Imig Music",
+  "lat": 40.00607,
+  "lng": -105.26899,
+  "aka": "Music"
+ },
+ {
+  "name": "University Theatre",
+  "lat": 40.0081,
+  "lng": -105.27354
+ },
+ {
+  "name": "Fiske Planetarium",
+  "lat": 40.00358,
+  "lng": -105.26349
+ },
+ {
+  "name": "Ofelia Miramontes and Leonard Baca Education Building",
+  "lat": 40.00197,
+  "lng": -105.2634,
+  "aka": "Education"
+ },
+ {
+  "name": "Regent Administrative Building",
+  "lat": 40.00441,
+  "lng": -105.26703
+ },
+ {
+  "name": "Center for Community (C4C)",
+  "lat": 40.0044,
+  "lng": -105.26494,
+  "aka": "C4C dining"
+ },
+ {
+  "name": "CU Student Recreation Center",
+  "lat": 40.01025,
+  "lng": -105.26894,
+  "aka": "The Rec"
+ },
+ {
+  "name": "Folsom Field",
+  "lat": 40.00928,
+  "lng": -105.26665,
+  "aka": "Football"
+ },
+ {
+  "name": "CU Events Center",
+  "lat": 40.00467,
+  "lng": -105.26061,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Wardenburg Health Center",
+  "lat": 40.00523,
+  "lng": -105.26895
+ },
+ {
+  "name": "Jennie Smoly Caruthers Biotec Building",
+  "lat": 40.00832,
+  "lng": -105.24911,
+  "aka": "East Campus"
+ },
+ {
+  "name": "Williams Village Center Dining & Community Commons",
+  "lat": 39.99766,
+  "lng": -105.25186,
+  "aka": "Williams Village"
+ },
+ {
+  "name": "Hillel",
+  "lat": 40.00856,
+  "lng": -105.25934
+ },
+ {
+  "name": "Fox Theatre",
+  "lat": 40.00803,
+  "lng": -105.27659
+ }
+]
