@@ -1,14 +1,14 @@
 # Quadmere
 
-Student apartment search, starting with the University of Illinois Urbana-Champaign.
+Student apartment search for UIUC, UF, UCF, FSU and UMD (College Park).
 
-- **Apartments**: every listed property within 5 miles of the Main Quad, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
+- **Apartments**: every listed property within 5 miles of campus, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
 - **Monthly cost**: tick a car, a pet or required utility fees and every price adds the published fees, naming any the listing leaves out.
-- **Compare**: two to four saved places side by side. Every listing also has its own link (`#apartments/<id>`).
+- **Compare**: two to four saved places side by side. Every listing also has its own link (`?c=<campus>#apartments/<id>`).
 - **Bus to campus**: direct weekday buses from nearby stops, from the MTD schedule in `data/uiuc/transit.json`.
 - **Report wrong info**: saved to the `listing_reports` table, readable only in the Supabase dashboard.
 - **Deals**: current specials grouped by management company.
-- **Roommates**: a board only verified students can read or post to. Sign-in is a one-time email link, and only `@illinois.edu` addresses are accepted (enforced in the database, not just the page).
+- **Roommates**: a board only verified students can read or post to. Sign-in is a one-time email link, and only addresses at a supported university are accepted. Each student sees only their own campus's board (enforced in the database, not just the page).
 - **Honest data**: every price and deal shows its source and the date it was seen; prices older than 45 days are flagged on the card, and a weekly GitHub Action lists them.
 
 It is a static site (HTML, CSS, plain JavaScript, no build step) plus Supabase for accounts and roommate posts.
@@ -42,27 +42,31 @@ All listings live in `data/<campus>/`:
 
 When you change a price, update its `seen` date too. Run `node scripts/validate-data.mjs` before pushing; CI runs it on every push.
 
-Amenities a source does not mention are left out and treated as unknown, not as "no". `utilitiesIncluded` means water, heat or electricity is covered, not just trash and internet. Coordinates come from the [US Census geocoder](https://geocoding.geo.census.gov/) and can be off by a building or two; `coordsApprox` marks the two it could not match.
+Amenities a source does not mention are left out and treated as unknown, not as "no". `utilitiesIncluded` means water, heat or electricity is covered, not just trash and internet. Coordinates come from public address records in Overture Maps or the [US Census geocoder](https://geocoding.geo.census.gov/) and can be off by a building or two; `coordsApprox` marks the two it could not match.
 
 `places.json` lists campus buildings people can measure distances from (locations © OpenStreetMap contributors, ODbL). Address lookup on the live site calls OpenStreetMap's public Nominatim service, only when someone submits a search; if traffic grows, switch to a paid geocoder, since that service is for light use.
 
-`streets.json` holds street lines from Census TIGERweb. `assets/sat/` and `assets/aerial/` hold USDA/USGS imagery. All are public domain.
+`streets.json` holds street lines: Census TIGERweb (public domain) for UIUC, OpenStreetMap through Overture Maps (ODbL, credited on the map) elsewhere. `assets/sat/` and `assets/aerial/` hold public domain USDA/USGS imagery.
 
 ## Building pictures
 
 Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, only for pictures you have permission to use), Google Street View if `googleMapsKey` is set in `config.js`, the aerial crop, then a drawn icon. Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static API, and set a daily quota, because Google bills above its free allowance.
 
+## Where data may come from
+
+Prices come only from landlords' own websites and leasing pages, never from apartment listing sites or university housing portals; `scripts/validate-data.mjs` fails on those. Record facts only (rents, fees, addresses, amenities) with a link to the source. Never copy photos or descriptions, and never use university logos. Act on removal requests promptly: they arrive in `listing_reports` with listing `removal-request`.
+
 ## Add a campus
 
-1. Add an entry to `data/campuses.json` (center point, radius, neighborhoods, student email domains, place labels, satellite images).
-2. Create `data/<id>/listings.json`, `deals.json`, `sources.json` and optionally `streets.json` and `places.json`.
-3. Extend `public.is_student()` and the sign-up hook in `supabase/schema.sql` with the new email domain.
+1. Add an entry to `data/campuses.json`: center point, radius, neighborhoods, roommate `areas`, `emailDomains`, place labels. Satellite pictures come live from USGS, so no images are needed. `center.bare` drops "the" before the center's name, and `board` turns the roommate board on.
+2. Create `data/<id>/listings.json`, `deals.json` and `sources.json`. Prefix listing ids with the campus id. Give units with more than 4 bedrooms `bigBeds` so the per-person split is right.
+3. Run `python3 scripts/build-map.py <id>` for `streets.json` (roads © OpenStreetMap contributors, via Overture Maps). Add `places.json` for campus buildings, and `transit.json` (`null` when there is no bus data).
+4. Add the email domains to `public.campus_of()` in `supabase/schema.sql` and in the database, then set `board` to true.
 
 ## Known gaps
 
-- Coverage is what landlords' own listing pages and public listing sites showed in December 2026: 272 properties. Houses, sublets and many small private landlords are not included.
+- Coverage is what landlords' own pages showed on December 25, 2026: UIUC 286, UF 122, UCF 23, FSU 125, UMD 13. Buildings that publish no prices, houses, sublets and many small landlords are not included.
 - Bathroom counts, lease lengths and many amenities are often missing from sources.
-- "Rent special advertised" deals come from a listing site's specials filter without details.
 
 ## Security notes
 

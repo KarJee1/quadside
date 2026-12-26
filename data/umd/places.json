@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Theodore R. McKeldin Library",
+  "lat": 38.98596,
+  "lng": -76.94512,
+  "aka": "McKeldin"
+ },
+ {
+  "name": "Adele H. Stamp Student Union",
+  "lat": 38.98814,
+  "lng": -76.94474,
+  "aka": "Stamp"
+ },
+ {
+  "name": "Hornbake Library",
+  "lat": 38.98816,
+  "lng": -76.94155
+ },
+ {
+  "name": "Brendan Iribe Center for Computer Science and Engineering",
+  "lat": 38.98921,
+  "lng": -76.93619,
+  "aka": "Iribe, CS"
+ },
+ {
+  "name": "A. James Clark Hall",
+  "lat": 38.99183,
+  "lng": -76.9376,
+  "aka": "Bioengineering"
+ },
+ {
+  "name": "Jeong H Kim Engineering Building",
+  "lat": 38.99099,
+  "lng": -76.9381,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Glenn L. Martin Hall",
+  "lat": 38.9889,
+  "lng": -76.938,
+  "aka": "Engineering"
+ },
+ {
+  "name": "E.A. Fernandez IDEA Factory",
+  "lat": 38.99033,
+  "lng": -76.93838
+ },
+ {
+  "name": "John S. Toll Physics",
+  "lat": 38.9887,
+  "lng": -76.94009,
+  "aka": "Physics"
+ },
+ {
+  "name": "Physical Sciences Complex",
+  "lat": 38.99092,
+  "lng": -76.94146
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 38.98961,
+  "lng": -76.93965
+ },
+ {
+  "name": "Biology-Psychology Building",
+  "lat": 38.98873,
+  "lng": -76.94263
+ },
+ {
+  "name": "William E. Kirwan Hall",
+  "lat": 38.98863,
+  "lng": -76.9392,
+  "aka": "Math"
+ },
+ {
+  "name": "Van Munching Hall",
+  "lat": 38.98307,
+  "lng": -76.94728,
+  "aka": "Smith School of Business"
+ },
+ {
+  "name": "Tydings Hall",
+  "lat": 38.98485,
+  "lng": -76.94404,
+  "aka": "Government, economics"
+ },
+ {
+  "name": "Edward St. John Learning and Teaching Center",
+  "lat": 38.98709,
+  "lng": -76.94177,
+  "aka": "ESJ"
+ },
+ {
+  "name": "Jimenez Hall",
+  "lat": 38.98681,
+  "lng": -76.94458
+ },
+ {
+  "name": "Tawes Fine Arts Building",
+  "lat": 38.98595,
+  "lng": -76.94816
+ },
+ {
+  "name": "LeFrak Hall",
+  "lat": 38.9837,
+  "lng": -76.94367
+ },
+ {
+  "name": "Knight Hall",
+  "lat": 38.98684,
+  "lng": -76.94862,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Benjamin Building",
+  "lat": 38.98671,
+  "lng": -76.94737,
+  "aka": "Education"
+ },
+ {
+  "name": "Architecture Building",
+  "lat": 38.98431,
+  "lng": -76.94764
+ },
+ {
+  "name": "School of Public Health",
+  "lat": 38.9935,
+  "lng": -76.94313
+ },
+ {
+  "name": "Clarice Smith Performing Arts Center",
+  "lat": 38.99064,
+  "lng": -76.95047,
+  "aka": "The Clarice"
+ },
+ {
+  "name": "Eppley Recreation Center",
+  "lat": 38.99361,
+  "lng": -76.94529,
+  "aka": "Gym"
+ },
+ {
+  "name": "XFINITY Center",
+  "lat": 38.99554,
+  "lng": -76.94128
+ },
+ {
+  "name": "Reckord Armory",
+  "lat": 38.98603,
+  "lng": -76.93895
+ },
+ {
+  "name": "Symons Hall",
+  "lat": 38.98709,
+  "lng": -76.94077
+ },
+ {
+  "name": "UMD Health Center",
+  "lat": 38.98721,
+  "lng": -76.94463
+ },
+ {
+  "name": "The Diner",
+  "lat": 38.99246,
+  "lng": -76.94661
+ },
+ {
+  "name": "South Campus Dining Hall",
+  "lat": 38.98306,
+  "lng": -76.94368
+ },
+ {
+  "name": "Yahentamitsi Dining Hall",
+  "lat": 38.99105,
+  "lng": -76.94461
+ },
+ {
+  "name": "College Park Metro",
+  "lat": 38.97831,
+  "lng": -76.92812
+ }
+]

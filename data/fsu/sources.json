@@ -1,0 +1,32 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-25"
+ },
+ "DRE": {
+  "name": "Destination Real Estate, current listings",
+  "url": "https://destinationrealestate.appfolio.com/listings/",
+  "seen": "2026-12-25"
+ },
+ "EMP": {
+  "name": "Empire Properties, current listings",
+  "url": "https://empireproperties.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "LEP": {
+  "name": "Leparulo Properties, current listings",
+  "url": "https://leparulo.appfolio.com/listings",
+  "seen": "2026-12-25"
+ },
+ "RWI": {
+  "name": "Rent With Integrity, current listings",
+  "url": "https://rentwithintegrity.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "SHS": {
+  "name": "Student Housing Solutions, current listings",
+  "url": "https://studenthousingsol.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ }
+}

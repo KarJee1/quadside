@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Student Union",
+  "lat": 28.60202,
+  "lng": -81.20061
+ },
+ {
+  "name": "John C. Hitt Library",
+  "lat": 28.60057,
+  "lng": -81.20128,
+  "aka": "Library"
+ },
+ {
+  "name": "Millican Hall",
+  "lat": 28.5991,
+  "lng": -81.20228
+ },
+ {
+  "name": "Engineering I",
+  "lat": 28.6015,
+  "lng": -81.19837
+ },
+ {
+  "name": "Engineering II",
+  "lat": 28.60191,
+  "lng": -81.19838
+ },
+ {
+  "name": "L3Harris Engineering Center",
+  "lat": 28.60054,
+  "lng": -81.19766,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Business Administration I",
+  "lat": 28.60104,
+  "lng": -81.19912
+ },
+ {
+  "name": "Business Administration II",
+  "lat": 28.60083,
+  "lng": -81.19869
+ },
+ {
+  "name": "Mathematical Sciences Building",
+  "lat": 28.59961,
+  "lng": -81.20047,
+  "aka": "Math"
+ },
+ {
+  "name": "Physical Sciences Building",
+  "lat": 28.59985,
+  "lng": -81.19804,
+  "aka": "Physics"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 28.59994,
+  "lng": -81.19966
+ },
+ {
+  "name": "Biological Sciences Building",
+  "lat": 28.60011,
+  "lng": -81.19862,
+  "aka": "Biology"
+ },
+ {
+  "name": "Classroom Building I",
+  "lat": 28.60372,
+  "lng": -81.20049
+ },
+ {
+  "name": "Classroom Building II",
+  "lat": 28.60425,
+  "lng": -81.20013
+ },
+ {
+  "name": "Teaching Academy",
+  "lat": 28.59933,
+  "lng": -81.20394
+ },
+ {
+  "name": "Education Complex",
+  "lat": 28.60014,
+  "lng": -81.20408
+ },
+ {
+  "name": "Health Sciences I",
+  "lat": 28.60303,
+  "lng": -81.19867
+ },
+ {
+  "name": "Health Sciences II",
+  "lat": 28.6032,
+  "lng": -81.1982
+ },
+ {
+  "name": "Howard Phillips Hall",
+  "lat": 28.60028,
+  "lng": -81.20272
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 28.60484,
+  "lng": -81.19961
+ },
+ {
+  "name": "Trevor Colbourn Hall",
+  "lat": 28.60181,
+  "lng": -81.20327
+ },
+ {
+  "name": "Nicholson School of Communication",
+  "lat": 28.60391,
+  "lng": -81.2029
+ },
+ {
+  "name": "Visual Arts Building",
+  "lat": 28.60285,
+  "lng": -81.20317
+ },
+ {
+  "name": "CREOL",
+  "lat": 28.60127,
+  "lng": -81.19715,
+  "aka": "Optics"
+ },
+ {
+  "name": "Burnett Honors College",
+  "lat": 28.60228,
+  "lng": -81.20217
+ },
+ {
+  "name": "John T. Washington Center",
+  "lat": 28.60114,
+  "lng": -81.20167
+ },
+ {
+  "name": "Recreation and Wellness Center",
+  "lat": 28.59559,
+  "lng": -81.19946,
+  "aka": "Gym"
+ },
+ {
+  "name": "Addition Financial Arena",
+  "lat": 28.60754,
+  "lng": -81.19718
+ },
+ {
+  "name": "Health Center & Pharmacy",
+  "lat": 28.59941,
+  "lng": -81.19936
+ },
+ {
+  "name": "Ferrell Commons",
+  "lat": 28.59797,
+  "lng": -81.19976
+ },
+ {
+  "name": "Theatre",
+  "lat": 28.60053,
+  "lng": -81.19969
+ }
+]

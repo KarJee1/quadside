@@ -1,0 +1,17 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-25"
+ },
+ "KWP": {
+  "name": "KW Parks, current listings",
+  "url": "https://kwparks.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "RPM": {
+  "name": "RPM, current listings",
+  "url": "https://rpmfl017.appfolio.com/listings",
+  "seen": "2026-12-25"
+ }
+}

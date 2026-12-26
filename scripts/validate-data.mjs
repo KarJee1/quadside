@@ -7,14 +7,18 @@ const miles = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn 
   x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 3958.8 * 2 * Math.asin(Math.sqrt(x)); };
 const PLAN = new Set(['studio', 'br1', 'br2', 'br3', 'br4plus', 'anyPlan']);
 const AMEN = new Set(['furnished', 'pets', 'inUnitLaundry', 'utilitiesIncluded', 'parking', 'gym', 'pool', 'privateBath']);
+// Listing sites and university housing portals are off limits: prices come only from landlords' own pages.
+const BLOCKED = /\/\/([^/]*\.)?(apartments|apartmentfinder|forrent|forrentuniversity|zillow|zumper|padmapper|hotpads|trulia|redfin|homes|rent|apartmentguide|rentalsource|universityliving|amberstudent|uhomes|collegerentals|uloop|offcampuspartners|rentler|apartmentlist|apartmentratings|craigslist)\.(com|org)\b/i;
 let errors = 0, stale = 0; const err = m => { errors++; console.error('ERROR', m); };
 const today = new Date();
 for (const c of read('data/campuses.json')) {
   const L = read(`data/${c.id}/listings.json`), D = read(`data/${c.id}/deals.json`), S = read(`data/${c.id}/sources.json`);
   const ids = new Set();
+  for (const x of [...L.map(p => p.listingUrl), ...Object.values(S).map(s => s.url)]) if (x && BLOCKED.test(x)) err(`${c.id}: not a landlord's own page: ${x}`);
+  if (!c.emailDomains?.length || !c.areas?.length || !c.state) err(`${c.id}: campus entry needs emailDomains, areas and state`);
   for (const p of L) {
     const at = `${c.id}/${p.id}`;
-    if (!p.id || ids.has(p.id)) err(`${at}: missing or duplicate id`); ids.add(p.id);
+    if (!/^[a-z0-9-]{1,40}$/.test(p.id || '') || ids.has(p.id)) err(`${at}: missing, malformed or duplicate id`); ids.add(p.id);
     for (const k of ['name', 'address', 'neighborhood', 'lat', 'lng', 'priceBasis', 'prices', 'source', 'seen']) if (p[k] == null) err(`${at}: missing ${k}`);
     if (!c.neighborhoods.includes(p.neighborhood)) err(`${at}: unknown neighborhood ${p.neighborhood}`);
     if (!['perPerson', 'perUnit'].includes(p.priceBasis)) err(`${at}: bad priceBasis`);

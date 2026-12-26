@@ -1,0 +1,196 @@
+[
+ {
+  "name": "Century Tower",
+  "lat": 29.64881,
+  "lng": -82.34332
+ },
+ {
+  "name": "Turlington Hall",
+  "lat": 29.64919,
+  "lng": -82.3441
+ },
+ {
+  "name": "J. Wayne Reitz Union",
+  "lat": 29.64633,
+  "lng": -82.34783
+ },
+ {
+  "name": "Library West",
+  "lat": 29.65139,
+  "lng": -82.34291
+ },
+ {
+  "name": "Marston Science Library",
+  "lat": 29.64793,
+  "lng": -82.34393
+ },
+ {
+  "name": "Smathers Library",
+  "lat": 29.65091,
+  "lng": -82.34181
+ },
+ {
+  "name": "Weil Hall",
+  "lat": 29.64835,
+  "lng": -82.34844,
+  "aka": "Engineering"
+ },
+ {
+  "name": "New Engineering Building",
+  "lat": 29.6423,
+  "lng": -82.34715
+ },
+ {
+  "name": "Malachowsky Hall",
+  "lat": 29.64405,
+  "lng": -82.34778,
+  "aka": "Data science, computing"
+ },
+ {
+  "name": "Wertheim Laboratory for Engineering Excellence",
+  "lat": 29.64712,
+  "lng": -82.34798,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Little Hall",
+  "lat": 29.64885,
+  "lng": -82.34071,
+  "aka": "Math"
+ },
+ {
+  "name": "Leigh Hall",
+  "lat": 29.65042,
+  "lng": -82.34428,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "New Physics Building",
+  "lat": 29.64389,
+  "lng": -82.34979,
+  "aka": "Physics"
+ },
+ {
+  "name": "Bartram Hall",
+  "lat": 29.64392,
+  "lng": -82.34451,
+  "aka": "Biology"
+ },
+ {
+  "name": "Heavener Hall",
+  "lat": 29.65158,
+  "lng": -82.33991,
+  "aka": "Business"
+ },
+ {
+  "name": "Hough Hall",
+  "lat": 29.65041,
+  "lng": -82.34075,
+  "aka": "Business"
+ },
+ {
+  "name": "Stuzin Hall",
+  "lat": 29.6509,
+  "lng": -82.34111,
+  "aka": "Business"
+ },
+ {
+  "name": "Matherly Hall",
+  "lat": 29.65163,
+  "lng": -82.34104
+ },
+ {
+  "name": "Griffin-Floyd Hall",
+  "lat": 29.65012,
+  "lng": -82.34378
+ },
+ {
+  "name": "Norman Hall",
+  "lat": 29.64669,
+  "lng": -82.33778,
+  "aka": "Education"
+ },
+ {
+  "name": "Holland Hall",
+  "lat": 29.64975,
+  "lng": -82.35907,
+  "aka": "Law"
+ },
+ {
+  "name": "Weimer Hall",
+  "lat": 29.64783,
+  "lng": -82.34739,
+  "aka": "Journalism"
+ },
+ {
+  "name": "HPNP Building",
+  "lat": 29.64166,
+  "lng": -82.34523,
+  "aka": "Health professions, nursing, pharmacy"
+ },
+ {
+  "name": "Harrell Medical Education Building",
+  "lat": 29.642,
+  "lng": -82.34447,
+  "aka": "Medicine"
+ },
+ {
+  "name": "UF Health Shands Hospital and UF Health Shands Children's Hospital",
+  "lat": 29.6401,
+  "lng": -82.34424,
+  "aka": "Shands"
+ },
+ {
+  "name": "Exactech Arena",
+  "lat": 29.64943,
+  "lng": -82.35111,
+  "aka": "O'Connell Center"
+ },
+ {
+  "name": "Student Recreation & Fitness Center",
+  "lat": 29.65012,
+  "lng": -82.34678
+ },
+ {
+  "name": "Tigert Hall",
+  "lat": 29.64944,
+  "lng": -82.3399
+ },
+ {
+  "name": "Criser Hall",
+  "lat": 29.65019,
+  "lng": -82.34164
+ },
+ {
+  "name": "Rinker Hall",
+  "lat": 29.64695,
+  "lng": -82.3432,
+  "aka": "Construction"
+ },
+ {
+  "name": "Music Building",
+  "lat": 29.64823,
+  "lng": -82.34289
+ },
+ {
+  "name": "Fine Arts C",
+  "lat": 29.64774,
+  "lng": -82.34044,
+  "aka": "Art"
+ },
+ {
+  "name": "Pugh Hall",
+  "lat": 29.64942,
+  "lng": -82.34553
+ },
+ {
+  "name": "Broward Dining Center",
+  "lat": 29.64685,
+  "lng": -82.34122
+ },
+ {
+  "name": "Gator Corner Dining Center",
+  "lat": 29.64804,
+  "lng": -82.35015
+ }
+]

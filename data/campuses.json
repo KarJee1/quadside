@@ -25,7 +25,7 @@
    "South Champaign",
    "Savoy"
   ],
-  "city": "Urbana-Champaign",
+  "city": "Champaign",
   "map": {
    "areas": [
     {
@@ -98,6 +98,292 @@
     "maxZoom": 16,
     "credit": "2019 imagery: USDA, USGS The National Map"
    }
-  }
+  },
+  "state": "IL",
+  "emailHint": "netid@illinois.edu",
+  "areas": [
+   "Campustown",
+   "Urbana near campus",
+   "Downtown Champaign",
+   "Farther out is fine"
+  ],
+  "coverage": "This campus has the deepest coverage, with most of the large student landlords in Champaign and Urbana.",
+  "board": true
+ },
+ {
+  "id": "uf",
+  "name": "University of Florida",
+  "short": "UF",
+  "state": "FL",
+  "center": {
+   "lat": 29.6504,
+   "lng": -82.34268,
+   "label": "Plaza of the Americas"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "ufl.edu"
+  ],
+  "emailHint": "you@ufl.edu",
+  "city": "Gainesville",
+  "neighborhoods": [
+   "Midtown & University Ave",
+   "Downtown Gainesville",
+   "Southeast of campus",
+   "South of campus",
+   "Southwest Gainesville",
+   "Northwest Gainesville",
+   "East Gainesville"
+  ],
+  "areas": [
+   "Midtown & University Ave",
+   "Downtown Gainesville",
+   "Southwest Gainesville",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "GAINESVILLE",
+     "lat": 29.672,
+     "lng": -82.325,
+     "big": true,
+     "minR": 0.8
+    },
+    {
+     "label": "MIDTOWN",
+     "lat": 29.6545,
+     "lng": -82.3445
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 29.6535,
+     "lng": -82.324
+    },
+    {
+     "label": "BUTLER PLAZA",
+     "lat": 29.6235,
+     "lng": -82.377,
+     "minR": 1.2
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Gainesville covers most of the large student buildings plus current listings from six local rental companies.",
+  "board": false
+ },
+ {
+  "id": "ucf",
+  "name": "University of Central Florida",
+  "short": "UCF",
+  "state": "FL",
+  "center": {
+   "lat": 28.60202,
+   "lng": -81.20061,
+   "label": "Student Union"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "ucf.edu"
+  ],
+  "emailHint": "you@ucf.edu",
+  "city": "Orlando",
+  "neighborhoods": [
+   "Next to campus",
+   "South of campus",
+   "West of campus",
+   "East of campus",
+   "Oviedo"
+  ],
+  "areas": [
+   "Next to campus",
+   "South of campus",
+   "West of campus",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "ORLANDO",
+     "lat": 28.566,
+     "lng": -81.25,
+     "big": true,
+     "minR": 1.2
+    },
+    {
+     "label": "OVIEDO",
+     "lat": 28.655,
+     "lng": -81.205,
+     "minR": 2
+    },
+    {
+     "label": "ALAFAYA",
+     "lat": 28.575,
+     "lng": -81.2105,
+     "minR": 0.8
+    },
+    {
+     "label": "RESEARCH PARK",
+     "lat": 28.5885,
+     "lng": -81.197
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Orlando is mostly the large student buildings; few local rental companies near campus publish their listings.",
+  "board": false
+ },
+ {
+  "id": "fsu",
+  "name": "Florida State University",
+  "short": "FSU",
+  "state": "FL",
+  "center": {
+   "lat": 30.44173,
+   "lng": -84.29499,
+   "label": "Landis Green",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "fsu.edu"
+  ],
+  "emailHint": "you@fsu.edu",
+  "city": "Tallahassee",
+  "neighborhoods": [
+   "Gaines St & CollegeTown",
+   "West Call & Pensacola St",
+   "North of campus",
+   "Downtown Tallahassee",
+   "West Tallahassee",
+   "North Tallahassee",
+   "East Tallahassee",
+   "South Tallahassee"
+  ],
+  "areas": [
+   "Gaines St & CollegeTown",
+   "West Call & Pensacola St",
+   "Downtown Tallahassee",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "TALLAHASSEE",
+     "lat": 30.463,
+     "lng": -84.272,
+     "big": true,
+     "minR": 0.8
+    },
+    {
+     "label": "COLLEGETOWN",
+     "lat": 30.4365,
+     "lng": -84.2985
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 30.4395,
+     "lng": -84.281
+    },
+    {
+     "label": "FRENCHTOWN",
+     "lat": 30.4485,
+     "lng": -84.2885
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Tallahassee covers most of the large student buildings plus current listings from five local rental companies.",
+  "board": false
+ },
+ {
+  "id": "umd",
+  "name": "University of Maryland, College Park",
+  "short": "UMD",
+  "state": "MD",
+  "center": {
+   "lat": 38.98598,
+   "lng": -76.94227,
+   "label": "McKeldin Mall",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "umd.edu",
+   "terpmail.umd.edu"
+  ],
+  "emailHint": "you@umd.edu",
+  "city": "College Park",
+  "neighborhoods": [
+   "South campus & downtown",
+   "Baltimore Ave north",
+   "North College Park",
+   "Greenbelt"
+  ],
+  "areas": [
+   "South campus & downtown",
+   "Baltimore Ave north",
+   "Greenbelt",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "COLLEGE PARK",
+     "lat": 39.0,
+     "lng": -76.923,
+     "big": true,
+     "minR": 0.8
+    },
+    {
+     "label": "GREENBELT",
+     "lat": 39.005,
+     "lng": -76.885,
+     "minR": 1.5
+    },
+    {
+     "label": "HYATTSVILLE",
+     "lat": 38.957,
+     "lng": -76.945,
+     "minR": 1.5
+    },
+    {
+     "label": "OLD TOWN",
+     "lat": 38.9795,
+     "lng": -76.935
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "College Park is only the large student and apartment buildings so far; its small landlords rarely publish prices.",
+  "board": false
  }
 ]

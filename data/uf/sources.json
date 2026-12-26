@@ -1,0 +1,37 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-25"
+ },
+ "ALL": {
+  "name": "Alligator Property Management, current listings",
+  "url": "https://alligator.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "BOS": {
+  "name": "Bosshardt Property Management, current listings",
+  "url": "https://bosshardt.appfolio.com/listings",
+  "seen": "2026-12-25"
+ },
+ "CAS": {
+  "name": "Castillo, current listings",
+  "url": "https://castillomanager.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "TUR": {
+  "name": "Turlington, current listings",
+  "url": "https://turlington.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "UNI": {
+  "name": "Union Properties, current listings",
+  "url": "https://union.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ },
+ "URM": {
+  "name": "University Realty, current listings",
+  "url": "https://universityrealtyfl.appfolio.com/listings/listings",
+  "seen": "2026-12-25"
+ }
+}

@@ -74,13 +74,16 @@ const AMEN = [['furnished', 'Furnished'], ['pets', 'Pets allowed'], ['inUnitLaun
 const DEF = { q: '', types: [], price: 3000, dist: 5, hoods: [], lease: '', f27: false, amen: [], dealOnly: false, savedOnly: false, unk: false, car: false, pet: false, util: false, sort: 'dist' };
 const HUES = [18, 205, 265, 160, 330, 45, 120, 230, 290, 0];
 
-let campus, BUS = null, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
+let CAMPUSES = [], campus, BUS = null, P = [], DEALS = [], SRC = {}, F = Object.assign({}, DEF), saved = new Set(store.get('saved', [])), shown = [], hot = null, selected = null;
 /* The point distances are measured from: the campus center unless the visitor moves it. Kept in this browser only. */
 let origin = null, PLACES = [], picking = false;
-const from = () => origin || campus.center, fromName = () => origin ? origin.label : 'the ' + campus.center.label;
+const from = () => origin || campus.center, fromName = () => origin ? origin.label : centerName();
+const centerName = () => (campus.center.bare ? '' : 'the ') + campus.center.label;
+// Address of a view on this campus. The campus is always spelled out so a shared link opens the right one.
+const link = (hash, id = campus.id) => location.pathname + '?c=' + encodeURIComponent(id) + hash;
 let view = { lat: 0, lng: 0, r: 0.9 };
 
-const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / BEDS[k] : p.prices[k]);
+const perPerson = (p, k) => p.prices[k] == null ? null : (p.priceBasis === 'perUnit' && k !== 'anyPlan' ? p.prices[k] / (k === 'br4plus' && p.bigBeds || BEDS[k]) : p.prices[k]);
 /* Monthly costs on top of rent. In the data, fees.carMo and petMo are per car and pet, and utilMo is per person
    (one number, or one per floor plan). Only published amounts are added; "missing" names what the listing does not say. */
 const COSTS = [['car', 'I have a car', 'parking'], ['pet', 'I have a pet', 'pet rent'], ['util', 'Add required utility fees', 'utility fee']];
@@ -130,29 +133,44 @@ function thumb(p, size = 64) {
 const inline = window.QUADSIDE_DATA, asset = path => inline ? inline.files?.[path] || '' : path;
 // Buildings without their own aerial get their block cut from the bundled satellite image of campus.
 const CROP_M = 330; let cropImg = null;
+const satImg = () => campus.map?.satellite?.images?.find(x => x.z >= 16);
 function cropOf(p) {
-  const g = campus.map?.satellite?.images.find(x => x.z >= 16); if (!g) return null;
+  const g = satImg(); if (!g) return null;
   const x = (p.lng - g.w) / (g.e - g.w), y = (g.n - p.lat) / (g.n - g.s), w = CROP_M / ((g.e - g.w) * 111320 * Math.cos(p.lat * Math.PI / 180));
   return x > w / 2 && x < 1 - w / 2 && y > w / 2 && y < 1 - w / 2 ? { g, x, y, w } : null;
 }
 function paintCrops() {
+  document.querySelectorAll('canvas[data-tiles]:not([data-seen])').forEach(c => { c.dataset.seen = 1; tileWatch.observe(c); });
   const todo = [...document.querySelectorAll('canvas[data-crop]')]; if (!todo.length) return;
-  if (!cropImg) { cropImg = new Image(); cropImg.onload = paintCrops; cropImg.src = asset(campus.map.satellite.images.find(x => x.z >= 16).src); return; }
+  if (!cropImg) { cropImg = new Image(); cropImg.onload = paintCrops; cropImg.src = asset(satImg().src); return; }
   if (!cropImg.complete || !cropImg.naturalWidth) return;
   for (const c of todo) { const p = P.find(q => q.id === c.dataset.crop), o = p && cropOf(p); delete c.dataset.crop; if (!o) continue;
     const W = cropImg.naturalWidth, H = cropImg.naturalHeight, w = o.w * W, h = w * c.height / c.width; c.getContext('2d').drawImage(cropImg, o.x * W - w / 2, o.y * H - h / 2, w, h, 0, 0, c.width, c.height); }
 }
+// Everywhere else the block comes from live USGS tiles, fetched only when the picture scrolls into view.
+const canTile = () => !inline && !!campus.map?.satellite?.tiles, tilePics = new Map();
+const tilePic = src => { let q = tilePics.get(src); if (!q) { q = new Promise(done => { const i = new Image(); i.onload = () => done(i); i.onerror = () => done(null); i.src = src; }); tilePics.set(src, q); if (tilePics.size > 300) tilePics.delete(tilePics.keys().next().value); } return q; };
+async function paintTiles(c) {
+  const p = P.find(q => q.id === c.dataset.tiles); if (!p) return;
+  const { tiles, maxZoom: z } = campus.map.satellite, N = 2 ** z, a = p.lat * Math.PI / 180, x = (p.lng + 180) / 360 * N, y = (1 - Math.asinh(Math.tan(a)) / Math.PI) / 2 * N;
+  const w = CROP_M / (40075017 * Math.cos(a) / N), h = w * c.height / c.width, k = c.width / w, x0 = x - w / 2, y0 = y - h / 2, jobs = [];
+  for (let i = Math.floor(x0); i <= x0 + w; i++) for (let j = Math.floor(y0); j <= y0 + h; j++) jobs.push(tilePic(tiles.replace('{z}', z).replace('{x}', i).replace('{y}', j)).then(t => [t, i, j]));
+  const got = await Promise.all(jobs); if (got.some(g => !g[0])) { if (c.parentElement) c.parentElement.innerHTML = thumb(p); return; }
+  const g = c.getContext('2d'); for (const [t, i, j] of got) g.drawImage(t, (i - x0) * k, (j - y0) * k, k + 1, k + 1);
+}
+const tileWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { tileWatch.unobserve(e.target); paintTiles(e.target); } }, { rootMargin: '300px' });
 function pictures(p) {
   const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, out = [];
   if (p.photo?.url) out.push({ src: p.photo.url, alt: `${p.name}`, credit: p.photo.credit || '' });
-  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', IL')}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Street View' });
+  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Street View' });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
   else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
+  else if (!p.noAerial && canTile()) out.push({ tiles: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block · USGS', pin: true });
   return out;
 }
 function picHTML(p, i = 0) {
   const x = pictures(p)[i]; if (!x) return thumb(p);
-  if (x.crop) return `<canvas data-crop="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
+  if (x.crop || x.tiles) return `<canvas data-${x.crop ? 'crop' : 'tiles'}="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
   return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}<span class="credit">${esc(x.credit)}</span>`;
 }
 document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); paintCrops(); } }, true);
@@ -172,10 +190,11 @@ function drawPills() {
   $('pills').innerHTML = PILLS.map(([k, label, on]) => `<button type="button" class="pill${on() ? ' on' : ''}" data-pop="${k}" aria-haspopup="dialog">${esc(label())} <svg class="car" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')
     + '<span class="vsep"></span>'
     + `<button type="button" class="pill${F.dealOnly ? ' on' : ''}" data-flag="dealOnly" aria-pressed="${F.dealOnly}">Deals</button>`
-    + `<button type="button" class="pill${F.savedOnly ? ' on' : ''}" data-flag="savedOnly" aria-pressed="${F.savedOnly}">♡ Saved${saved.size ? ' · ' + saved.size : ''}</button>`
-    + (saved.size > 1 ? '<button type="button" class="pill" data-compare>Compare saved</button>' : '')
+    + `<button type="button" class="pill${F.savedOnly ? ' on' : ''}" data-flag="savedOnly" aria-pressed="${F.savedOnly}">♡ Saved${savedHere() ? ' · ' + savedHere() : ''}</button>`
+    + (savedHere() > 1 ? '<button type="button" class="pill" data-compare>Compare saved</button>' : '')
     + (any ? '<button type="button" class="pill clear" id="clearAll">Clear all</button>' : '');
 }
+const savedHere = () => P.filter(p => saved.has(p.id)).length;   // saves on other campuses are kept but not counted
 let popKey = null;
 function popBody(k) {
   const foot = `<div class="foot"><button type="button" class="btn link" data-reset="${k}">Clear</button><button type="button" class="btn" data-close>Done</button></div>`;
@@ -247,7 +266,7 @@ function fromBody() {
   return `<h3>Measure distances from</h3><form id="fromForm" class="ffind"><input type="search" id="fromQ" autocomplete="off" placeholder="${canLookUp ? 'Building, apartment or address' : 'Building or apartment'}" aria-label="Find a place to measure from">${canLookUp ? '<button type="submit" class="btn sm">Find</button>' : ''}</form>
    <div class="flist" id="fromHits">${fromList('')}</div>
    <p class="hint" id="fromMsg" role="status">${canLookUp ? 'Addresses are looked up with OpenStreetMap. Your point is only saved in this browser.' : 'Your point is only saved in this browser.'}</p>
-   <div class="foot"><button type="button" class="btn link" data-home ${origin ? '' : 'disabled'}>Back to the ${esc(campus.center.label)}</button><button type="button" class="btn" data-pick>Pick on map</button></div>`;
+   <div class="foot"><button type="button" class="btn link" data-home ${origin ? '' : 'disabled'}>Back to ${esc(centerName())}</button><button type="button" class="btn" data-pick>Pick on map</button></div>`;
 }
 function fromClick(b) {
   if (b.dataset.home != null) { closePop(); setOrigin(null); return showPoint(); }
@@ -337,7 +356,7 @@ function busFor(p) {
 function busHTML(p) {
   if (!BUS) return '';
   const rows = p.bus.map(b => `<li><b class="route">${esc(b.n)}</b><div><b>${esc(b.name)}</b> from ${esc(b.stop)}<small>${b.walk} min walk to the stop, ${b.ride} min ride, about every ${b.every} min</small></div></li>`).join('');
-  return `<h3 class="dh">Bus to the ${esc(campus.center.label)}</h3>${rows ? `<ul class="bus">${rows}</ul>` : '<p class="quiet">No direct weekday bus found from a stop within an 8 minute walk.</p>'}<p class="quiet">${p.quadWalk <= 12 ? `Walking takes about ${p.quadWalk} min, so you may not need the bus. ` : ''}${esc(BUS.schedule)}; check <a href="${esc(BUS.url)}" target="_blank" rel="noopener">mtd.org</a> for the current one. ${esc(BUS.credit)}.</p>`;
+  return `<h3 class="dh">Bus to ${esc(centerName())}</h3>${rows ? `<ul class="bus">${rows}</ul>` : '<p class="quiet">No direct weekday bus found from a stop within an 8 minute walk.</p>'}<p class="quiet">${p.quadWalk <= 12 ? `Walking takes about ${p.quadWalk} min, so you may not need the bus. ` : ''}${esc(BUS.schedule)}; check <a href="${esc(BUS.url)}" target="_blank" rel="noopener">${esc(new URL(BUS.url).host)}</a> for the current one. ${esc(BUS.credit)}.</p>`;
 }
 function costHTML(p) {
   const b = bestPP(p); if (!b) return ''; const x = extras(p, b.k), f = p.fees || {}, l = PLANS.find(q => q[0] === b.k)?.[1] || 'Any plan';
@@ -358,9 +377,19 @@ async function sendReport() {
     $('reportBox').innerHTML = '<p class="quiet" role="status">Thank you. We will check it against the leasing office.</p>';
   } catch (err) { if ($('repMsg')) msg.textContent = 'That did not send. Your text is still here, so try again in a minute.'; }
 }
+// Listing corrections and takedowns from owners, stored with the other reports.
+$('removalForm').addEventListener('submit', async e => {
+  e.preventDefault(); const cfg = window.QUADSIDE_CONFIG || {}, msg = $('rmvMsg'), v = id => $(id).value.trim();
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { msg.textContent = 'Requests can only be sent from the live site, not this preview.'; return; }
+  const details = `REMOVAL OR CORRECTION\nProperty: ${v('rmvWhat')}\nFrom: ${v('rmvWho')}\n${v('rmvText')}`.slice(0, 600); msg.textContent = 'Sending…';
+  try {
+    const res = await fetch(cfg.supabaseUrl + '/rest/v1/listing_reports', { method: 'POST', headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ campus: campus.id, listing: 'removal-request', field: 'other', details }) });
+    if (!res.ok) throw new Error(res.status); e.target.reset(); msg.textContent = 'Sent. We will act on it and reply to the contact you gave.';
+  } catch (err) { msg.textContent = 'That did not send. Your text is still here, so try again in a minute.'; }
+});
 async function shareListing(btn) {
   if (inline) { btn.textContent = 'Works on the live site'; return; }
-  const url = location.origin + location.pathname + '#apartments/' + encodeURIComponent(selected);
+  const url = location.origin + link('#apartments/' + encodeURIComponent(selected));
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: document.title, url }); await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
   catch (e) { if (e.name !== 'AbortError') btn.textContent = 'Copy it from the address bar'; }
 }
@@ -399,7 +428,7 @@ function openDetail(id) {
    <h3 class="dh">Amenities</h3>${amenHTML(p)}
    ${busHTML(p)}
    ${p.note ? `<p style="margin:0 0 18px">${esc(p.note)}</p>` : ''}
-   <div class="srcbox">Prices from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div><div id="reportBox"><button type="button" class="tlink" id="dReport">Report wrong info</button></div>`;
+   <div class="srcbox">Prices from <a href="${esc(s.url || p.listingUrl)}" target="_blank" rel="noopener">${s.url ? esc(s.name) : `${esc(p.name)}'s own website`}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl && s.url && p.listingUrl !== s.url ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div><div class="srcbox" style="border:0;padding-top:4px">Quadmere is not affiliated with this property, its owner or ${esc(campus.name)}.</div><div id="reportBox"><button type="button" class="tlink" id="dReport">Report wrong info</button></div>`;
   d.hidden = false; d.scrollTop = 0;
   drawMini(p); paintCrops(); drawMap();
 }
@@ -473,19 +502,20 @@ function drawSat(W, H, v) {
   satEl.hidden = !sat(); if (satEl.hidden) return;
   const c = campus.map.satellite, { X, Y, inv } = proj(W, H, v), keep = new Set();
   const put = (key, src, n, w, s, e, z) => { const i = satPic(key, src), x = X(w), y = Y(n); keep.add(key); i.hidden = false; i.style.cssText += `;left:${x}px;top:${y}px;width:${X(e) - x + .6}px;height:${Y(s) - y + .6}px;z-index:${z}`; };
-  for (const g of c.images) if (g.z < 15 || v.r < 3) put(g.src, asset(g.src), g.n, g.w, g.s, g.e, g.z);
-  if (c.tiles && !inline && v.r < 1.7) {
-    const z = c.maxZoom, N = 2 ** z, tx = l => (l + 180) / 360 * N, ty = a => (1 - Math.asinh(Math.tan(a * Math.PI / 180)) / Math.PI) / 2 * N, ln = x => x / N * 360 - 180, la = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N))) * 180 / Math.PI;
-    const a = inv(0, 0), b = inv(W, H), hi = c.images.find(g => g.z >= z);
+  for (const g of c.images || []) if (g.z < 15 || v.r < 3) put(g.src, asset(g.src), g.n, g.w, g.s, g.e, g.z);
+  const own = !!c.images?.length;
+  if (c.tiles && !inline && (v.r < 1.7 || !own)) {
+    const z = own || v.r < 1.7 ? c.maxZoom : v.r < 3.4 ? c.maxZoom - 1 : c.maxZoom - 2, N = 2 ** z, tx = l => (l + 180) / 360 * N, ty = a => (1 - Math.asinh(Math.tan(a * Math.PI / 180)) / Math.PI) / 2 * N, ln = x => x / N * 360 - 180, la = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N))) * 180 / Math.PI;
+    const a = inv(0, 0), b = inv(W, H), hi = own && c.images.find(g => g.z >= z);
     for (let x = Math.floor(tx(a.lng)); x <= tx(b.lng); x++) for (let y = Math.floor(ty(a.lat)); y <= ty(b.lat); y++) {
       const n = la(y), s = la(y + 1), w = ln(x), e = ln(x + 1); if (hi && n <= hi.n && s >= hi.s && w >= hi.w && e <= hi.e) continue;
-      put(`${x}/${y}`, c.tiles.replace('{z}', z).replace('{x}', x).replace('{y}', y), n, w, s, e, 15);
+      put(`${z}/${x}/${y}`, c.tiles.replace('{z}', z).replace('{x}', x).replace('{y}', y), n, w, s, e, 15);
     }
   }
   for (const [k, i] of satCache) if (!keep.has(k)) { i.hidden = true; if (satCache.size > 250 && k.includes('/') && !k.includes('.')) { i.remove(); satCache.delete(k); } }
 }
 function setBasemap(b) { basemap = b; store.set('basemap', b); document.querySelectorAll('[data-base]').forEach(x => x.setAttribute('aria-pressed', x.dataset.base === b)); mapEl.classList.toggle('sat', sat()); noteMap(); drawMap(); }
-const noteMap = () => { $('mapnote').textContent = (sat() ? campus.map.satellite.credit : 'Streets: US Census') + ' · drag the target to measure from anywhere'; };
+const noteMap = () => { $('mapnote').textContent = (sat() ? campus.map.satellite.credit : campus.streetCredit || 'Streets: US Census') + ' · drag the target to measure from anywhere'; };
 document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => setBasemap(b.dataset.base)));
 // Dragging and zooming redraw at most once per frame.
 let frame = 0; const queueMap = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; drawMap(); }); };
@@ -641,11 +671,10 @@ $('mapTog').addEventListener('click', () => setMapHidden(!$('split').classList.c
 setMapHidden(store.get('nomap', false));
 
 /* ---------- Roommates ---------- */
-const AREAS = ['Campustown', 'Urbana near campus', 'Downtown Champaign', 'Farther out is fine'];
 const RTAGS = ['Early riser', 'Night owl', 'Very tidy', 'Relaxed about mess', 'Quiet', 'Social', 'Has a pet', 'Wants a pet-free place', 'Non-smoker', 'Works from home', 'Gym regular', 'Cooks a lot'];
 const KL = { have: 'Has a place', need: 'Needs a place', group: 'Forming a group' };
 let rSel = { areas: [], tags: [] }, posts = [], me = null, backend = null;
-function drawRChips() { $('rAreas').innerHTML = chipHTML(AREAS.map(a => [a, a]), v => rSel.areas.includes(v), 'ra'); $('rTags').innerHTML = chipHTML(RTAGS.map(a => [a, a]), v => rSel.tags.includes(v), 'rt'); }
+function drawRChips() { $('rAreas').innerHTML = chipHTML(campus.areas.map(a => [a, a]), v => rSel.areas.includes(v), 'ra'); $('rTags').innerHTML = chipHTML(RTAGS.map(a => [a, a]), v => rSel.tags.includes(v), 'rt'); }
 function score(o) {
   const my = { budget: +$('rBudget').value || 0, move: $('rMove').value, areas: rSel.areas, tags: rSel.tags }; let s = 0;
   s += Math.max(0, 30 - Math.abs((+o.budget || 0) - my.budget) / 10);
@@ -672,7 +701,9 @@ function fillForm(p) {
   $('rKind').value = p.kind || 'need'; $('rAbout').value = p.about || ''; $('rContact').value = p.contact || ''; rSel = { areas: p.areas || [], tags: p.tags || [] };
   drawRChips(); syncMenus(); $('rDel').hidden = false; $('rmFormTitle').textContent = 'Your post (saved)';
 }
-const allowed = email => (campus.emailDomains || []).some(d => email.toLowerCase().endsWith('@' + d));
+// The campus an email address belongs to. The database applies the same rule to every read and write.
+const homeOf = email => CAMPUSES.find(c => c.emailDomains.includes(email.toLowerCase().split('@').pop()));
+const boardLink = c => !c.board ? 'That board is not open yet.' : `<a href="${esc(link('#roommates', c.id))}">Go to the ${esc(c.short)} board</a>`;
 const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
 // Bot check (Cloudflare Turnstile). Supabase refuses to send a code without a fresh token once CAPTCHA is on there.
 // A token works once, so the widget is reset after every try.
@@ -694,18 +725,20 @@ function supabaseBackend(cfg) {
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
   const load = async () => { const { data, error } = await sb.from('roommate_posts').select('*').eq('campus', campus.id).order('updated_at', { ascending: false }).limit(500);
     if (error) { $('rmStatus').textContent = 'Could not load posts: ' + error.message; return; } posts = data || []; const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); };
-  const onSession = async session => { const u = session?.user || null, ok = u && allowed(u.email || '');
-    $('signedOut').hidden = !!ok; $('signedIn').hidden = !ok; $('rmArea').hidden = !ok; me = ok ? u.id : null;
-    if (u && !ok) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
-    if (ok) { $('whoami').textContent = u.email; $('rmStatus').textContent = statusReady; load(); } };
+  const onSession = async session => { const u = session?.user || null, home = u && homeOf(u.email || ''), ok = home?.id === campus.id;
+    $('signedOut').hidden = !!home; $('signedIn').hidden = !home; $('rmArea').hidden = !ok; me = ok ? u.id : null;
+    if (u && !home) { $('authMsg').textContent = 'That account is not a university email. Sign in with your @' + campus.emailDomains[0] + ' address.'; await sb.auth.signOut(); return; }
+    if (!u) return; $('whoami').textContent = u.email;
+    if (ok) { $('rmStatus').textContent = statusReady; load(); }
+    else $('rmStatus').innerHTML = `You are signed in as a ${esc(home.short)} student. Each board is only for students of that campus. ${boardLink(home)}`; };
   // The emailed link returns here with ?signin=1. Read any error, then tidy the address and show the board.
   const back = new URLSearchParams(location.search).has('signin'), fail = new URLSearchParams(location.hash.slice(1)).get('error_description');
-  sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', location.pathname + '#roommates'); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
+  sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', link('#roommates')); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
   sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
   return {
     async signIn(email) {
       let captchaToken; if (cfg.turnstileKey) { captchaToken = await botToken(); if (!captchaToken) return 'the bot check did not finish. Turn off any ad blocker for this site, refresh and try again'; }
-      const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + location.pathname + '?signin=1' } });
+      const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + link('') + '&signin=1' } });
       if (captchaToken) resetBot(); return error?.message;
     },
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
@@ -717,17 +750,20 @@ function supabaseBackend(cfg) {
 // Claude artifact database backend (preview only; no email check there)
 async function artifactBackend() {
   const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) throw new Error('unavailable');
-  me = await user.id();
+  me = await user.id(); let all = [];
   $('authBox').hidden = true; $('rmArea').hidden = false;
   $('rmStatus').textContent = 'Preview: anyone who can open this page can post here. The live site requires a verified @' + campus.emailDomains[0] + ' email.';
   $('rPrivacy').textContent = 'Anyone who can open this preview can read your post. Share a school email or social handle rather than a phone number.';
-  db.collection('roommates').onSnapshot(snap => { posts = snap.docs.map(x => ({ user_id: x.id, ...x.data() })); const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); },
+  db.collection('roommates').onSnapshot(snap => { all = snap.docs.map(x => ({ user_id: x.id, ...x.data() })); show(); },
     () => { $('rmStatus').textContent = 'The roommate board could not load here.'; });
-  return { async save(p) { try { await db.doc('roommates/' + me).set(p); } catch (e) { return 'you may need edit access to this page'; } },
+  function show() { posts = all.filter(p => (p.campus || 'uiuc') === campus.id); const mine = posts.find(p => p.user_id === me); if (mine) fillForm(mine); drawPosts(); }
+  return { refresh: show, async save(p) { try { await db.doc('roommates/' + me).set({ ...p, campus: campus.id }); } catch (e) { return 'you may need edit access to this page'; } },
            async remove() { try { await db.doc('roommates/' + me).delete(); } catch (e) { return 'try again'; } } };
 }
 async function initRoommates() {
-  drawRChips(); drawPosts();
+  $('authEmail').placeholder = campus.emailHint; rSel.areas = rSel.areas.filter(a => campus.areas.includes(a)); drawRChips(); drawPosts();
+  if (!inline && !campus.board) { $('authBox').hidden = true; $('rmStatus').textContent = `The ${campus.short} roommate board is not open yet. Apartment search already works.`; return; }
+  if (backend) return backend.refresh?.();
   const cfg = window.QUADSIDE_CONFIG || {};
   if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); if ($('v-roommates').classList.contains('on')) loadBotCheck(cfg.turnstileKey); return; }
   $('authBox').hidden = true;
@@ -736,7 +772,8 @@ async function initRoommates() {
 }
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
-  if (!allowed(email)) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
+  const home = homeOf(email); if (home && home.id !== campus.id) { $('authMsg').innerHTML = `That is a ${esc(home.short)} address, and this is the ${esc(campus.short)} board. ${boardLink(home)}`; return; }
+  if (!home) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
   $('authMsg').textContent = 'Sending…'; const err = await backend.signIn(email);
   $('authMsg').textContent = err ? 'Could not send the code: ' + err : 'Check ' + email + ' for your code, then type it here. It may take a minute, so check spam too.';
   $('codeForm').hidden = !!err; if (!err) $('authCode').focus();
@@ -761,12 +798,12 @@ $('rDel').addEventListener('click', async () => {
 });
 
 /* ---------- Routing ---------- */
-const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about'];
+const VIEWS = ['home', 'apartments', 'compare', 'deals', 'roommates', 'about', 'terms', 'privacy', 'removal'];
 const safeDecode = s => { try { return decodeURIComponent(s); } catch { return null; } };   // a mangled link opens the list
 function route() {
   const [h, arg] = location.hash.slice(1).split('/'), v = VIEWS.includes(h) ? h : 'home', id = arg ? safeDecode(arg) : null;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
-  document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
+  document.querySelector('.page').hidden = v === 'apartments' || v === 'home'; $('foot').hidden = v === 'apartments';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare(); if (v === 'roommates' && backend && !inline) loadBotCheck((window.QUADSIDE_CONFIG || {}).turnstileKey);
   if (v === 'apartments') { if (id && id !== selected) openDetail(id); else if (!id && selected) closeDetail(); requestAnimationFrame(drawMap); } else scrollTo(0, 0);
@@ -788,14 +825,26 @@ async function loadCampus(id) {
   P = L.filter(p => miles(campus.center, p) <= (campus.radiusMiles || 5)).map(p => ({ ...p, deals: D.filter(x => x.listing === p.id) }));
   for (const p of P) { p.quadWalk = Math.round(miles(campus.center, p) * 25); p.bus = busFor(p); }
   measure(); showFrom();
-  $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
+  $('srcRows').innerHTML = Object.entries(SRC).map(([k, s]) => [k, s, P.filter(p => p.source === k).length]).filter(r => r[2]).map(([k, s, n]) => `<tr><td>${s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a>` : esc(s.name)}</td><td style="white-space:nowrap">${ymd(s.seen).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${n}</td></tr>`).join('');
+  $('heroLede').textContent = `Apartments within five miles of ${campus.short}, priced by floor plan.`;
+  $('msvg').setAttribute('aria-label', `Map of listings around ${centerName()}`);
+  const put = { campus: campus.name, short: campus.short, center: centerName(), n: P.length, coverage: campus.coverage || '', all: CAMPUSES.map(c => c.name).join(', ').replace(/, ([^,]*)$/, ' and $1') };
+  document.querySelectorAll('[data-put]').forEach(e => { e.textContent = put[e.dataset.put]; });
   F = Object.assign({}, DEF, store.get('filters', {})); F.dist = Math.min(5, F.dist); F.hoods = F.hoods.filter(h => campus.neighborhoods.includes(h)); $('q').value = $('q2').value = F.q;
   setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates(); route();
 }
 getJSON('data/campuses.json').then(list => {
-  $('campus').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city || c.name)}</option>`).join('') + '<option disabled>More campuses soon</option>';
-  const pick = id => { campus = list.find(c => c.id === id) || list[0]; $('campus').value = campus.id; store.set('campus', campus.id); return loadCampus(campus.id); };
-  $('campus').addEventListener('change', e => pick(e.target.value));
-  return pick(store.get('campus', list[0].id));
+  CAMPUSES = list; const opts = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city)}</option>`).join('');
+  $('campus').innerHTML = $('hCampus').innerHTML = opts;
+  // An address with ?c= wins. Links shared before there were other campuses name a listing without it and mean the first one.
+  const asked = new URLSearchParams(location.search).get('c'), old = !asked && /^#apartments\/./.test(location.hash);
+  const pick = id => { campus = list.find(c => c.id === id) || list[0]; store.set('campus', campus.id); $('campus').value = $('hCampus').value = campus.id;
+    if (selected) { selected = null; $('detail').hidden = true; } if (!inline && (asked || campus !== list[0])) { const q = new URLSearchParams(location.search); q.set('c', campus.id); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
+    return loadCampus(campus.id); };
+  // Switching reloads the live site so the sign-in state and board start clean; the one-page preview switches in place.
+  const change = e => { const id = e.target.value; if (id === campus.id) return; const hash = location.hash.startsWith('#apartments') ? '#apartments' : location.hash || '#home'; store.set('campus', id);
+    if (inline) { if (location.hash !== hash) location.hash = hash; pick(id); } else location.href = link(hash, id); };
+  $('campus').addEventListener('change', change); $('hCampus').addEventListener('change', change);
+  return pick(asked || (old ? list[0].id : store.get('campus', list[0].id)));
 }).catch(err => { $('count').textContent = 'Could not load listings. Refresh to try again.'; console.error(err); });
 })();

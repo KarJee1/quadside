@@ -1,14 +1,29 @@
 -- Quadmere roommate board and listing reports. Run once in the Supabase SQL editor.
--- Only signed-in users whose verified email is on a campus domain can read or write posts.
+-- Only signed-in users whose verified email is on a campus domain can read or write posts, on that campus's board.
 
-create or replace function public.is_student()
-returns boolean language sql stable set search_path = '' as $$
-  select coalesce(lower(auth.jwt() ->> 'email') like '%@illinois.edu', false)
-     and not coalesce(auth.jwt() -> 'amr' @> '[{"method":"password"}]'::jsonb, false)
+-- Which campus an email address belongs to. The domain is whatever follows the last @ and must match exactly,
+-- so look-alikes such as you@evil-ucf.edu or you@ufl.edu.example.com are refused.
+-- Adding a campus: add its domains here and to emailDomains in data/campuses.json.
+create or replace function public.campus_of(email text)
+returns text language sql immutable set search_path = '' as $$
+  select case substring(lower(email) from '@([^@]+)$')
+    when 'illinois.edu'     then 'uiuc'
+    when 'ufl.edu'          then 'uf'
+    when 'ucf.edu'          then 'ucf'
+    when 'fsu.edu'          then 'fsu'
+    when 'umd.edu'          then 'umd'
+    when 'terpmail.umd.edu' then 'umd'
+  end
 $$;
--- Password sessions are refused on purpose. The site only signs in with emailed codes, but the auth API also
--- accepts passwords, so someone could pre-register a student's address with a password of their own.
--- Adding a campus: extend the check above, e.g. "... or lower(auth.jwt()->>'email') like '%@purdue.edu'".
+
+-- The signed-in student's campus, or null. Password sessions are refused on purpose. The site only signs in with
+-- emailed codes, but the auth API also accepts passwords, so someone could pre-register a student's address with
+-- a password of their own.
+create or replace function public.my_campus()
+returns text language sql stable set search_path = '' as $$
+  select case when not coalesce(auth.jwt() -> 'amr' @> '[{"method":"password"}]'::jsonb, false)
+    then public.campus_of(auth.jwt() ->> 'email') end
+$$;
 
 create table if not exists public.roommate_posts (
   user_id    uuid primary key references auth.users(id) on delete cascade,
@@ -29,21 +44,24 @@ alter table public.roommate_posts enable row level security;
 revoke all on public.roommate_posts from anon, authenticated;
 grant select, insert, update, delete on public.roommate_posts to authenticated;
 
+-- Students read and write only their own campus's board.
 drop policy if exists "students read posts" on public.roommate_posts;
 create policy "students read posts" on public.roommate_posts
-  for select to authenticated using ((select public.is_student()));
+  for select to authenticated using (campus = (select public.my_campus()));
 
 drop policy if exists "students write own post" on public.roommate_posts;
 create policy "students write own post" on public.roommate_posts
-  for insert to authenticated with check ((select public.is_student()) and user_id = (select auth.uid()));
+  for insert to authenticated with check (campus = (select public.my_campus()) and user_id = (select auth.uid()));
 
 drop policy if exists "students update own post" on public.roommate_posts;
 create policy "students update own post" on public.roommate_posts
-  for update to authenticated using (user_id = (select auth.uid())) with check ((select public.is_student()) and user_id = (select auth.uid()));
+  for update to authenticated using (user_id = (select auth.uid())) with check (campus = (select public.my_campus()) and user_id = (select auth.uid()));
 
 drop policy if exists "students delete own post" on public.roommate_posts;
 create policy "students delete own post" on public.roommate_posts
-  for delete to authenticated using ((select public.is_student()) and user_id = (select auth.uid()));
+  for delete to authenticated using (campus = (select public.my_campus()) and user_id = (select auth.uid()));
+
+drop function if exists public.is_student();
 
 create or replace function public.stamp_post() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at := now(); return new; end $$;
@@ -56,13 +74,14 @@ create trigger stamp_post before insert or update on public.roommate_posts for e
 create or replace function public.hook_require_student_email(event jsonb)
 returns jsonb language plpgsql set search_path = '' as $$
 begin
-  if lower(event->'user'->>'email') like '%@illinois.edu' then
+  if public.campus_of(event->'user'->>'email') is not null then
     return '{}'::jsonb;
   end if;
   return jsonb_build_object('error', jsonb_build_object('http_code', 403,
     'message', 'Please sign up with your university email address.'));
 end $$;
 grant execute on function public.hook_require_student_email to supabase_auth_admin;
+grant execute on function public.campus_of to supabase_auth_admin;
 revoke execute on function public.hook_require_student_email from authenticated, anon, public;
 
 -- "Report wrong info" notes. Anyone may send one without an account; nobody can read them through the
