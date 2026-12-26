@@ -414,5 +414,27 @@
     "from": 400
    }
   }
+ },
+ "auburn": {
+  "places": 275,
+  "from": 400,
+  "rent": {
+   "br1": {
+    "middle": 975,
+    "from": 600
+   },
+   "br2": {
+    "middle": 731,
+    "from": 488
+   },
+   "br3": {
+    "middle": 571,
+    "from": 400
+   },
+   "br4plus": {
+    "middle": 638,
+    "from": 400
+   }
+  }
  }
 }

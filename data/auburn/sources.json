@@ -1,0 +1,42 @@
+{
+ "AR": {
+  "name": "Auburn Realty, current listings",
+  "url": "https://auburnrealtyllc.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "FR": {
+  "name": "First Realty, current listings",
+  "url": "https://firstrealtypropmgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "WM": {
+  "name": "Wade Management, current listings",
+  "url": "https://wademanagementcompany.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MR": {
+  "name": "Magnolia Realty, current listings",
+  "url": "https://magnoliarealty.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RR": {
+  "name": "R&R Rentals, current listings",
+  "url": "https://rrrentals.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "TS": {
+  "name": "360 Management, current listings",
+  "url": "https://threesixtymgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "GV": {
+  "name": "The Grove at Auburn, rates and floor plans",
+  "url": "https://groveatauburn.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ },
+ "MG": {
+  "name": "The Magnolia at Auburn, rates and floor plans",
+  "url": "https://magnolia-auburn.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ }
+}

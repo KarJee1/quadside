@@ -1,0 +1,330 @@
+[
+ {
+  "name": "Haley Center",
+  "lat": 32.6034,
+  "lng": -85.48681
+ },
+ {
+  "name": "Melton Student Center",
+  "lat": 32.60235,
+  "lng": -85.4869
+ },
+ {
+  "name": "Ralph Brown Draughon Library and Mell Classroom Building",
+  "lat": 32.60305,
+  "lng": -85.48285,
+  "aka": "RBD Library, Mell Classroom"
+ },
+ {
+  "name": "Samford Hall",
+  "lat": 32.60471,
+  "lng": -85.4828
+ },
+ {
+  "name": "Langdon Hall",
+  "lat": 32.60539,
+  "lng": -85.48283
+ },
+ {
+  "name": "Hargis Hall",
+  "lat": 32.60583,
+  "lng": -85.48247
+ },
+ {
+  "name": "Mary Martin Hall",
+  "lat": 32.60372,
+  "lng": -85.48343
+ },
+ {
+  "name": "Academic Classroom and Laboratory Complex",
+  "lat": 32.59985,
+  "lng": -85.48679,
+  "aka": "ACLC"
+ },
+ {
+  "name": "Lowder Business Building",
+  "lat": 32.60587,
+  "lng": -85.489,
+  "aka": "Harbert College of Business"
+ },
+ {
+  "name": "Horton-Hargrave Business Building",
+  "lat": 32.60585,
+  "lng": -85.49,
+  "aka": "Harbert College of Business"
+ },
+ {
+  "name": "College of Education",
+  "lat": 32.59759,
+  "lng": -85.4871
+ },
+ {
+  "name": "Shelby Center for Engineering Technology",
+  "lat": 32.60603,
+  "lng": -85.48748,
+  "aka": "Samuel Ginn College of Engineering"
+ },
+ {
+  "name": "Brown-Kopel Engineering Student Achievement Center",
+  "lat": 32.60537,
+  "lng": -85.48554,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Broun Hall",
+  "lat": 32.60487,
+  "lng": -85.48669,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Ramsay Hall",
+  "lat": 32.60622,
+  "lng": -85.4844,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Wilmore Laboratories",
+  "lat": 32.60567,
+  "lng": -85.48439,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Harbert Center",
+  "lat": 32.60625,
+  "lng": -85.48333,
+  "aka": "Civil engineering"
+ },
+ {
+  "name": "Davis Aerospace Engineering Hall",
+  "lat": 32.60579,
+  "lng": -85.48307,
+  "aka": "Aerospace engineering"
+ },
+ {
+  "name": "Gavin Engineering Research Laboratory",
+  "lat": 32.60622,
+  "lng": -85.48554,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Ross Hall",
+  "lat": 32.6051,
+  "lng": -85.48386
+ },
+ {
+  "name": "Parker Hall",
+  "lat": 32.60052,
+  "lng": -85.48639,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 32.59962,
+  "lng": -85.48519
+ },
+ {
+  "name": "Sciences Center Classrooms",
+  "lat": 32.60027,
+  "lng": -85.48565
+ },
+ {
+  "name": "Sciences Center Laboratory",
+  "lat": 32.60074,
+  "lng": -85.48503
+ },
+ {
+  "name": "Rouse Life Sciences Building",
+  "lat": 32.59913,
+  "lng": -85.48247,
+  "aka": "Biology"
+ },
+ {
+  "name": "Funchess Hall",
+  "lat": 32.59986,
+  "lng": -85.48237
+ },
+ {
+  "name": "Comer Hall",
+  "lat": 32.60033,
+  "lng": -85.48268,
+  "aka": "College of Agriculture"
+ },
+ {
+  "name": "Upchurch Hall",
+  "lat": 32.59956,
+  "lng": -85.48322
+ },
+ {
+  "name": "Swingle Hall",
+  "lat": 32.59861,
+  "lng": -85.48432,
+  "aka": "Fisheries"
+ },
+ {
+  "name": "Poultry Science Building",
+  "lat": 32.59538,
+  "lng": -85.4849
+ },
+ {
+  "name": "Forestry and Wildlife Sciences Building",
+  "lat": 32.59493,
+  "lng": -85.48799
+ },
+ {
+  "name": "Dudley Hall (JCU)",
+  "lat": 32.59895,
+  "lng": -85.4859,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Miller Gorrie Center",
+  "lat": 32.59841,
+  "lng": -85.485,
+  "aka": "Building science"
+ },
+ {
+  "name": "Goodwin Hall",
+  "lat": 32.59848,
+  "lng": -85.48596,
+  "aka": "Music"
+ },
+ {
+  "name": "Telfair Peet Theatre",
+  "lat": 32.59844,
+  "lng": -85.48703,
+  "aka": "Theatre"
+ },
+ {
+  "name": "Biggin Hall",
+  "lat": 32.60618,
+  "lng": -85.48259,
+  "aka": "Art"
+ },
+ {
+  "name": "Smith Hall",
+  "lat": 32.59865,
+  "lng": -85.48337
+ },
+ {
+  "name": "Thach Hall",
+  "lat": 32.60433,
+  "lng": -85.48685
+ },
+ {
+  "name": "Tichenor Hall",
+  "lat": 32.60437,
+  "lng": -85.48569
+ },
+ {
+  "name": "Petrie Hall",
+  "lat": 32.60364,
+  "lng": -85.48806
+ },
+ {
+  "name": "Cary Hall",
+  "lat": 32.60459,
+  "lng": -85.48977
+ },
+ {
+  "name": "Miller Hall",
+  "lat": 32.60445,
+  "lng": -85.48884
+ },
+ {
+  "name": "Dawson Building",
+  "lat": 32.60361,
+  "lng": -85.4901
+ },
+ {
+  "name": "Ingram Hall",
+  "lat": 32.60536,
+  "lng": -85.48143
+ },
+ {
+  "name": "Nursing Building",
+  "lat": 32.59192,
+  "lng": -85.49086,
+  "aka": "College of Nursing"
+ },
+ {
+  "name": "Kinesiology",
+  "lat": 32.60115,
+  "lng": -85.49473,
+  "aka": "School of Kinesiology"
+ },
+ {
+  "name": "W.W. Walker Building",
+  "lat": 32.6045,
+  "lng": -85.488,
+  "aka": "Harrison College of Pharmacy"
+ },
+ {
+  "name": "Tony and Libba Rane Culinary Science Center",
+  "lat": 32.60381,
+  "lng": -85.4811
+ },
+ {
+  "name": "Jay and Susie Gogue Performing Arts Center",
+  "lat": 32.58815,
+  "lng": -85.48728
+ },
+ {
+  "name": "Julie Collins Smith Museum of Fine Art",
+  "lat": 32.58773,
+  "lng": -85.48375
+ },
+ {
+  "name": "Recreation and Wellness Center",
+  "lat": 32.60109,
+  "lng": -85.49258,
+  "aka": "Gym"
+ },
+ {
+  "name": "Neville Arena",
+  "lat": 32.60269,
+  "lng": -85.49252,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Jordan-Hare",
+  "lat": 32.60222,
+  "lng": -85.4891,
+  "aka": "Jordan-Hare Stadium, football"
+ },
+ {
+  "name": "Plainsman Park",
+  "lat": 32.59998,
+  "lng": -85.48999,
+  "aka": "Baseball"
+ },
+ {
+  "name": "Auburn University Medical Clinic",
+  "lat": 32.59313,
+  "lng": -85.488,
+  "aka": "Student health"
+ },
+ {
+  "name": "The Edge at Central Dining",
+  "lat": 32.60028,
+  "lng": -85.48749,
+  "aka": "Dining"
+ },
+ {
+  "name": "Terrell Dining Hall",
+  "lat": 32.59667,
+  "lng": -85.48592,
+  "aka": "Dining"
+ },
+ {
+  "name": "Edward Via College of Osteopathic Medicine (VCOM)",
+  "lat": 32.58942,
+  "lng": -85.49118,
+  "aka": "VCOM"
+ },
+ {
+  "name": "Village Community Room Building",
+  "lat": 32.60467,
+  "lng": -85.49353,
+  "aka": "The Village"
+ }
+]
