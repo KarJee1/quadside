@@ -1,0 +1,224 @@
+[
+ {
+  "name": "Bell Tower",
+  "lat": 39.98137,
+  "lng": -75.15437
+ },
+ {
+  "name": "Charles Library",
+  "lat": 39.98217,
+  "lng": -75.15535,
+  "aka": "Main library"
+ },
+ {
+  "name": "Howard Gittis Student Center",
+  "lat": 39.97938,
+  "lng": -75.155,
+  "aka": "Student union"
+ },
+ {
+  "name": "TECH Center",
+  "lat": 39.98012,
+  "lng": -75.15315
+ },
+ {
+  "name": "Paley Hall",
+  "lat": 39.98093,
+  "lng": -75.15437
+ },
+ {
+  "name": "Fox School of Business",
+  "lat": 39.98029,
+  "lng": -75.15581,
+  "aka": "Business"
+ },
+ {
+  "name": "Speakman Hall",
+  "lat": 39.98074,
+  "lng": -75.15571
+ },
+ {
+  "name": "Anderson Hall",
+  "lat": 39.98082,
+  "lng": -75.15269
+ },
+ {
+  "name": "Gladfelter Hall",
+  "lat": 39.98134,
+  "lng": -75.15258
+ },
+ {
+  "name": "Tuttleman Learning Center",
+  "lat": 39.98041,
+  "lng": -75.15472
+ },
+ {
+  "name": "Annenberg Hall",
+  "lat": 39.98395,
+  "lng": -75.15497
+ },
+ {
+  "name": "Klein Law Building",
+  "lat": 39.97987,
+  "lng": -75.15694,
+  "aka": "Law"
+ },
+ {
+  "name": "Barrack Hall",
+  "lat": 39.98115,
+  "lng": -75.15685
+ },
+ {
+  "name": "Shusterman Hall",
+  "lat": 39.98106,
+  "lng": -75.15637
+ },
+ {
+  "name": "Sullivan Hall",
+  "lat": 39.98131,
+  "lng": -75.15631
+ },
+ {
+  "name": "Conwell Hall",
+  "lat": 39.98033,
+  "lng": -75.15701
+ },
+ {
+  "name": "Carnell Hall",
+  "lat": 39.98052,
+  "lng": -75.15692
+ },
+ {
+  "name": "Wachman Hall",
+  "lat": 39.98086,
+  "lng": -75.15696
+ },
+ {
+  "name": "Beury Hall",
+  "lat": 39.98244,
+  "lng": -75.15435
+ },
+ {
+  "name": "Biology-Life Sciences Building",
+  "lat": 39.98194,
+  "lng": -75.15368
+ },
+ {
+  "name": "Science, Education and Research Center",
+  "lat": 39.98178,
+  "lng": -75.15304
+ },
+ {
+  "name": "Engineering Building",
+  "lat": 39.98238,
+  "lng": -75.15278,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Architecture Building",
+  "lat": 39.9836,
+  "lng": -75.15419,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Tyler School of Art",
+  "lat": 39.98355,
+  "lng": -75.15351,
+  "aka": "Art"
+ },
+ {
+  "name": "Presser Hall",
+  "lat": 39.98322,
+  "lng": -75.15428,
+  "aka": "Music"
+ },
+ {
+  "name": "Ritter Hall",
+  "lat": 39.97941,
+  "lng": -75.15598,
+  "aka": "Education"
+ },
+ {
+  "name": "Weiss Hall",
+  "lat": 39.97862,
+  "lng": -75.15526
+ },
+ {
+  "name": "Rock Hall",
+  "lat": 39.97924,
+  "lng": -75.15724
+ },
+ {
+  "name": "Mitten Hall",
+  "lat": 39.98205,
+  "lng": -75.15664
+ },
+ {
+  "name": "Temple Performing Arts Center",
+  "lat": 39.98144,
+  "lng": -75.15681
+ },
+ {
+  "name": "Tomlinson Theater",
+  "lat": 39.9835,
+  "lng": -75.15508
+ },
+ {
+  "name": "Pearson McGonigle Hall",
+  "lat": 39.98082,
+  "lng": -75.15834
+ },
+ {
+  "name": "Liacouras Center",
+  "lat": 39.97986,
+  "lng": -75.15858,
+  "aka": "Basketball"
+ },
+ {
+  "name": "IBC Student Recreation Center",
+  "lat": 39.97914,
+  "lng": -75.15901,
+  "aka": "Rec center"
+ },
+ {
+  "name": "STAR Complex",
+  "lat": 39.98109,
+  "lng": -75.15969,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Morgan Hall North",
+  "lat": 39.97815,
+  "lng": -75.15757
+ },
+ {
+  "name": "Morgan Hall South",
+  "lat": 39.97761,
+  "lng": -75.15726
+ },
+ {
+  "name": "1300 Residence Hall",
+  "lat": 39.97771,
+  "lng": -75.15641
+ },
+ {
+  "name": "1940 Residence Hall",
+  "lat": 39.98283,
+  "lng": -75.15625
+ },
+ {
+  "name": "Johnson & Hardwick Residence Hall",
+  "lat": 39.98405,
+  "lng": -75.15587
+ },
+ {
+  "name": "White Hall Residence Hall",
+  "lat": 39.9856,
+  "lng": -75.15691
+ },
+ {
+  "name": "Temple Towers Residence Hall",
+  "lat": 39.97798,
+  "lng": -75.15499
+ }
+]

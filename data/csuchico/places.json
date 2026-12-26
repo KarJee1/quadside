@@ -1,0 +1,192 @@
+[
+ {
+  "name": "Meriam Library",
+  "lat": 39.72813,
+  "lng": -121.84623,
+  "aka": "Main library"
+ },
+ {
+  "name": "Bell Memorial Union",
+  "lat": 39.7279,
+  "lng": -121.84503,
+  "aka": "Student union"
+ },
+ {
+  "name": "Kendall Hall",
+  "lat": 39.72966,
+  "lng": -121.84487,
+  "aka": "Administration"
+ },
+ {
+  "name": "Student Services Center",
+  "lat": 39.72723,
+  "lng": -121.84576
+ },
+ {
+  "name": "Wildcat Recreation Center",
+  "lat": 39.72586,
+  "lng": -121.848,
+  "aka": "Rec center"
+ },
+ {
+  "name": "WellCat Health Center",
+  "lat": 39.73078,
+  "lng": -121.85034,
+  "aka": "Student health"
+ },
+ {
+  "name": "Glenn Hall",
+  "lat": 39.72914,
+  "lng": -121.84637,
+  "aka": "Business"
+ },
+ {
+  "name": "Butte Hall",
+  "lat": 39.73006,
+  "lng": -121.84732
+ },
+ {
+  "name": "Behavioral and Social Science Building",
+  "lat": 39.73103,
+  "lng": -121.84341
+ },
+ {
+  "name": "Holt Hall",
+  "lat": 39.73105,
+  "lng": -121.84535,
+  "aka": "Science"
+ },
+ {
+  "name": "Science Building",
+  "lat": 39.72844,
+  "lng": -121.84737,
+  "aka": "Science"
+ },
+ {
+  "name": "O'Connell Technology Center",
+  "lat": 39.72769,
+  "lng": -121.84764,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Langdon Hall",
+  "lat": 39.72726,
+  "lng": -121.84766,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Arts & Humanities Building",
+  "lat": 39.72912,
+  "lng": -121.84319
+ },
+ {
+  "name": "Ayres Hall",
+  "lat": 39.73033,
+  "lng": -121.84352
+ },
+ {
+  "name": "Laxson Auditorium",
+  "lat": 39.72993,
+  "lng": -121.84365
+ },
+ {
+  "name": "Performing Arts Center",
+  "lat": 39.72856,
+  "lng": -121.84399
+ },
+ {
+  "name": "Plumas Hall",
+  "lat": 39.72956,
+  "lng": -121.84833
+ },
+ {
+  "name": "Tehama Hall",
+  "lat": 39.73001,
+  "lng": -121.84849
+ },
+ {
+  "name": "Modoc Hall",
+  "lat": 39.73223,
+  "lng": -121.84473
+ },
+ {
+  "name": "Trinity Hall",
+  "lat": 39.72895,
+  "lng": -121.84546
+ },
+ {
+  "name": "Colusa Hall",
+  "lat": 39.72962,
+  "lng": -121.8457
+ },
+ {
+  "name": "Sierra Hall",
+  "lat": 39.72744,
+  "lng": -121.84322
+ },
+ {
+  "name": "Hamilton Building",
+  "lat": 39.7331,
+  "lng": -121.84467
+ },
+ {
+  "name": "Center for Regional and Continuing Education",
+  "lat": 39.72978,
+  "lng": -121.84603
+ },
+ {
+  "name": "Yolo Hall",
+  "lat": 39.72884,
+  "lng": -121.85007
+ },
+ {
+  "name": "Acker Gym",
+  "lat": 39.73009,
+  "lng": -121.84991
+ },
+ {
+  "name": "Shurmer Gym",
+  "lat": 39.72899,
+  "lng": -121.84912
+ },
+ {
+  "name": "Physical Education Building",
+  "lat": 39.72945,
+  "lng": -121.84947
+ },
+ {
+  "name": "Whitney Hall",
+  "lat": 39.73056,
+  "lng": -121.84912
+ },
+ {
+  "name": "Lassen Hall",
+  "lat": 39.73058,
+  "lng": -121.84747
+ },
+ {
+  "name": "Shasta Hall",
+  "lat": 39.7312,
+  "lng": -121.84783
+ },
+ {
+  "name": "Esken Hall",
+  "lat": 39.73181,
+  "lng": -121.85261
+ },
+ {
+  "name": "Mechoopda Hall",
+  "lat": 39.73234,
+  "lng": -121.85289
+ },
+ {
+  "name": "Gateway Science Museum",
+  "lat": 39.73365,
+  "lng": -121.84373
+ },
+ {
+  "name": "Warrens Reception Center",
+  "lat": 39.73092,
+  "lng": -121.84629
+ }
+]

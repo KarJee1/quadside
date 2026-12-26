@@ -894,5 +894,57 @@
     "from": 660
    }
   }
+ },
+ "csuchico": {
+  "places": 65,
+  "from": 423,
+  "rent": {
+   "studio": {
+    "middle": 1025,
+    "from": 850
+   },
+   "br1": {
+    "middle": 1200,
+    "from": 1075
+   },
+   "br2": {
+    "middle": 698,
+    "from": 598
+   },
+   "br3": {
+    "middle": 600,
+    "from": 442
+   },
+   "br4plus": {
+    "middle": 550,
+    "from": 423
+   }
+  }
+ },
+ "temple": {
+  "places": 28,
+  "from": 400,
+  "rent": {
+   "studio": {
+    "middle": 988,
+    "from": 850
+   },
+   "br1": {
+    "middle": 1000,
+    "from": 900
+   },
+   "br2": {
+    "middle": 600,
+    "from": 550
+   },
+   "br3": {
+    "middle": 550,
+    "from": 400
+   },
+   "br4plus": {
+    "middle": 488,
+    "from": 400
+   }
+  }
  }
 }
