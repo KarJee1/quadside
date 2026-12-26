@@ -754,5 +754,27 @@
     "from": 370
    }
   }
+ },
+ "wvu": {
+  "places": 44,
+  "from": 333,
+  "rent": {
+   "br1": {
+    "middle": 800,
+    "from": 625
+   },
+   "br2": {
+    "middle": 550,
+    "from": 400
+   },
+   "br3": {
+    "middle": 533,
+    "from": 333
+   },
+   "br4plus": {
+    "middle": 490,
+    "from": 375
+   }
+  }
  }
 }

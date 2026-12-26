@@ -1,0 +1,228 @@
+[
+ {
+  "name": "Woodburn Hall",
+  "lat": 39.63601,
+  "lng": -79.95534
+ },
+ {
+  "name": "Mountainlair",
+  "lat": 39.63478,
+  "lng": -79.95363,
+  "aka": "Student union"
+ },
+ {
+  "name": "Wise Library",
+  "lat": 39.63317,
+  "lng": -79.95441,
+  "aka": "Downtown library"
+ },
+ {
+  "name": "Evansdale Library",
+  "lat": 39.64521,
+  "lng": -79.97128
+ },
+ {
+  "name": "Martin Hall",
+  "lat": 39.63562,
+  "lng": -79.95492
+ },
+ {
+  "name": "Chitwood Hall",
+  "lat": 39.63611,
+  "lng": -79.95468
+ },
+ {
+  "name": "Reynolds Hall",
+  "lat": 39.63486,
+  "lng": -79.95692,
+  "aka": "Business"
+ },
+ {
+  "name": "Armstrong Hall",
+  "lat": 39.63503,
+  "lng": -79.95572,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Hodges Hall",
+  "lat": 39.63425,
+  "lng": -79.95608
+ },
+ {
+  "name": "Clark Hall",
+  "lat": 39.63378,
+  "lng": -79.95438,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "White Hall",
+  "lat": 39.63294,
+  "lng": -79.95472,
+  "aka": "Physics"
+ },
+ {
+  "name": "Brooks Hall",
+  "lat": 39.63576,
+  "lng": -79.95622
+ },
+ {
+  "name": "Life Sciences Building",
+  "lat": 39.63707,
+  "lng": -79.95563
+ },
+ {
+  "name": "Eisland Hall",
+  "lat": 39.63365,
+  "lng": -79.95616
+ },
+ {
+  "name": "Colson Hall",
+  "lat": 39.63398,
+  "lng": -79.95534,
+  "aka": "English"
+ },
+ {
+  "name": "Oglebay Hall",
+  "lat": 39.63612,
+  "lng": -79.95377
+ },
+ {
+  "name": "Knapp Hall",
+  "lat": 39.63261,
+  "lng": -79.957
+ },
+ {
+  "name": "Stewart Hall",
+  "lat": 39.63435,
+  "lng": -79.95439,
+  "aka": "President's office"
+ },
+ {
+  "name": "Engineering Sciences Building",
+  "lat": 39.64592,
+  "lng": -79.97364,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Mineral Resources Building",
+  "lat": 39.64676,
+  "lng": -79.97391,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Advanced Engineering Research Building",
+  "lat": 39.64605,
+  "lng": -79.97111
+ },
+ {
+  "name": "Agricultural Sciences Building",
+  "lat": 39.64564,
+  "lng": -79.96906
+ },
+ {
+  "name": "Allen and Percival Halls",
+  "lat": 39.6461,
+  "lng": -79.96729
+ },
+ {
+  "name": "Canady Creative Arts Center",
+  "lat": 39.64822,
+  "lng": -79.97557,
+  "aka": "Music, art and theater"
+ },
+ {
+  "name": "WVU Art Museum",
+  "lat": 39.6493,
+  "lng": -79.9744
+ },
+ {
+  "name": "Evansdale Crossing",
+  "lat": 39.64757,
+  "lng": -79.97266
+ },
+ {
+  "name": "Health and Education Building",
+  "lat": 39.64934,
+  "lng": -79.96944
+ },
+ {
+  "name": "West Virginia University College of Law",
+  "lat": 39.64859,
+  "lng": -79.95857,
+  "aka": "Law"
+ },
+ {
+  "name": "Robert C. Byrd Health Sciences Center",
+  "lat": 39.65499,
+  "lng": -79.95816,
+  "aka": "Medicine"
+ },
+ {
+  "name": "West Virginia University Hospital",
+  "lat": 39.65343,
+  "lng": -79.95696
+ },
+ {
+  "name": "WVU Student Recreation Center",
+  "lat": 39.64818,
+  "lng": -79.97093,
+  "aka": "Rec center"
+ },
+ {
+  "name": "WVU Coliseum",
+  "lat": 39.64941,
+  "lng": -79.98144,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Erickson Alumni Center",
+  "lat": 39.65177,
+  "lng": -79.96344
+ },
+ {
+  "name": "Towers",
+  "lat": 39.64753,
+  "lng": -79.96944,
+  "aka": "Evansdale residence halls"
+ },
+ {
+  "name": "Dadisman Hall",
+  "lat": 39.63568,
+  "lng": -79.95239
+ },
+ {
+  "name": "Stalnaker Hall",
+  "lat": 39.63533,
+  "lng": -79.9527
+ },
+ {
+  "name": "Summit Hall",
+  "lat": 39.63876,
+  "lng": -79.95669
+ },
+ {
+  "name": "Honors Hall",
+  "lat": 39.63819,
+  "lng": -79.95652
+ },
+ {
+  "name": "Arnold Hall",
+  "lat": 39.6324,
+  "lng": -79.95064
+ },
+ {
+  "name": "Boreman North",
+  "lat": 39.63357,
+  "lng": -79.95234
+ },
+ {
+  "name": "Oakland Hall East",
+  "lat": 39.64998,
+  "lng": -79.96254
+ },
+ {
+  "name": "Mountaineer Station",
+  "lat": 39.65485,
+  "lng": -79.96092
+ }
+]
