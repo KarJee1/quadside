@@ -174,7 +174,7 @@ const tileWatch = new IntersectionObserver(es => { for (const e of es) if (e.isI
 function pictures(p) {
   const out = [];
   // Openly licensed photos, or ones the owner gave permission for. The credit and license links are required.
-  for (const f of p.photos || []) if (!inline) out.push({ src: f.url, alt: p.name, credit: `Photo: ${f.by}${f.year ? ', ' + f.year : ''}`, link: f.link, license: f.license });
+  for (const f of p.photos || []) if (!inline) out.push({ src: f.url, plan: f.plan, alt: f.plan ? `Floor plan of ${p.name}: ${f.plan}` : p.name, credit: `${f.plan ? f.plan + ' · Floor plan' : 'Photo'}: ${f.by}${f.year ? ', ' + f.year : ''}`, link: f.link, license: f.license });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
   else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
   else if (!p.noAerial && canTile()) out.push({ tiles: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block · USGS', pin: true });
@@ -185,7 +185,7 @@ function setPic(box, pic) { if (!box) return; box.querySelectorAll(':scope > :no
 function picHTML(p, i = 0) {
   const x = pictures(p)[i]; if (!x) return thumb(p);
   if (x.crop || x.tiles) return `<canvas data-${x.crop ? 'crop' : 'tiles'}="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
-  return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}${creditHTML(x)}`;
+  return `<img${x.plan ? ' class="plan"' : ''} src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}${creditHTML(x)}`;
 }
 const LICENSE = { 'CC BY-SA 4.0': 'by-sa/4.0', 'CC BY-SA 3.0': 'by-sa/3.0', 'CC BY 3.0': 'by/3.0' };
 const creditHTML = x => `<span class="credit"${x.street ? ' translate="no"' : ''}>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.credit)}</a>` : esc(x.credit)}${LICENSE[x.license] ? ` · <a href="https://creativecommons.org/licenses/${LICENSE[x.license]}/" target="_blank" rel="noopener">${esc(x.license)}</a>` : ''}</span>`;
@@ -233,7 +233,7 @@ async function lookAround(p) {
   } catch (e) {}   // the still picture stays
 }
 // Other pictures of the open listing, as a strip under the first one.
-const stripHTML = p => { const n = pictures(p).length; return n < 2 || !p.photos?.length || inline ? '' : `<div class="strip" role="group" aria-label="More pictures">${pictures(p).map((x, i) => `<button type="button" data-show="${i}" aria-label="Picture ${i + 1} of ${n}" aria-pressed="${!i}">${picHTML(p, i)}</button>`).join('')}</div>`; };
+const stripHTML = p => { const n = pictures(p).length; return n < 2 || !p.photos?.length || inline ? '' : `<div class="strip" role="group" aria-label="More pictures">${pictures(p).map((x, i) => `<button type="button" data-show="${i}" aria-label="Picture ${i + 1} of ${n}" aria-pressed="${!i}">${x.plan ? `<span class="planbtn">Plan<br>${esc(x.plan)}</span>` : picHTML(p, i)}</button>`).join('')}</div>`; };
 document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { setPic(t.parentElement, picHTML(p, +t.dataset.i + 1)); paintCrops(); } }, true);
 
 /* ---------- Filters (pills + popover) ---------- */
