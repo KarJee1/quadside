@@ -40,7 +40,7 @@ All listings live in `data/<campus>/`:
 | `deals.json` | Specials: listing id, text, kind (`price`, `free`, `fee`, `flag`), source, seen date |
 | `sources.json` | Where data came from, with the date it was checked |
 
-When you change a price, update its `seen` date too. Run `node scripts/validate-data.mjs` before pushing; CI runs it on every push.
+When you change a price, update its `seen` date too. Run `node scripts/validate-data.mjs` and `node scripts/stamp.mjs` before pushing; CI runs it on every push.
 
 Amenities a source does not mention are left out and treated as unknown, not as "no". `utilitiesIncluded` means water, heat or electricity is covered, not just trash and internet. Coordinates come from public address records in Overture Maps or the [US Census geocoder](https://geocoding.geo.census.gov/) and can be off by a building or two; `coordsApprox` marks the two it could not match.
 
@@ -63,7 +63,7 @@ Prices come only from landlords' own websites and leasing pages, never from apar
 3. Run `python3 scripts/build-map.py <id>` for `streets.json` (roads © OpenStreetMap contributors, via Overture Maps). Add `places.json` for campus buildings, and `transit.json` (`null` when there is no bus data).
 4. Add the email domains to `public.campus_of()` in `supabase/schema.sql` and in the database, then set `board` to true.
 
-After changing `index.html`, `assets/app.js`, `assets/style.css`, `config.js` or `data/campuses.json`, run `node scripts/stamp.mjs`. It copies `index.html` to each address (`uf/index.html` is `/uf`, `uf/deals.html` is `/uf/deals`) and gives returning visitors the new files at once. Never edit the copies.
+After changing `index.html`, `assets/app.js`, `assets/style.css`, `config.js`, `data/campuses.json` or any listing, run `node scripts/stamp.mjs`. It works out `data/summary.json`, the numbers on the home page. It copies `index.html` to each address (`uf/index.html` is `/uf`, `uf/deals.html` is `/uf/deals`) and gives returning visitors the new files at once. Never edit the copies.
 
 ## Known gaps
 

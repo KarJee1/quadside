@@ -1,0 +1,132 @@
+{
+ "uiuc": {
+  "places": 286,
+  "from": 299,
+  "rent": {
+   "studio": {
+    "middle": 1150,
+    "from": 615
+   },
+   "br1": {
+    "middle": 1237,
+    "from": 695
+   },
+   "br2": {
+    "middle": 725,
+    "from": 438
+   },
+   "br3": {
+    "middle": 608,
+    "from": 375
+   },
+   "br4plus": {
+    "middle": 813,
+    "from": 299
+   }
+  }
+ },
+ "uf": {
+  "places": 122,
+  "from": 458,
+  "rent": {
+   "studio": {
+    "middle": 1697,
+    "from": 950
+   },
+   "br1": {
+    "middle": 1350,
+    "from": 925
+   },
+   "br2": {
+    "middle": 825,
+    "from": 575
+   },
+   "br3": {
+    "middle": 902,
+    "from": 458
+   },
+   "br4plus": {
+    "middle": 950,
+    "from": 549
+   }
+  }
+ },
+ "ucf": {
+  "places": 33,
+  "from": 500,
+  "rent": {
+   "studio": {
+    "middle": 1690,
+    "from": 1190
+   },
+   "br1": {
+    "middle": 1652,
+    "from": 1389
+   },
+   "br2": {
+    "middle": 980,
+    "from": 736
+   },
+   "br3": {
+    "middle": 884,
+    "from": 663
+   },
+   "br4plus": {
+    "middle": 855,
+    "from": 500
+   }
+  }
+ },
+ "fsu": {
+  "places": 125,
+  "from": 356,
+  "rent": {
+   "studio": {
+    "middle": 900,
+    "from": 795
+   },
+   "br1": {
+    "middle": 1100,
+    "from": 850
+   },
+   "br2": {
+    "middle": 636,
+    "from": 425
+   },
+   "br3": {
+    "middle": 608,
+    "from": 383
+   },
+   "br4plus": {
+    "middle": 695,
+    "from": 356
+   }
+  }
+ },
+ "umd": {
+  "places": 27,
+  "from": 710,
+  "rent": {
+   "studio": {
+    "middle": 1730,
+    "from": 1239
+   },
+   "br1": {
+    "middle": 2026,
+    "from": 1231
+   },
+   "br2": {
+    "middle": 1245,
+    "from": 710
+   },
+   "br3": {
+    "middle": 1220,
+    "from": 829
+   },
+   "br4plus": {
+    "middle": 1162,
+    "from": 849
+   }
+  }
+ }
+}

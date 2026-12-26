@@ -2,7 +2,7 @@
 // where only a single page can be hosted. Usage: node scripts/build-preview.mjs > preview.html
 import { existsSync, readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
-const campuses = JSON.parse(read('data/campuses.json')), data = { campuses };
+const campuses = JSON.parse(read('data/campuses.json')), data = { campuses, summary: JSON.parse(read('data/summary.json')) };
 for (const c of campuses) data[c.id] = Object.fromEntries(['listings', 'deals', 'sources', 'streets', 'places', 'transit'].map(f => [f, existsSync(new URL(`data/${c.id}/${f}.json`, root)) ? JSON.parse(read(`data/${c.id}/${f}.json`)) : null]));
 const files = [...campuses.flatMap(c => (c.map?.satellite?.images || []).map(i => i.src)), ...campuses.flatMap(c => data[c.id].listings.map(p => p.aerial).filter(Boolean))];
 data.files = Object.fromEntries(files.map(f => [f, 'data:image/jpeg;base64,' + readFileSync(new URL(f, root)).toString('base64')]));

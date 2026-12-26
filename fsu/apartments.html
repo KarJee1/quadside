@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=7f6ef65f">
+<link rel="stylesheet" href="/assets/style.css?v=55651bea">
 </head>
 <body>
 <header class="bar">
@@ -36,8 +36,9 @@
     <label><span>Neighborhood</span><select id="hHood"><option value="">All</option></select></label>
     <button class="btn big" type="submit">Search</button>
    </form>
-   <div class="hlinks"><a href="#deals">Current deals</a><a href="#roommates">Find a roommate</a></div>
   </div>
+  <div class="camps" id="hCamps" role="navigation" aria-label="Campuses"></div>
+  <div class="rent" id="hRent" aria-live="polite"></div>
  </div>
 </section>
 
@@ -148,7 +149,7 @@
 
 <section class="view legal" id="v-privacy">
  <h2 class="h">Privacy</h2>
- <p class="lede">Last updated December 25, 2026. Quadmere collects as little as it can. There are no ads and no analytics trackers, and your information is not sold.</p>
+ <p class="lede">Last updated December 26, 2026. Quadmere collects as little as it can. There are no ads and no analytics trackers, and your information is not sold.</p>
  <h3>Searching</h3>
  <p class="lede">You can search without an account. Your filters, saved places, chosen campus and distance point stay in your own browser.</p>
  <h3>Signing in and roommate posts</h3>
@@ -156,7 +157,7 @@
  <h3>Reports and requests</h3>
  <p class="lede">If you report a mistake or send a request, what you type is stored so it can be handled. Leave out anything you would not want kept.</p>
  <h3>Services that help run the site</h3>
- <p class="lede">These companies process data to do their part, and your browser contacts some of them directly, which shares your IP address: GitHub (hosting), Supabase (accounts and database), Resend (sign-in emails), Google Fonts (typefaces), the US Geological Survey (satellite pictures), OpenStreetMap (address search, only when you look one up), Wikimedia Commons (some building photos) and Google Maps (the street view when you open a listing, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>). Accounts and roommate posts are backed up nightly, and each backup is deleted after 30 days, so something you delete can stay in a backup for up to 30 days. If the sign-in bot check is on, Cloudflare runs it.</p>
+ <p class="lede">These companies process data to do their part, and your browser contacts some of them directly, which shares your IP address: GitHub (hosting), Supabase (accounts and database), Amazon Web Services (sign-in emails), Google Fonts (typefaces), the US Geological Survey (satellite pictures), OpenStreetMap (address search, only when you look one up), Wikimedia Commons (some building photos) and Google Maps (the street view when you open a listing, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>). Accounts and roommate posts are backed up nightly, and each backup is deleted after 30 days, so something you delete can stay in a backup for up to 30 days. If the sign-in bot check is on, Cloudflare runs it.</p>
  <h3>Age and changes</h3>
  <p class="lede">The roommate board is for students 18 and older. If this policy changes, the date above will change with it.</p>
 </section>
@@ -176,6 +177,6 @@
 <footer class="foot" id="foot"><p>Independent, and not affiliated with any university or landlord. Always confirm prices with the leasing office.</p><nav aria-label="Legal"><a href="#about">Sources</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#removal">Corrections and removals</a></nav></footer>
 <script src="/assets/vendor/supabase-2.121.0.js"></script>
 <script src="/config.js?v=14ce27d3"></script>
-<script src="/assets/app.js?v=c8f51579"></script>
+<script src="/assets/app.js?v=36feeaad"></script>
 </body>
 </html>

@@ -724,6 +724,22 @@ $('hsearch').addEventListener('submit', e => {
   if (reduced) { go('apartments'); return; }
   $('v-home').classList.add('leaving'); setTimeout(open, 560);
 });
+/* Campus row and typical rents. The numbers come from data/summary.json, which scripts/stamp.mjs works out from the
+   listings, so the row can show every campus without loading each one's data. The row scrolls once it is full. */
+let SUMMARY = {};
+function drawCampuses() {
+  const S = SUMMARY[campus.id], row = $('hCamps'); if (!S) { row.hidden = $('hRent').hidden = true; return; }
+  if (!row.children.length) row.innerHTML = CAMPUSES.filter(c => SUMMARY[c.id]).map(c => `<a href="${esc(link('home', c.id))}" data-campus="${esc(c.id)}" title="${esc(c.name)}"><b>${esc(c.short)}</b><span>${SUMMARY[c.id].places} places</span><span>from ${money(SUMMARY[c.id].from)}</span></a>`).join('');
+  for (const a of row.children) { const on = a.dataset.campus === campus.id; if (on) { a.setAttribute('aria-current', 'true'); row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); } else a.removeAttribute('aria-current'); }
+  $('hRent').innerHTML = `<div class="rent-h"><h2>What rent looks like at ${esc(campus.short)}</h2><p>Middle price per person each month, from ${S.places} places</p></div><div class="rent-g">${PLANS.map(([k]) => {
+    const r = S.rent[k], name = { studio: 'Studio', br1: '1 bed', br2: '2 bed', br3: '3 bed', br4plus: '4+ bed' }[k];
+    return r ? `<button type="button" data-plan="${k}" aria-label="${name}: middle price ${money(r.middle)}, from ${money(r.from)}. Search this floor plan"><span>${name}</span><b>${money(r.middle)}</b><small>from ${money(r.from)}</small></button>` : `<div><span>${name}</span><b>–</b><small>too few</small></div>`; }).join('')}</div>`;
+}
+$('hCamps').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); $('hCampus').value = a.dataset.campus; $('hCampus').dispatchEvent(new Event('change'));
+});
+$('hRent').addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if (!b) return; $('hType').value = b.dataset.plan; syncMenus(); $('hsearch').requestSubmit(); });
 function buildHome() {
   $('hHood').innerHTML = '<option value="">All</option>' + campus.neighborhoods.filter(n => P.some(p => p.neighborhood === n)).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
 }
@@ -799,6 +815,7 @@ function supabaseBackend(cfg) {
   sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', link('roommates')); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
   sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
   return {
+    async refresh() { $('authMsg').textContent = ''; $('codeForm').hidden = true; const { data } = await sb.auth.getSession(); onSession(data.session); },
     async signIn(email) {
       let captchaToken; if (cfg.turnstileKey) { captchaToken = await botToken(); if (!captchaToken) return 'the bot check did not finish. Turn off any ad blocker for this site, refresh and try again'; }
       const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + '/?c=' + encodeURIComponent(campus.id) + '&signin=1' } });
@@ -876,7 +893,7 @@ document.querySelectorAll('select').forEach(dropdown);
 // Links to the site's own pages change the view without reloading. Opening one in a new tab uses its real address.
 document.querySelectorAll('a[href^="#"]').forEach(a => { a.dataset.v = a.getAttribute('href').slice(1); });
 document.addEventListener('click', e => { const a = e.target.closest?.('a[data-v]'); if (!a || inline || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(a.dataset.v); });
-window.addEventListener(inline ? 'hashchange' : 'popstate', route);
+window.addEventListener(inline ? 'hashchange' : 'popstate', () => { const c = here().c; if (!inline && campus && c && c !== campus.id && CAMPUSES.some(x => x.id === c)) location.reload(); else route(); });
 route();
 
 /* ---------- Data ---------- */
@@ -884,6 +901,7 @@ const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').rep
   : fetch('/' + path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
   const [L, D, S, streets, places, transit] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places', 'transit'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (['streets', 'places', 'transit'].includes(f)) return null; throw e; })));
+  if (id !== campus.id) return;   // another campus was picked while this one was loading
   setStreets(streets); PLACES = places || [];
   const o = store.get('origin.' + id, null); origin = o && Number.isFinite(o.lat) && Number.isFinite(o.lng) && o.label ? o : null; setPicking(false);
   SRC = S; DEALS = D; BUS = transit;
@@ -898,22 +916,23 @@ async function loadCampus(id) {
   F = Object.assign({}, DEF, store.get('filters', {})); F.dist = Math.min(5, F.dist); F.hoods = F.hoods.filter(h => campus.neighborhoods.includes(h)); $('q').value = $('q2').value = F.q;
   setZoom('campus'); setBasemap(basemap); drawPills(); drawDeals(); render(); if (origin) showPoint(); buildHome(); syncMenus(); initRoommates(); route();
 }
-getJSON('data/campuses.json').then(list => {
-  CAMPUSES = list; const opts = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city)}</option>`).join('');
+Promise.all([getJSON('data/campuses.json'), getJSON('data/summary.json').catch(() => null)]).then(([list, summary]) => {
+  CAMPUSES = list; SUMMARY = summary || {}; const opts = list.map(c => `<option value="${esc(c.id)}">${esc(c.short)} · ${esc(c.city)}</option>`).join('');
   $('campus').innerHTML = $('hCampus').innerHTML = opts;
   // The campus in the address wins. Links shared before there were other campuses name a listing without one and mean the first.
   const at = here(), asked = list.some(c => c.id === at.c) ? at.c : null, first = !asked && at.old && at.listing;
-  const pick = id => { campus = list.find(c => c.id === id) || list[0]; store.set('campus', campus.id); $('campus').value = $('hCampus').value = campus.id;
-    if (selected) { selected = null; $('detail').hidden = true; watchStreet(); } 
+  const pick = (id, start) => { campus = list.find(c => c.id === id) || list[0]; store.set('campus', campus.id); $('campus').value = $('hCampus').value = campus.id;
+    if (selected) { selected = null; $('detail').hidden = true; watchStreet(); }
+    drawCampuses();
     if (!inline) {
       document.querySelectorAll('a[data-v]').forEach(a => { a.href = link(a.dataset.v); });
-      if ((at.c || at.v !== 'home') && !new URLSearchParams(location.search).has('signin')) history.replaceState(null, '', link(at.v + (at.listing ? '/' + at.listing : '')));
+      if (start && (at.c || at.v !== 'home') && !new URLSearchParams(location.search).has('signin')) history.replaceState(null, '', link(at.v + (at.listing ? '/' + at.listing : '')));
     }
     return loadCampus(campus.id); };
-  // Switching reloads the live site so the sign-in state and board start clean; the one-page preview switches in place.
+  // The home page switches in place. Other pages reload so the sign-in state and board start clean, except in the one-page preview.
   const change = e => { const id = e.target.value; if (id === campus.id) return; const v = here().v; store.set('campus', id);
-    if (inline) { location.hash = v; pick(id); } else location.href = link(v, id); };
+    if (inline) { location.hash = v; pick(id); } else if (v === 'home') { history.replaceState(null, '', link(v, id)); pick(id).catch(() => { location.href = link(v, id); }); } else location.href = link(v, id); };
   $('campus').addEventListener('change', change); $('hCampus').addEventListener('change', change);
-  return pick(asked || (first ? list[0].id : store.get('campus', list[0].id)));
+  return pick(asked || (first ? list[0].id : store.get('campus', list[0].id)), true);
 }).catch(err => { $('count').textContent = 'Could not load listings. Refresh to try again.'; console.error(err); });
 })();
