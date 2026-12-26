@@ -1462,5 +1462,79 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Charlottesville covers current listings from three local rental companies and two large student buildings. Many other student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "umn",
+  "name": "University of Minnesota",
+  "short": "UMN",
+  "state": "MN",
+  "center": {
+   "lat": 44.97283,
+   "lng": -93.23535,
+   "label": "Coffman Union",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "umn.edu"
+  ],
+  "emailHint": "you@umn.edu",
+  "city": "Minneapolis",
+  "neighborhoods": [
+   "Dinkytown",
+   "Marcy-Holmes",
+   "Como",
+   "Stadium Village & Prospect Park",
+   "West Bank & Downtown",
+   "Uptown & South Minneapolis",
+   "Roseville & St. Paul side"
+  ],
+  "areas": [
+   "Dinkytown",
+   "Marcy-Holmes",
+   "Como",
+   "Stadium Village & Prospect Park",
+   "West Bank & Downtown",
+   "Uptown & South Minneapolis",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "MINNEAPOLIS",
+     "lat": 44.978,
+     "lng": -93.268,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "DINKYTOWN",
+     "lat": 44.9815,
+     "lng": -93.236
+    },
+    {
+     "label": "COMO",
+     "lat": 44.9905,
+     "lng": -93.227
+    },
+    {
+     "label": "ST. PAUL",
+     "lat": 44.956,
+     "lng": -93.175,
+     "big": true,
+     "minR": 1
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Minneapolis covers current listings from two local rental companies and six student buildings. Many other student buildings are not listed yet.",
+  "board": false
  }
 ]

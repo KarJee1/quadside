@@ -1,0 +1,337 @@
+[
+ {
+  "name": "Coffman Memorial Union",
+  "lat": 44.97283,
+  "lng": -93.23535,
+  "aka": "Coffman, student union"
+ },
+ {
+  "name": "Northrop Memorial Auditorium",
+  "lat": 44.97648,
+  "lng": -93.23537,
+  "aka": "Northrop"
+ },
+ {
+  "name": "Walter Library",
+  "lat": 44.97528,
+  "lng": -93.23628,
+  "aka": "Science library"
+ },
+ {
+  "name": "O. Meredith Wilson Library",
+  "lat": 44.97095,
+  "lng": -93.24359,
+  "aka": "Wilson Library"
+ },
+ {
+  "name": "Elmer L. Andersen Library",
+  "lat": 44.97321,
+  "lng": -93.24304
+ },
+ {
+  "name": "Morrill Hall",
+  "lat": 44.97587,
+  "lng": -93.23448
+ },
+ {
+  "name": "Johnston Hall",
+  "lat": 44.97586,
+  "lng": -93.23627
+ },
+ {
+  "name": "Smith Hall",
+  "lat": 44.9745,
+  "lng": -93.23623,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Kolthoff Hall",
+  "lat": 44.97392,
+  "lng": -93.23624,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Vincent Hall",
+  "lat": 44.97451,
+  "lng": -93.23465,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Tate Laboratory of Physics",
+  "lat": 44.97528,
+  "lng": -93.23446,
+  "aka": "Physics"
+ },
+ {
+  "name": "Physics and Nanotechnology Building",
+  "lat": 44.97534,
+  "lng": -93.23156
+ },
+ {
+  "name": "Kenneth H Keller Hall",
+  "lat": 44.97452,
+  "lng": -93.23245,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Lind Hall",
+  "lat": 44.97451,
+  "lng": -93.23345,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Mechanical Engineering",
+  "lat": 44.97534,
+  "lng": -93.23318
+ },
+ {
+  "name": "Civil Engineering Building",
+  "lat": 44.97621,
+  "lng": -93.23144
+ },
+ {
+  "name": "Shepherd Laboratories",
+  "lat": 44.97587,
+  "lng": -93.23234
+ },
+ {
+  "name": "Akerman Hall",
+  "lat": 44.97531,
+  "lng": -93.23231,
+  "aka": "Aerospace"
+ },
+ {
+  "name": "Amundson Hall",
+  "lat": 44.97395,
+  "lng": -93.23306,
+  "aka": "Chemical engineering"
+ },
+ {
+  "name": "Ford Hall",
+  "lat": 44.97393,
+  "lng": -93.23444
+ },
+ {
+  "name": "Murphy Hall",
+  "lat": 44.97451,
+  "lng": -93.23422,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Nicholson Hall",
+  "lat": 44.97722,
+  "lng": -93.23568
+ },
+ {
+  "name": "Pillsbury Hall",
+  "lat": 44.9769,
+  "lng": -93.23442,
+  "aka": "English"
+ },
+ {
+  "name": "Folwell Hall",
+  "lat": 44.97827,
+  "lng": -93.23445,
+  "aka": "Languages"
+ },
+ {
+  "name": "Jones Hall",
+  "lat": 44.97796,
+  "lng": -93.23529
+ },
+ {
+  "name": "Scott Hall",
+  "lat": 44.97682,
+  "lng": -93.23703
+ },
+ {
+  "name": "Elliott Hall",
+  "lat": 44.97692,
+  "lng": -93.23784,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Peik Hall",
+  "lat": 44.97892,
+  "lng": -93.2371,
+  "aka": "Education"
+ },
+ {
+  "name": "Burton Hall",
+  "lat": 44.97776,
+  "lng": -93.23752,
+  "aka": "Education"
+ },
+ {
+  "name": "Ralph Rapson Hall",
+  "lat": 44.97629,
+  "lng": -93.23319,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Robert H. Bruininks Hall",
+  "lat": 44.97409,
+  "lng": -93.23731,
+  "aka": "Classrooms"
+ },
+ {
+  "name": "Herbert M. Hanson Jr. Hall",
+  "lat": 44.96955,
+  "lng": -93.2446,
+  "aka": "Carlson, business and economics"
+ },
+ {
+  "name": "Carlson School of Management",
+  "lat": 44.97041,
+  "lng": -93.24479,
+  "aka": "Business"
+ },
+ {
+  "name": "Humphrey School of Public Affairs",
+  "lat": 44.97143,
+  "lng": -93.24462,
+  "aka": "Public policy"
+ },
+ {
+  "name": "Walter F. Mondale Hall",
+  "lat": 44.97317,
+  "lng": -93.24459,
+  "aka": "Law"
+ },
+ {
+  "name": "Blegen Hall",
+  "lat": 44.97184,
+  "lng": -93.24335
+ },
+ {
+  "name": "Social Sciences Building",
+  "lat": 44.97152,
+  "lng": -93.24292
+ },
+ {
+  "name": "Anderson Hall",
+  "lat": 44.97198,
+  "lng": -93.24233
+ },
+ {
+  "name": "Heller Hall",
+  "lat": 44.97165,
+  "lng": -93.24376
+ },
+ {
+  "name": "Ferguson Hall",
+  "lat": 44.97082,
+  "lng": -93.24175,
+  "aka": "Music"
+ },
+ {
+  "name": "Regis Center For Art (East)",
+  "lat": 44.96931,
+  "lng": -93.24204,
+  "aka": "Art"
+ },
+ {
+  "name": "Rarig Center",
+  "lat": 44.97045,
+  "lng": -93.24249,
+  "aka": "Theatre"
+ },
+ {
+  "name": "Moos Health Sciences Tower",
+  "lat": 44.97297,
+  "lng": -93.23142,
+  "aka": "Dentistry"
+ },
+ {
+  "name": "Phillips-Wangensteen Building",
+  "lat": 44.97232,
+  "lng": -93.23139,
+  "aka": "Medicine"
+ },
+ {
+  "name": "Mayo Memorial Building",
+  "lat": 44.97195,
+  "lng": -93.23297,
+  "aka": "Medicine"
+ },
+ {
+  "name": "Health Sciences Education Center",
+  "lat": 44.97208,
+  "lng": -93.2307
+ },
+ {
+  "name": "Hagfors Center",
+  "lat": 44.96691,
+  "lng": -93.24314,
+  "aka": "Augsburg University"
+ },
+ {
+  "name": "McNamara Alumni Center",
+  "lat": 44.97519,
+  "lng": -93.22787
+ },
+ {
+  "name": "University Recreation & Wellness Center",
+  "lat": 44.97516,
+  "lng": -93.22976,
+  "aka": "RecWell, gym"
+ },
+ {
+  "name": "Williams Arena",
+  "lat": 44.97695,
+  "lng": -93.22826,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Boynton Health Service",
+  "lat": 44.97214,
+  "lng": -93.23439,
+  "aka": "Health center"
+ },
+ {
+  "name": "Middlebrook Hall",
+  "lat": 44.96973,
+  "lng": -93.24089
+ },
+ {
+  "name": "Territorial Hall",
+  "lat": 44.97203,
+  "lng": -93.22789
+ },
+ {
+  "name": "Frontier Hall",
+  "lat": 44.97088,
+  "lng": -93.22789
+ },
+ {
+  "name": "Pioneer Hall",
+  "lat": 44.97081,
+  "lng": -93.22948
+ },
+ {
+  "name": "Centennial Hall",
+  "lat": 44.97199,
+  "lng": -93.2295
+ },
+ {
+  "name": "Comstock Hall",
+  "lat": 44.97238,
+  "lng": -93.23685
+ },
+ {
+  "name": "Sanford Hall",
+  "lat": 44.98045,
+  "lng": -93.24031
+ },
+ {
+  "name": "Mark G Yudof Hall",
+  "lat": 44.97189,
+  "lng": -93.23609,
+  "aka": "Yudof"
+ },
+ {
+  "name": "17th Avenue Residence Hall",
+  "lat": 44.97828,
+  "lng": -93.2314
+ }
+]

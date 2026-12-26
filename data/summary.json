@@ -506,5 +506,31 @@
     "from": 788
    }
   }
+ },
+ "umn": {
+  "places": 46,
+  "from": 560,
+  "rent": {
+   "studio": {
+    "middle": 1357,
+    "from": 1095
+   },
+   "br1": {
+    "middle": 1329,
+    "from": 945
+   },
+   "br2": {
+    "middle": 849,
+    "from": 625
+   },
+   "br3": {
+    "middle": 683,
+    "from": 567
+   },
+   "br4plus": {
+    "middle": 692,
+    "from": 560
+   }
+  }
  }
 }
