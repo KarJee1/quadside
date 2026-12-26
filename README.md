@@ -68,5 +68,6 @@ Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, 
 
 - `index.html` sets a content security policy. A new outside host (images, APIs, a different Supabase project) must be added there or the browser blocks it.
 - `assets/vendor/` holds the Supabase client, copied from the npm package `@supabase/supabase-js` (`dist/umd/supabase.js`). To update, replace the file and its name in `index.html`.
-- The key in `config.js` is the publishable one and is meant to be public. Never commit a `sb_secret_` or `service_role` key.
+- Bot check: `turnstileKey` in `config.js` is the Cloudflare Turnstile site key (public). Its secret key goes only in Supabase, Authentication > Bot and Abuse Protection. Put the site key live first, then turn CAPTCHA on in Supabase, or sign-in stops working.
+- The Supabase key in `config.js` is the publishable one and is meant to be public. Never commit a `sb_secret_` or `service_role` key.
 - Escape anything from data or users with `esc()` before it goes into HTML.

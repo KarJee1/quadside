@@ -674,6 +674,21 @@ function fillForm(p) {
 }
 const allowed = email => (campus.emailDomains || []).some(d => email.toLowerCase().endsWith('@' + d));
 const statusReady = 'Post what you are looking for, then browse everyone else sorted by how well they match you.';
+// Bot check (Cloudflare Turnstile). Supabase refuses to send a code without a fresh token once CAPTCHA is on there.
+// A token works once, so the widget is reset after every try.
+const bot = { id: null, token: '', wait: null };
+function loadBotCheck(key) {
+  if (!key || bot.loading) return; bot.loading = true;
+  const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+  s.onload = () => window.turnstile.ready(() => { $('botCheck').hidden = false; bot.id = window.turnstile.render('#botCheck', { sitekey: key, action: 'signin', size: 'flexible', appearance: 'interaction-only', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    callback: t => { bot.token = t; bot.wait?.(t); bot.wait = null; }, 'expired-callback': () => { bot.token = ''; }, 'error-callback': () => { bot.token = ''; bot.wait?.(''); bot.wait = null; } }); });
+  s.onerror = () => { bot.failed = true; bot.wait?.(''); bot.wait = null; }; document.head.append(s);
+}
+function botToken() {
+  if (bot.token || bot.failed) return Promise.resolve(bot.token);
+  return new Promise(done => { const t = setTimeout(() => { bot.wait = null; done(''); }, 60000); bot.wait = v => { clearTimeout(t); done(v); }; });
+}
+function resetBot() { bot.token = ''; if (bot.id != null) window.turnstile.reset(bot.id); }
 // Supabase backend (live site)
 function supabaseBackend(cfg) {
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
@@ -688,7 +703,11 @@ function supabaseBackend(cfg) {
   sb.auth.getSession().then(({ data }) => { onSession(data.session); if (!back) return; history.replaceState(null, '', location.pathname + '#roommates'); route(); if (fail && !data.session) $('authMsg').textContent = 'That link did not work (' + fail.replace(/\+/g, ' ') + '). Ask for a new one below.'; });
   sb.auth.onAuthStateChange((_e, session) => { if ((session?.user?.id || null) !== me) onSession(session); });
   return {
-    async signIn(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '?signin=1' } }); return error?.message; },
+    async signIn(email) {
+      let captchaToken; if (cfg.turnstileKey) { captchaToken = await botToken(); if (!captchaToken) return 'the bot check did not finish. Turn off any ad blocker for this site, refresh and try again'; }
+      const { error } = await sb.auth.signInWithOtp({ email, options: { captchaToken, emailRedirectTo: location.origin + location.pathname + '?signin=1' } });
+      if (captchaToken) resetBot(); return error?.message;
+    },
     async verify(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); return error?.message; },
     async signOut() { await sb.auth.signOut(); onSession(null); },
     async save(p) { const { error } = await sb.from('roommate_posts').upsert({ ...p, user_id: me, campus: campus.id }); if (!error) await load(); return error?.message; },
@@ -710,7 +729,7 @@ async function artifactBackend() {
 async function initRoommates() {
   drawRChips(); drawPosts();
   const cfg = window.QUADSIDE_CONFIG || {};
-  if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); return; }
+  if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { backend = supabaseBackend(cfg); if ($('v-roommates').classList.contains('on')) loadBotCheck(cfg.turnstileKey); return; }
   $('authBox').hidden = true;
   if (window.claude?.use) { try { backend = await artifactBackend(); return; } catch (e) {} }
   $('rmStatus').textContent = 'The roommate board could not load. Refresh the page to try again.';
@@ -749,7 +768,7 @@ function route() {
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelector('.page').hidden = v === 'apartments' || v === 'home';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare();
+  closePop(); document.body.classList.toggle('at-home', v === 'home'); if (v === 'compare' && P.length) drawCompare(); if (v === 'roommates' && backend && !inline) loadBotCheck((window.QUADSIDE_CONFIG || {}).turnstileKey);
   if (v === 'apartments') { if (id && id !== selected) openDetail(id); else if (!id && selected) closeDetail(); requestAnimationFrame(drawMap); } else scrollTo(0, 0);
 }
 for (let i = 0; i < 18; i++) { const d = new Date(today.getFullYear(), today.getMonth() + i, 1); addMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }

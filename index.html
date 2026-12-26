@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://maps.googleapis.com; connect-src 'self' https://ltgqazefprjjeqwhmvxn.supabase.co https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://maps.googleapis.com; connect-src 'self' https://ltgqazefprjjeqwhmvxn.supabase.co https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'self'">
 <title>Quadmere: UIUC Apartments</title>
 <meta name="description" content="Quadmere is a student apartment search for the University of Illinois Urbana-Champaign area. A large map sits beside a scrolling list of about 270 apartments with prices for every floor plan, filters open from pills along the top, and each listing opens in a side panel. It also lists current deals by management company and a roommate board for verified students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,6 +81,7 @@
  <div class="auth" id="authBox">
   <div id="signedOut"><b>Verify your student email</b>
    <form class="inline" id="authForm"><input type="email" id="authEmail" placeholder="netid@illinois.edu" required aria-label="University email"><button class="btn" type="submit">Email me a code</button></form>
+   <div id="botCheck" hidden></div>
    <form class="inline" id="codeForm" hidden><input type="text" id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" required aria-label="Code from the email"><button class="btn ghost" type="submit">Sign in with code</button></form>
    <p class="note" id="authMsg" role="status">We send a one-time code. No password needed.</p></div>
   <div id="signedIn" hidden class="inline between"><span>Signed in as <b id="whoami"></b></span><button class="btn ghost" type="button" id="signOut">Sign out</button></div>
