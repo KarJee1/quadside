@@ -1,0 +1,208 @@
+[
+ {
+  "name": "Pat Neff Hall",
+  "lat": 31.54574,
+  "lng": -97.12131
+ },
+ {
+  "name": "Moody Memorial Library",
+  "lat": 31.54887,
+  "lng": -97.11768,
+  "aka": "Main library"
+ },
+ {
+  "name": "Jesse H. Jones Library",
+  "lat": 31.5494,
+  "lng": -97.11707
+ },
+ {
+  "name": "Bill Daniel Student Center",
+  "lat": 31.54693,
+  "lng": -97.1211,
+  "aka": "Student union"
+ },
+ {
+  "name": "Baylor Sciences Building",
+  "lat": 31.54804,
+  "lng": -97.11301
+ },
+ {
+  "name": "Paul L. Foster Campus for Business and Innovation",
+  "lat": 31.54518,
+  "lng": -97.1153,
+  "aka": "Business"
+ },
+ {
+  "name": "Rogers Engineering and Computer Science Building",
+  "lat": 31.55037,
+  "lng": -97.11722
+ },
+ {
+  "name": "Hankamer-Cashion Academic Center",
+  "lat": 31.54624,
+  "lng": -97.11831
+ },
+ {
+  "name": "Draper Academic Building",
+  "lat": 31.54532,
+  "lng": -97.12015
+ },
+ {
+  "name": "Old Main",
+  "lat": 31.54572,
+  "lng": -97.1201
+ },
+ {
+  "name": "Burleson Hall",
+  "lat": 31.54532,
+  "lng": -97.11961
+ },
+ {
+  "name": "Morrison Hall",
+  "lat": 31.54667,
+  "lng": -97.11918
+ },
+ {
+  "name": "Tidwell Bible Building",
+  "lat": 31.54447,
+  "lng": -97.11864
+ },
+ {
+  "name": "Marrs McLean Science Building",
+  "lat": 31.54857,
+  "lng": -97.11935
+ },
+ {
+  "name": "Sid Richardson Building",
+  "lat": 31.54747,
+  "lng": -97.11799
+ },
+ {
+  "name": "Goebel Building",
+  "lat": 31.54762,
+  "lng": -97.11647
+ },
+ {
+  "name": "Carroll Library",
+  "lat": 31.54532,
+  "lng": -97.11893
+ },
+ {
+  "name": "Castellaw Communications Center",
+  "lat": 31.54959,
+  "lng": -97.1186
+ },
+ {
+  "name": "Hooper-Schaefer Fine Arts Center",
+  "lat": 31.55008,
+  "lng": -97.1148
+ },
+ {
+  "name": "Glennis McCrary Music Building",
+  "lat": 31.54889,
+  "lng": -97.11589
+ },
+ {
+  "name": "Mary Gibbs Jones Family and Consumer Sciences Building",
+  "lat": 31.54581,
+  "lng": -97.12342
+ },
+ {
+  "name": "Armstrong Browning Library",
+  "lat": 31.54313,
+  "lng": -97.12001
+ },
+ {
+  "name": "Waco Hall",
+  "lat": 31.54378,
+  "lng": -97.11907
+ },
+ {
+  "name": "Sheila and Walter Umphrey Law Center",
+  "lat": 31.55433,
+  "lng": -97.11549,
+  "aka": "Law"
+ },
+ {
+  "name": "George W. Truett Theological Seminary",
+  "lat": 31.55055,
+  "lng": -97.11981
+ },
+ {
+  "name": "Speight Plaza",
+  "lat": 31.54551,
+  "lng": -97.1173
+ },
+ {
+  "name": "McLane Student Life Center",
+  "lat": 31.5477,
+  "lng": -97.11431,
+  "aka": "Rec center"
+ },
+ {
+  "name": "McLane Stadium",
+  "lat": 31.55833,
+  "lng": -97.11573
+ },
+ {
+  "name": "Ferrell Center",
+  "lat": 31.54797,
+  "lng": -97.10572
+ },
+ {
+  "name": "Foster Pavilion",
+  "lat": 31.55644,
+  "lng": -97.12126,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Baylor Ballpark",
+  "lat": 31.55068,
+  "lng": -97.10755
+ },
+ {
+  "name": "Mark and Paula Hurd Welcome Center",
+  "lat": 31.55223,
+  "lng": -97.12015
+ },
+ {
+  "name": "Mayborn Museum Complex",
+  "lat": 31.55212,
+  "lng": -97.11476
+ },
+ {
+  "name": "Penland Residence Hall",
+  "lat": 31.54861,
+  "lng": -97.12139
+ },
+ {
+  "name": "Collins Hall",
+  "lat": 31.54527,
+  "lng": -97.12288
+ },
+ {
+  "name": "Martin Residence Hall",
+  "lat": 31.5484,
+  "lng": -97.12241
+ },
+ {
+  "name": "Russell Residence Hall",
+  "lat": 31.54972,
+  "lng": -97.12059
+ },
+ {
+  "name": "Teal Residential College",
+  "lat": 31.54553,
+  "lng": -97.11325
+ },
+ {
+  "name": "East Village Dining Commons",
+  "lat": 31.545,
+  "lng": -97.11357
+ },
+ {
+  "name": "North Village Community Center",
+  "lat": 31.55063,
+  "lng": -97.11821
+ }
+]

@@ -1,0 +1,207 @@
+[
+ {
+  "name": "Belk Library",
+  "lat": 36.2155,
+  "lng": -81.6804,
+  "aka": "Main library"
+ },
+ {
+  "name": "Plemmons Student Union",
+  "lat": 36.21479,
+  "lng": -81.67897
+ },
+ {
+  "name": "Sanford Hall",
+  "lat": 36.21376,
+  "lng": -81.67775
+ },
+ {
+  "name": "Anne Belk Hall",
+  "lat": 36.21428,
+  "lng": -81.6805
+ },
+ {
+  "name": "Walker Hall",
+  "lat": 36.21676,
+  "lng": -81.68491
+ },
+ {
+  "name": "Edwin Duncan Hall",
+  "lat": 36.21496,
+  "lng": -81.68199
+ },
+ {
+  "name": "Reich College of Education",
+  "lat": 36.21604,
+  "lng": -81.67908
+ },
+ {
+  "name": "Kenneth E. Peacock Hall",
+  "lat": 36.21639,
+  "lng": -81.68218,
+  "aka": "Business"
+ },
+ {
+  "name": "Rankin Science North",
+  "lat": 36.21489,
+  "lng": -81.68145
+ },
+ {
+  "name": "Rankin Science South",
+  "lat": 36.21423,
+  "lng": -81.68127
+ },
+ {
+  "name": "Rankin Science West",
+  "lat": 36.21406,
+  "lng": -81.68164
+ },
+ {
+  "name": "Garwood Hall",
+  "lat": 36.21262,
+  "lng": -81.6816
+ },
+ {
+  "name": "I.G. Greer Hall",
+  "lat": 36.21325,
+  "lng": -81.6783
+ },
+ {
+  "name": "Chapell Wilson Hall",
+  "lat": 36.21601,
+  "lng": -81.68131
+ },
+ {
+  "name": "Smith Wright Hall",
+  "lat": 36.21484,
+  "lng": -81.68083
+ },
+ {
+  "name": "D.D. Dougherty Hall",
+  "lat": 36.21485,
+  "lng": -81.6803
+ },
+ {
+  "name": "B.B. Dougherty Administration Building",
+  "lat": 36.21268,
+  "lng": -81.67745
+ },
+ {
+  "name": "John E. Thomas Hall",
+  "lat": 36.21092,
+  "lng": -81.67764
+ },
+ {
+  "name": "Wey Hall",
+  "lat": 36.2146,
+  "lng": -81.68419,
+  "aka": "Art"
+ },
+ {
+  "name": "Hayes School of Music",
+  "lat": 36.21584,
+  "lng": -81.68478
+ },
+ {
+  "name": "Schaefer Center for the Performing Arts",
+  "lat": 36.21532,
+  "lng": -81.68408
+ },
+ {
+  "name": "Turchin Center for the Visual Arts",
+  "lat": 36.21696,
+  "lng": -81.68078
+ },
+ {
+  "name": "George G. Beasley Media Complex",
+  "lat": 36.21778,
+  "lng": -81.68529
+ },
+ {
+  "name": "Innovation District STEM Academic Building",
+  "lat": 36.21441,
+  "lng": -81.69353
+ },
+ {
+  "name": "Central Dining Hall",
+  "lat": 36.2132,
+  "lng": -81.67984
+ },
+ {
+  "name": "Student Recreation Center",
+  "lat": 36.21668,
+  "lng": -81.68623,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Quinn Recreation Center",
+  "lat": 36.21148,
+  "lng": -81.68374
+ },
+ {
+  "name": "Varsity Gymnasium",
+  "lat": 36.21343,
+  "lng": -81.68077
+ },
+ {
+  "name": "George M. Holmes Convocation Center",
+  "lat": 36.21069,
+  "lng": -81.67588,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Miles Annas Student Services Building",
+  "lat": 36.21548,
+  "lng": -81.67896
+ },
+ {
+  "name": "McKinney Alumni Center",
+  "lat": 36.21051,
+  "lng": -81.67421
+ },
+ {
+  "name": "Mountaineer Hall",
+  "lat": 36.21644,
+  "lng": -81.68926
+ },
+ {
+  "name": "Mountain Laurel Hall",
+  "lat": 36.20702,
+  "lng": -81.66962
+ },
+ {
+  "name": "Trivette Hall",
+  "lat": 36.21348,
+  "lng": -81.68376
+ },
+ {
+  "name": "Newland Hall",
+  "lat": 36.21416,
+  "lng": -81.68382
+ },
+ {
+  "name": "Doughton Residence Hall",
+  "lat": 36.21465,
+  "lng": -81.676
+ },
+ {
+  "name": "East Residence Hall",
+  "lat": 36.21366,
+  "lng": -81.67707
+ },
+ {
+  "name": "White Residence Hall",
+  "lat": 36.21464,
+  "lng": -81.67658
+ },
+ {
+  "name": "Cone Hall",
+  "lat": 36.21464,
+  "lng": -81.6772
+ },
+ {
+  "name": "Summit Hall",
+  "lat": 36.21443,
+  "lng": -81.67776
+ }
+]

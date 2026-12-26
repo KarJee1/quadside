@@ -776,5 +776,53 @@
     "from": 375
    }
   }
+ },
+ "baylor": {
+  "places": 49,
+  "from": 363,
+  "rent": {
+   "br1": {
+    "middle": 850,
+    "from": 750
+   },
+   "br2": {
+    "middle": 650,
+    "from": 500
+   },
+   "br3": {
+    "middle": 592,
+    "from": 483
+   },
+   "br4plus": {
+    "middle": 660,
+    "from": 363
+   }
+  }
+ },
+ "appstate": {
+  "places": 49,
+  "from": 490,
+  "rent": {
+   "studio": {
+    "middle": 1100,
+    "from": 1060
+   },
+   "br1": {
+    "middle": 1215,
+    "from": 1125
+   },
+   "br2": {
+    "middle": 790,
+    "from": 650
+   },
+   "br3": {
+    "middle": 874,
+    "from": 558
+   },
+   "br4plus": {
+    "middle": 753,
+    "from": 490
+   }
+  }
  }
 }
