@@ -711,8 +711,8 @@ const bot = { id: null, token: '', wait: null };
 function loadBotCheck(key) {
   if (!key || bot.loading) return; bot.loading = true;
   const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
-  s.onload = () => window.turnstile.ready(() => { $('botCheck').hidden = false; bot.id = window.turnstile.render('#botCheck', { sitekey: key, action: 'signin', size: 'flexible', appearance: 'interaction-only', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
-    callback: t => { bot.token = t; bot.wait?.(t); bot.wait = null; }, 'expired-callback': () => { bot.token = ''; }, 'error-callback': () => { bot.token = ''; bot.wait?.(''); bot.wait = null; } }); });
+  s.onload = () => { $('botCheck').hidden = false; bot.id = window.turnstile.render('#botCheck', { sitekey: key, action: 'signin', size: 'flexible', appearance: 'interaction-only', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    callback: t => { bot.token = t; bot.wait?.(t); bot.wait = null; }, 'expired-callback': () => { bot.token = ''; }, 'error-callback': () => { bot.token = ''; bot.wait?.(''); bot.wait = null; } }); };
   s.onerror = () => { bot.failed = true; bot.wait?.(''); bot.wait = null; }; document.head.append(s);
 }
 function botToken() {
