@@ -1,0 +1,286 @@
+[
+ {
+  "name": "Rotunda",
+  "lat": 38.03564,
+  "lng": -78.50339
+ },
+ {
+  "name": "Newcomb Hall",
+  "lat": 38.03584,
+  "lng": -78.50666,
+  "aka": "Student union"
+ },
+ {
+  "name": "Shannon Library",
+  "lat": 38.03662,
+  "lng": -78.50522,
+  "aka": "Main library, Alderman"
+ },
+ {
+  "name": "Clemons Library",
+  "lat": 38.03645,
+  "lng": -78.50608
+ },
+ {
+  "name": "Harrison Institute and Small Special Collections Library",
+  "lat": 38.03608,
+  "lng": -78.50582,
+  "aka": "Special collections"
+ },
+ {
+  "name": "Old Cabell Hall",
+  "lat": 38.03289,
+  "lng": -78.50488,
+  "aka": "Music"
+ },
+ {
+  "name": "New Cabell Hall",
+  "lat": 38.03258,
+  "lng": -78.50503
+ },
+ {
+  "name": "Rouss Hall",
+  "lat": 38.03306,
+  "lng": -78.5041,
+  "aka": "Commerce"
+ },
+ {
+  "name": "Robertson Hall",
+  "lat": 38.03293,
+  "lng": -78.5037,
+  "aka": "McIntire School of Commerce"
+ },
+ {
+  "name": "Bryan Hall",
+  "lat": 38.03327,
+  "lng": -78.50593,
+  "aka": "English"
+ },
+ {
+  "name": "Wilson Hall",
+  "lat": 38.0325,
+  "lng": -78.50405
+ },
+ {
+  "name": "Minor Hall",
+  "lat": 38.03387,
+  "lng": -78.5065
+ },
+ {
+  "name": "Garrett Hall",
+  "lat": 38.0341,
+  "lng": -78.5055,
+  "aka": "Batten School, public policy"
+ },
+ {
+  "name": "Nau Hall",
+  "lat": 38.03175,
+  "lng": -78.50495,
+  "aka": "History"
+ },
+ {
+  "name": "Gibson Hall",
+  "lat": 38.03133,
+  "lng": -78.50512,
+  "aka": "Politics"
+ },
+ {
+  "name": "James Monroe Hall",
+  "lat": 38.03488,
+  "lng": -78.50617,
+  "aka": "Economics"
+ },
+ {
+  "name": "Clark Hall",
+  "lat": 38.033,
+  "lng": -78.50786,
+  "aka": "Environmental sciences"
+ },
+ {
+  "name": "Brooks Hall",
+  "lat": 38.03579,
+  "lng": -78.50211
+ },
+ {
+  "name": "Gilmer Hall",
+  "lat": 38.03421,
+  "lng": -78.51293,
+  "aka": "Biology and psychology"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 38.0333,
+  "lng": -78.51176
+ },
+ {
+  "name": "Physical and Life Sciences Building",
+  "lat": 38.03289,
+  "lng": -78.51225
+ },
+ {
+  "name": "Ruffin Hall",
+  "lat": 38.03931,
+  "lng": -78.50318,
+  "aka": "Studio art"
+ },
+ {
+  "name": "Campbell Hall - School of Architecture",
+  "lat": 38.03884,
+  "lng": -78.50391,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Fayerweather Hall",
+  "lat": 38.03786,
+  "lng": -78.50308
+ },
+ {
+  "name": "Bavaro Hall / School of Education",
+  "lat": 38.03464,
+  "lng": -78.50891,
+  "aka": "Education"
+ },
+ {
+  "name": "Ridley Hall/School of Education and Human Development",
+  "lat": 38.03485,
+  "lng": -78.50931,
+  "aka": "Education"
+ },
+ {
+  "name": "Thornton Hall",
+  "lat": 38.03284,
+  "lng": -78.50996,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Rice Hall",
+  "lat": 38.03163,
+  "lng": -78.51078,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Olsson Hall",
+  "lat": 38.03201,
+  "lng": -78.51051,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Wilsdorf Hall",
+  "lat": 38.03336,
+  "lng": -78.51124,
+  "aka": "Materials science"
+ },
+ {
+  "name": "Mechanical and Aerospace Engineering Building",
+  "lat": 38.03264,
+  "lng": -78.51106,
+  "aka": "MAE"
+ },
+ {
+  "name": "Chemical Engineering Building",
+  "lat": 38.03344,
+  "lng": -78.51074
+ },
+ {
+  "name": "Physics Building / Jesse Beams Laboratory",
+  "lat": 38.03436,
+  "lng": -78.51025,
+  "aka": "Physics"
+ },
+ {
+  "name": "Student Activities Building",
+  "lat": 38.02962,
+  "lng": -78.51548
+ },
+ {
+  "name": "School of Data Science",
+  "lat": 38.04076,
+  "lng": -78.50764
+ },
+ {
+  "name": "Claude Moore Nursing Education Building",
+  "lat": 38.03129,
+  "lng": -78.50219,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Claude Moore Medical Education Building",
+  "lat": 38.03133,
+  "lng": -78.50144,
+  "aka": "Medicine"
+ },
+ {
+  "name": "Claude Moore Health Sciences Library",
+  "lat": 38.03213,
+  "lng": -78.50119
+ },
+ {
+  "name": "Memorial Gymnasium",
+  "lat": 38.0374,
+  "lng": -78.50719,
+  "aka": "Mem Gym"
+ },
+ {
+  "name": "James C Slaughter Recreation Center",
+  "lat": 38.03485,
+  "lng": -78.5179,
+  "aka": "Slaughter Rec"
+ },
+ {
+  "name": "John Paul Jones Arena",
+  "lat": 38.04597,
+  "lng": -78.50668,
+  "aka": "JPJ, basketball"
+ },
+ {
+  "name": "Observatory Hill Dining",
+  "lat": 38.03481,
+  "lng": -78.51514,
+  "aka": "O-Hill"
+ },
+ {
+  "name": "Peabody Hall",
+  "lat": 38.03561,
+  "lng": -78.50611,
+  "aka": "Admission"
+ },
+ {
+  "name": "Madison Hall - President's Office",
+  "lat": 38.037,
+  "lng": -78.50267,
+  "aka": "Madison Hall"
+ },
+ {
+  "name": "Drama Building and Theatre",
+  "lat": 38.03966,
+  "lng": -78.50438,
+  "aka": "Drama"
+ },
+ {
+  "name": "Fralin Museum of Art",
+  "lat": 38.03827,
+  "lng": -78.50306
+ },
+ {
+  "name": "McIntire Amphitheatre",
+  "lat": 38.03347,
+  "lng": -78.50583
+ },
+ {
+  "name": "Contemplative Commons",
+  "lat": 38.03571,
+  "lng": -78.50878
+ },
+ {
+  "name": "Gooch Houses",
+  "lat": 38.02989,
+  "lng": -78.51704,
+  "aka": "Gooch Dillard"
+ },
+ {
+  "name": "Brody Jewish Center",
+  "lat": 38.04279,
+  "lng": -78.50213,
+  "aka": "Hillel"
+ }
+]

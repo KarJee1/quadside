@@ -1,0 +1,27 @@
+{
+ "NP": {
+  "name": "Neighborhood Properties, current listings",
+  "url": "https://neighborhood.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BP": {
+  "name": "Braden Property Management, current listings",
+  "url": "https://bradenproperty.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "UA": {
+  "name": "University Apartments, available apartments",
+  "url": "https://u-apts.com/apartments.cfm?srch_bdrms=1,2,3,4",
+  "seen": "2026-12-26"
+ },
+ "LK": {
+  "name": "Lark on Main, rates and floor plans",
+  "url": "https://larkonmain.com/rates-floorplans/",
+  "seen": "2026-12-26"
+ },
+ "GM": {
+  "name": "Grandmarc at The Corner, floor plans",
+  "url": "https://www.grandmarcuva.com/floor-plans/",
+  "seen": "2026-12-26"
+ }
+}

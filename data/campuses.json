@@ -1395,5 +1395,72 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Fayetteville covers current listings from six local rental companies and one student community. Many large student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "uva",
+  "name": "University of Virginia",
+  "short": "UVA",
+  "state": "VA",
+  "center": {
+   "lat": 38.03584,
+   "lng": -78.50666,
+   "label": "Newcomb Hall",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "virginia.edu"
+  ],
+  "emailHint": "you@virginia.edu",
+  "city": "Charlottesville",
+  "neighborhoods": [
+   "The Corner & West Main",
+   "Rugby Road & University Circle",
+   "Jefferson Park Avenue",
+   "Downtown & Belmont",
+   "Pantops & East",
+   "North Charlottesville",
+   "South Charlottesville"
+  ],
+  "areas": [
+   "The Corner & West Main",
+   "Rugby Road & University Circle",
+   "Jefferson Park Avenue",
+   "Downtown & Belmont",
+   "North Charlottesville",
+   "South Charlottesville",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "CHARLOTTESVILLE",
+     "lat": 38.029,
+     "lng": -78.481,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "THE CORNER",
+     "lat": 38.0357,
+     "lng": -78.4975
+    },
+    {
+     "label": "JPA",
+     "lat": 38.029,
+     "lng": -78.51
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Charlottesville covers current listings from three local rental companies and two large student buildings. Many other student buildings are not listed yet.",
+  "board": false
  }
 ]

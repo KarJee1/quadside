@@ -480,5 +480,31 @@
     "from": 425
    }
   }
+ },
+ "uva": {
+  "places": 62,
+  "from": 598,
+  "rent": {
+   "studio": {
+    "middle": 1687,
+    "from": 1600
+   },
+   "br1": {
+    "middle": 1845,
+    "from": 1295
+   },
+   "br2": {
+    "middle": 1093,
+    "from": 650
+   },
+   "br3": {
+    "middle": 1117,
+    "from": 598
+   },
+   "br4plus": {
+    "middle": 1050,
+    "from": 788
+   }
+  }
  }
 }
