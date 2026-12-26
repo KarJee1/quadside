@@ -79,9 +79,9 @@
  <p class="lede" id="rmStatus">Only verified students can see and post. Sign in with your university email to get started.</p>
  <div class="auth" id="authBox">
   <div id="signedOut"><b>Verify your student email</b>
-   <form class="inline" id="authForm"><input type="email" id="authEmail" placeholder="netid@illinois.edu" required aria-label="University email"><button class="btn" type="submit">Email me a sign-in link</button></form>
+   <form class="inline" id="authForm"><input type="email" id="authEmail" placeholder="netid@illinois.edu" required aria-label="University email"><button class="btn" type="submit">Email me a code</button></form>
    <form class="inline" id="codeForm" hidden><input type="text" id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" required aria-label="Code from the email"><button class="btn ghost" type="submit">Sign in with code</button></form>
-   <p class="note" id="authMsg" role="status">We send a one-time link. No password needed.</p></div>
+   <p class="note" id="authMsg" role="status">We send a one-time code. No password needed.</p></div>
   <div id="signedIn" hidden class="inline between"><span>Signed in as <b id="whoami"></b></span><button class="btn ghost" type="button" id="signOut">Sign out</button></div>
  </div>
  <div class="cols" id="rmArea" hidden>

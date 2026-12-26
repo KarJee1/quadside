@@ -716,10 +716,10 @@ $('authForm').addEventListener('submit', async e => {
   e.preventDefault(); const email = $('authEmail').value.trim();
   if (!allowed(email)) { $('authMsg').textContent = 'Use your @' + campus.emailDomains[0] + ' address so we can confirm you are a student.'; return; }
   $('authMsg').textContent = 'Sending…'; const err = await backend.signIn(email);
-  $('authMsg').textContent = err ? 'Could not send the link: ' + err : 'Check ' + email + ' for a sign-in link. It may take a minute. If the email shows a code, you can type it here instead.';
-  $('codeForm').hidden = !!err;
+  $('authMsg').textContent = err ? 'Could not send the code: ' + err : 'Check ' + email + ' for your code, then type it here. It may take a minute, so check spam too.';
+  $('codeForm').hidden = !!err; if (!err) $('authCode').focus();
 });
-$('codeForm').addEventListener('submit', async e => { e.preventDefault(); $('authMsg').textContent = 'Checking…'; const err = await backend.verify($('authEmail').value.trim(), $('authCode').value.trim()); $('authMsg').textContent = err ? 'That code did not work: ' + err : ''; });
+$('codeForm').addEventListener('submit', async e => { e.preventDefault(); $('authMsg').textContent = 'Checking…'; const err = await backend.verify($('authEmail').value.trim(), $('authCode').value.replace(/\s/g, '')); $('authMsg').textContent = err ? 'That code did not work: ' + err : ''; });
 $('signOut').addEventListener('click', () => backend?.signOut?.());
 $('rAreas').addEventListener('click', e => { const v = e.target.dataset.ra; if (v) { rSel.areas = tog(rSel.areas, v); drawRChips(); drawPosts(); } });
 $('rTags').addEventListener('click', e => { const v = e.target.dataset.rt; if (v) { rSel.tags = tog(rSel.tags, v); drawRChips(); drawPosts(); } });
