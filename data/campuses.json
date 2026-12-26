@@ -759,5 +759,84 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Bloomington covers several of the large student buildings plus current listings from eight local rental companies.",
   "board": false
+ },
+ {
+  "id": "uw",
+  "name": "University of Wisconsin-Madison",
+  "short": "UW",
+  "state": "WI",
+  "center": {
+   "lat": 43.07535,
+   "lng": -89.40435,
+   "label": "Bascom Hall",
+   "bare": true
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "wisc.edu"
+  ],
+  "emailHint": "you@wisc.edu",
+  "city": "Madison",
+  "neighborhoods": [
+   "Near campus",
+   "State Street",
+   "Langdon",
+   "Capitol & downtown",
+   "Bassett",
+   "Camp Randall & Regent",
+   "Vilas & Greenbush",
+   "East side",
+   "West & south side"
+  ],
+  "areas": [
+   "Near campus",
+   "State Street",
+   "Langdon",
+   "Capitol & downtown",
+   "Camp Randall & Regent",
+   "Vilas & Greenbush",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "MADISON",
+     "lat": 43.0605,
+     "lng": -89.4225,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "CAPITOL",
+     "lat": 43.0748,
+     "lng": -89.3841
+    },
+    {
+     "label": "LANGDON",
+     "lat": 43.0775,
+     "lng": -89.3935
+    },
+    {
+     "label": "CAMP RANDALL",
+     "lat": 43.0695,
+     "lng": -89.4128
+    },
+    {
+     "label": "VILAS",
+     "lat": 43.061,
+     "lng": -89.41
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Madison covers several of the large student buildings plus current listings from six local rental companies.",
+  "board": false
  }
 ]

@@ -1,0 +1,313 @@
+[
+ {
+  "name": "Bascom Hall",
+  "lat": 43.07535,
+  "lng": -89.40435
+ },
+ {
+  "name": "Memorial Union",
+  "lat": 43.07642,
+  "lng": -89.39996
+ },
+ {
+  "name": "Union South",
+  "lat": 43.07186,
+  "lng": -89.40807
+ },
+ {
+  "name": "Memorial Library",
+  "lat": 43.07536,
+  "lng": -89.39798
+ },
+ {
+  "name": "Steenbock Memorial Library",
+  "lat": 43.07611,
+  "lng": -89.41337
+ },
+ {
+  "name": "Helen C. White Hall",
+  "lat": 43.0767,
+  "lng": -89.40135,
+  "aka": "College Library"
+ },
+ {
+  "name": "Grainger Hall",
+  "lat": 43.07271,
+  "lng": -89.40157,
+  "aka": "Wisconsin School of Business"
+ },
+ {
+  "name": "Morgridge Hall",
+  "lat": 43.07283,
+  "lng": -89.4068,
+  "aka": "Computer, data and information sciences"
+ },
+ {
+  "name": "Computer Sciences Building",
+  "lat": 43.07147,
+  "lng": -89.40673
+ },
+ {
+  "name": "Engineering Hall",
+  "lat": 43.07178,
+  "lng": -89.41033,
+  "aka": "College of Engineering"
+ },
+ {
+  "name": "Mechanical Engineering Building",
+  "lat": 43.07277,
+  "lng": -89.41245
+ },
+ {
+  "name": "Engineering Centers Building",
+  "lat": 43.07273,
+  "lng": -89.41342
+ },
+ {
+  "name": "Wendt Commons",
+  "lat": 43.07147,
+  "lng": -89.40865
+ },
+ {
+  "name": "Materials Science and Engineering",
+  "lat": 43.073,
+  "lng": -89.41128
+ },
+ {
+  "name": "Van Vleck Hall",
+  "lat": 43.07481,
+  "lng": -89.40494,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Van Hise Hall",
+  "lat": 43.07558,
+  "lng": -89.4068,
+  "aka": "Languages"
+ },
+ {
+  "name": "Sterling Hall",
+  "lat": 43.07454,
+  "lng": -89.40557,
+  "aka": "Physics, astronomy"
+ },
+ {
+  "name": "Chamberlin Hall",
+  "lat": 43.07388,
+  "lng": -89.40546,
+  "aka": "Physics"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 43.07269,
+  "lng": -89.40478
+ },
+ {
+  "name": "Birge Hall",
+  "lat": 43.07443,
+  "lng": -89.40383,
+  "aka": "Botany"
+ },
+ {
+  "name": "Noland Hall",
+  "lat": 43.07153,
+  "lng": -89.40454
+ },
+ {
+  "name": "Science Hall",
+  "lat": 43.07587,
+  "lng": -89.40112,
+  "aka": "Geography"
+ },
+ {
+  "name": "North Hall",
+  "lat": 43.07569,
+  "lng": -89.40294,
+  "aka": "Political science"
+ },
+ {
+  "name": "South Hall",
+  "lat": 43.0748,
+  "lng": -89.40312
+ },
+ {
+  "name": "Ingraham Hall",
+  "lat": 43.07549,
+  "lng": -89.40537
+ },
+ {
+  "name": "William H. Sewell Social Sciences Building",
+  "lat": 43.07653,
+  "lng": -89.40526,
+  "aka": "Economics, sociology"
+ },
+ {
+  "name": "Brogden Psychology Building",
+  "lat": 43.07259,
+  "lng": -89.40623,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Law Building",
+  "lat": 43.07455,
+  "lng": -89.40228
+ },
+ {
+  "name": "Education Building",
+  "lat": 43.07575,
+  "lng": -89.40228
+ },
+ {
+  "name": "Teacher Education",
+  "lat": 43.07131,
+  "lng": -89.40361
+ },
+ {
+  "name": "Educational Sciences",
+  "lat": 43.07184,
+  "lng": -89.4033
+ },
+ {
+  "name": "Mosse Humanities Building",
+  "lat": 43.07418,
+  "lng": -89.40005,
+  "aka": "History"
+ },
+ {
+  "name": "Vilas Communication Hall",
+  "lat": 43.07269,
+  "lng": -89.39987,
+  "aka": "Journalism, theatre"
+ },
+ {
+  "name": "Chazen Museum of Art",
+  "lat": 43.07388,
+  "lng": -89.3987
+ },
+ {
+  "name": "Hamel Music Center",
+  "lat": 43.07366,
+  "lng": -89.39798
+ },
+ {
+  "name": "Lathrop Hall",
+  "lat": 43.07369,
+  "lng": -89.40302,
+  "aka": "Dance"
+ },
+ {
+  "name": "Weeks Hall for Geological Sciences",
+  "lat": 43.07056,
+  "lng": -89.40622
+ },
+ {
+  "name": "Medical Sciences Center",
+  "lat": 43.07396,
+  "lng": -89.40726
+ },
+ {
+  "name": "DeLuca Biochemistry Building",
+  "lat": 43.07384,
+  "lng": -89.41091
+ },
+ {
+  "name": "Genetics-Biotechnology Center Building",
+  "lat": 43.07383,
+  "lng": -89.40939
+ },
+ {
+  "name": "Microbial Sciences Building",
+  "lat": 43.07575,
+  "lng": -89.41198
+ },
+ {
+  "name": "Wisconsin Institute for Discovery",
+  "lat": 43.07292,
+  "lng": -89.40807
+ },
+ {
+  "name": "Wisconsin Energy Institute",
+  "lat": 43.07375,
+  "lng": -89.41403
+ },
+ {
+  "name": "Agricultural Hall",
+  "lat": 43.07572,
+  "lng": -89.41029
+ },
+ {
+  "name": "Plant Sciences",
+  "lat": 43.07458,
+  "lng": -89.41224
+ },
+ {
+  "name": "Babcock Hall",
+  "lat": 43.0748,
+  "lng": -89.41373,
+  "aka": "Dairy store"
+ },
+ {
+  "name": "Nancy Nicholas Hall",
+  "lat": 43.07572,
+  "lng": -89.40877,
+  "aka": "Human ecology"
+ },
+ {
+  "name": "Nicholas Recreation Center",
+  "lat": 43.07054,
+  "lng": -89.39827,
+  "aka": "The Nick, gym"
+ },
+ {
+  "name": "Bakke Recreation & Wellbeing Center",
+  "lat": 43.07704,
+  "lng": -89.42003,
+  "aka": "Gym"
+ },
+ {
+  "name": "Kohl Center",
+  "lat": 43.06941,
+  "lng": -89.3968,
+  "aka": "Basketball, hockey"
+ },
+ {
+  "name": "Field House",
+  "lat": 43.06863,
+  "lng": -89.41269
+ },
+ {
+  "name": "LaBahn Arena",
+  "lat": 43.0698,
+  "lng": -89.39863
+ },
+ {
+  "name": "Gordon Dining and Event Center",
+  "lat": 43.07121,
+  "lng": -89.39836
+ },
+ {
+  "name": "Sellery Residence Hall",
+  "lat": 43.07167,
+  "lng": -89.40004
+ },
+ {
+  "name": "Witte Residence Hall",
+  "lat": 43.07159,
+  "lng": -89.39692
+ },
+ {
+  "name": "Ogg Residence Hall",
+  "lat": 43.07054,
+  "lng": -89.40004
+ },
+ {
+  "name": "Dejope Residence Hall",
+  "lat": 43.07776,
+  "lng": -89.41778
+ },
+ {
+  "name": "Chadbourne Residence Hall",
+  "lat": 43.07381,
+  "lng": -89.40121
+ }
+]

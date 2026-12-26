@@ -1,0 +1,37 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "MP": {
+  "name": "Madison Property Management, campus listings",
+  "url": "https://www.madisonproperty.com/campus",
+  "seen": "2026-12-26"
+ },
+ "JD": {
+  "name": "JD McCormick Properties, current listings",
+  "url": "https://jdmccormick.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "OR": {
+  "name": "Orosz Properties, current listings",
+  "url": "https://oroszproperties.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "BI": {
+  "name": "Birwood Property Management, current listings",
+  "url": "https://birwood.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "FN": {
+  "name": "43 North Apartments, current listings",
+  "url": "https://rent43north.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ },
+ "KE": {
+  "name": "KEH Rentals, current listings",
+  "url": "https://kehrentals.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ }
+}
