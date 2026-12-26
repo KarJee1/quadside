@@ -63,6 +63,8 @@ Prices come only from landlords' own websites and leasing pages, never from apar
 3. Run `python3 scripts/build-map.py <id>` for `streets.json` (roads © OpenStreetMap contributors, via Overture Maps). Add `places.json` for campus buildings, and `transit.json` (`null` when there is no bus data).
 4. Add the email domains to `public.campus_of()` in `supabase/schema.sql` and in the database, then set `board` to true.
 
+After changing `assets/app.js`, `assets/style.css` or `config.js`, run `node scripts/stamp.mjs` so returning visitors get the new files at once.
+
 ## Known gaps
 
 - Coverage is what landlords' own pages showed on December 25, 2026: UIUC 286, UF 122, UCF 23, FSU 125, UMD 13. Buildings that publish no prices, houses, sublets and many small landlords are not included.

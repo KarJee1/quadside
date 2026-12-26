@@ -8,6 +8,7 @@ const files = [...campuses.flatMap(c => (c.map?.satellite?.images || []).map(i =
 data.files = Object.fromEntries(files.map(f => [f, 'data:image/jpeg;base64,' + readFileSync(new URL(f, root)).toString('base64')]));
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 let html = read('index.html')
+  .replace(/(style\.css|app\.js|config\.js)\?v=\w+/g, '$1')
   .replace('<link rel="stylesheet" href="assets/style.css">', () => `<style>\n${read('assets/style.css')}</style>`)
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, '')
   .replace(/<script src="assets\/vendor\/[^>]*><\/script>\n?/, '')

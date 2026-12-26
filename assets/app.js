@@ -816,7 +816,7 @@ route();
 
 /* ---------- Data ---------- */
 const getJSON = path => inline ? Promise.resolve(path.replace(/^data\//, '').replace(/\.json$/, '').split('/').reduce((o, k) => o?.[k], inline))
-  : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+  : fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 async function loadCampus(id) {
   const [L, D, S, streets, places, transit] = await Promise.all(['listings', 'deals', 'sources', 'streets', 'places', 'transit'].map(f => getJSON(`data/${id}/${f}.json`).catch(e => { if (['streets', 'places', 'transit'].includes(f)) return null; throw e; })));
   setStreets(streets); PLACES = places || [];

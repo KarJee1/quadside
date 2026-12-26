@@ -177,7 +177,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Gainesville covers most of the large student buildings plus current listings from six local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "ucf",
@@ -245,7 +245,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Orlando is mostly the large student buildings; few local rental companies near campus publish their listings.",
-  "board": false
+  "board": true
  },
  {
   "id": "fsu",
@@ -315,7 +315,7 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Tallahassee covers most of the large student buildings plus current listings from five local rental companies.",
-  "board": false
+  "board": true
  },
  {
   "id": "umd",
@@ -384,6 +384,6 @@
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "College Park is only the large student and apartment buildings so far; its small landlords rarely publish prices.",
-  "board": false
+  "board": true
  }
 ]

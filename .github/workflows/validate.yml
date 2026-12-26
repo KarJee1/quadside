@@ -12,3 +12,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/validate-data.mjs
+      - run: node scripts/stamp.mjs --check
