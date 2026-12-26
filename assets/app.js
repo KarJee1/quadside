@@ -716,9 +716,9 @@ $('cmpCosts').addEventListener('change', e => { const k = e.target.dataset.c; if
 
 /* ---------- Home ---------- */
 $('hsearch').addEventListener('submit', e => {
-  e.preventDefault(); const t = $('hType').value, n = $('hHood').value;
+  e.preventDefault(); const t = $('hType').value, n = $('hHood').value, before = JSON.stringify(F);
   F = Object.assign({}, DEF, { types: t ? [t] : [], price: +$('hPrice').value, dist: +$('hDist').value, hoods: n ? [n] : [] });
-  $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); apply();
+  $('q').value = $('q2').value = ''; closeAllMenus(); setMapHidden(false); if (JSON.stringify(F) !== before) apply();   // the list is already drawn otherwise
   if (selected) { selected = null; $('detail').hidden = true; watchStreet(); }
   go('apartments');
 });

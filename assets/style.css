@@ -230,6 +230,7 @@ html[data-nav=open] .split:not(:has(.detail:not([hidden]))) .listcol{animation:f
 html[data-nav=close] :is(.display,.hero-lede,.camps,.rent),html[data-nav] .page .view.on{animation:rise .42s var(--ease) backwards}
 html[data-nav=close] :is(.display,.hero-lede){animation-delay:.12s}html[data-nav=close] .camps{animation-delay:.17s}html[data-nav=close] .rent{animation-delay:.22s}
 html[data-nav=page] .page .view.on{animation-duration:.3s}
+.list .row{content-visibility:auto;contain-intrinsic-size:auto 125px}   /* rows out of sight are not laid out, so the first search opens faster */
 .rent-g{animation:fadein .3s linear}
 @keyframes fadeout{to{opacity:0}}
 @keyframes fadein{from{opacity:0}}
