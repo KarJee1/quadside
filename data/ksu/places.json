@@ -1,0 +1,288 @@
+[
+ {
+  "name": "Anderson Hall",
+  "lat": 39.18864,
+  "lng": -96.58103
+ },
+ {
+  "name": "K-State Student Union",
+  "lat": 39.18821,
+  "lng": -96.58257
+ },
+ {
+  "name": "Hale Library",
+  "lat": 39.19063,
+  "lng": -96.58065,
+  "aka": "Main library"
+ },
+ {
+  "name": "Seaton Hall",
+  "lat": 39.18953,
+  "lng": -96.58268,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Regnier Hall",
+  "lat": 39.19015,
+  "lng": -96.58167
+ },
+ {
+  "name": "Holton Hall",
+  "lat": 39.18993,
+  "lng": -96.58003
+ },
+ {
+  "name": "Holtz Hall",
+  "lat": 39.1894,
+  "lng": -96.5813,
+  "aka": "Career center"
+ },
+ {
+  "name": "Fairchild Hall",
+  "lat": 39.18777,
+  "lng": -96.58078
+ },
+ {
+  "name": "Calvin Hall",
+  "lat": 39.18718,
+  "lng": -96.58145
+ },
+ {
+  "name": "Kedzie Hall",
+  "lat": 39.18782,
+  "lng": -96.58148,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Nichols Hall",
+  "lat": 39.18655,
+  "lng": -96.58076
+ },
+ {
+  "name": "Eisenhower Hall",
+  "lat": 39.18961,
+  "lng": -96.58058
+ },
+ {
+  "name": "Dickens Hall",
+  "lat": 39.19045,
+  "lng": -96.5793,
+  "aka": "Statistics"
+ },
+ {
+  "name": "Willard Hall",
+  "lat": 39.19144,
+  "lng": -96.58013
+ },
+ {
+  "name": "Cardwell Hall",
+  "lat": 39.19235,
+  "lng": -96.5822,
+  "aka": "Mathematics and physics"
+ },
+ {
+  "name": "Chemistry & Biochemistry Building",
+  "lat": 39.19138,
+  "lng": -96.5792
+ },
+ {
+  "name": "King Hall",
+  "lat": 39.19187,
+  "lng": -96.57936
+ },
+ {
+  "name": "Burt Hall",
+  "lat": 39.19187,
+  "lng": -96.58243
+ },
+ {
+  "name": "Ackert Hall",
+  "lat": 39.19249,
+  "lng": -96.58456,
+  "aka": "Biology"
+ },
+ {
+  "name": "Chalmers Hall",
+  "lat": 39.19266,
+  "lng": -96.58394,
+  "aka": "Biology"
+ },
+ {
+  "name": "Bushnell Hall",
+  "lat": 39.1929,
+  "lng": -96.58218
+ },
+ {
+  "name": "Justin Hall",
+  "lat": 39.19027,
+  "lng": -96.57793,
+  "aka": "Health and human sciences"
+ },
+ {
+  "name": "Leasure Hall",
+  "lat": 39.19133,
+  "lng": -96.58194
+ },
+ {
+  "name": "Waters Hall",
+  "lat": 39.19233,
+  "lng": -96.58097,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Throckmorton Plant Sciences Center",
+  "lat": 39.19355,
+  "lng": -96.58443
+ },
+ {
+  "name": "Shellenberger Hall",
+  "lat": 39.19251,
+  "lng": -96.57998,
+  "aka": "Grain science"
+ },
+ {
+  "name": "Weber Hall",
+  "lat": 39.1957,
+  "lng": -96.57917
+ },
+ {
+  "name": "Call Hall",
+  "lat": 39.19618,
+  "lng": -96.58133
+ },
+ {
+  "name": "Umberger Hall",
+  "lat": 39.19434,
+  "lng": -96.58204
+ },
+ {
+  "name": "Bluemont Hall",
+  "lat": 39.19002,
+  "lng": -96.57892,
+  "aka": "Education"
+ },
+ {
+  "name": "Leadership Studies Building",
+  "lat": 39.19273,
+  "lng": -96.57934
+ },
+ {
+  "name": "College Of Business Administration Building",
+  "lat": 39.18914,
+  "lng": -96.57724,
+  "aka": "Business"
+ },
+ {
+  "name": "Engineering Hall",
+  "lat": 39.1903,
+  "lng": -96.58476
+ },
+ {
+  "name": "Fiedler Hall",
+  "lat": 39.1907,
+  "lng": -96.58482
+ },
+ {
+  "name": "Rathbone Hall",
+  "lat": 39.19062,
+  "lng": -96.58402
+ },
+ {
+  "name": "Durland Hall",
+  "lat": 39.19009,
+  "lng": -96.58444
+ },
+ {
+  "name": "Ward Hall",
+  "lat": 39.19154,
+  "lng": -96.5829
+ },
+ {
+  "name": "General Richard B. Myers Hall",
+  "lat": 39.19279,
+  "lng": -96.58299
+ },
+ {
+  "name": "Morris Family Multicultural Student Center",
+  "lat": 39.18826,
+  "lng": -96.58195
+ },
+ {
+  "name": "McCain Auditorium",
+  "lat": 39.18719,
+  "lng": -96.57993
+ },
+ {
+  "name": "Beach Museum of Art",
+  "lat": 39.18688,
+  "lng": -96.57881
+ },
+ {
+  "name": "Alumni Center",
+  "lat": 39.18655,
+  "lng": -96.58431
+ },
+ {
+  "name": "International Student Center",
+  "lat": 39.19437,
+  "lng": -96.57986
+ },
+ {
+  "name": "Lafene Health Center",
+  "lat": 39.19175,
+  "lng": -96.59037
+ },
+ {
+  "name": "Ahearn Field House",
+  "lat": 39.18894,
+  "lng": -96.58404
+ },
+ {
+  "name": "Chester E. Peters Recreation Complex",
+  "lat": 39.20041,
+  "lng": -96.58868,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Derby Dining Center",
+  "lat": 39.19419,
+  "lng": -96.5776
+ },
+ {
+  "name": "Kramer Food Center",
+  "lat": 39.19171,
+  "lng": -96.58709
+ },
+ {
+  "name": "Van Zile Hall",
+  "lat": 39.19275,
+  "lng": -96.57695
+ },
+ {
+  "name": "Goodnow Hall",
+  "lat": 39.19237,
+  "lng": -96.58641
+ },
+ {
+  "name": "Marlatt Hall",
+  "lat": 39.19235,
+  "lng": -96.58799
+ },
+ {
+  "name": "Mosier Hall",
+  "lat": 39.19942,
+  "lng": -96.58381,
+  "aka": "Veterinary medicine"
+ },
+ {
+  "name": "Trotter Hall",
+  "lat": 39.19842,
+  "lng": -96.58441,
+  "aka": "Veterinary medicine"
+ },
+ {
+  "name": "Bramlage Coliseum",
+  "lat": 39.20025,
+  "lng": -96.59385
+ }
+]

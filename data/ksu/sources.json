@@ -1,0 +1,17 @@
+{
+ "AL": {
+  "name": "Alliance Property Management, current listings",
+  "url": "https://alliancepropertymgmt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "FR": {
+  "name": "Frontier Property Management, current listings",
+  "url": "https://frontiermhk.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AD": {
+  "name": "Advanced Property Management, current listings",
+  "url": "https://advancedpminc.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

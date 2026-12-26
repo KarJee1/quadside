@@ -658,5 +658,31 @@
     "from": 325
    }
   }
+ },
+ "ksu": {
+  "places": 85,
+  "from": 300,
+  "rent": {
+   "studio": {
+    "middle": 675,
+    "from": 625
+   },
+   "br1": {
+    "middle": 750,
+    "from": 625
+   },
+   "br2": {
+    "middle": 470,
+    "from": 338
+   },
+   "br3": {
+    "middle": 458,
+    "from": 360
+   },
+   "br4plus": {
+    "middle": 450,
+    "from": 300
+   }
+  }
  }
 }
