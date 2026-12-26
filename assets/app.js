@@ -121,7 +121,7 @@ function match(p) {
   if (F.dealOnly && !p.deals.length) return false;
   if (F.savedOnly && !saved.has(p.id)) return false;
   if (F.pet && (p.amenitiesNo || []).includes('pets')) return false;
-  const b = bestPP(p); if (b == null || (b.unk && !F.unk) || b.v > F.price) return false;
+  const b = bestPP(p); if (b == null || (b.unk && !F.unk) || (F.price < 3000 && b.v > F.price)) return false;
   for (const a of F.amen) if ((p.amenitiesNo || []).includes(a) || (!p.amenities.includes(a) && !F.unk)) return false;
   return true;
 }

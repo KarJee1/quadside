@@ -610,5 +610,31 @@
     "from": 549
    }
   }
+ },
+ "ucsb": {
+  "places": 89,
+  "from": 1276,
+  "rent": {
+   "studio": {
+    "middle": 2375,
+    "from": 2150
+   },
+   "br1": {
+    "middle": 2700,
+    "from": 2300
+   },
+   "br2": {
+    "middle": 2350,
+    "from": 1593
+   },
+   "br3": {
+    "middle": 2333,
+    "from": 1692
+   },
+   "br4plus": {
+    "middle": 2249,
+    "from": 1276
+   }
+  }
  }
 }

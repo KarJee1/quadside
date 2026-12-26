@@ -1,0 +1,223 @@
+[
+ {
+  "name": "Storke Tower",
+  "lat": 34.41264,
+  "lng": -119.84839
+ },
+ {
+  "name": "University Center",
+  "lat": 34.41159,
+  "lng": -119.848,
+  "aka": "UCen, student union"
+ },
+ {
+  "name": "Davidson Library",
+  "lat": 34.41379,
+  "lng": -119.84549,
+  "aka": "Main library"
+ },
+ {
+  "name": "Campbell Hall",
+  "lat": 34.41627,
+  "lng": -119.84528
+ },
+ {
+  "name": "Bren Hall",
+  "lat": 34.41317,
+  "lng": -119.84205,
+  "aka": "Environmental science"
+ },
+ {
+  "name": "Broida Hall",
+  "lat": 34.41409,
+  "lng": -119.84312,
+  "aka": "Physics"
+ },
+ {
+  "name": "Buchanan Hall",
+  "lat": 34.41545,
+  "lng": -119.84459
+ },
+ {
+  "name": "Chemistry",
+  "lat": 34.41544,
+  "lng": -119.84266
+ },
+ {
+  "name": "Cheadle Hall",
+  "lat": 34.41627,
+  "lng": -119.84652,
+  "aka": "Administration"
+ },
+ {
+  "name": "College of Creative Studies",
+  "lat": 34.41109,
+  "lng": -119.84584
+ },
+ {
+  "name": "Education",
+  "lat": 34.41513,
+  "lng": -119.85032
+ },
+ {
+  "name": "Elings Hall",
+  "lat": 34.41536,
+  "lng": -119.84001,
+  "aka": "Nanosystems"
+ },
+ {
+  "name": "Ellison Hall",
+  "lat": 34.41557,
+  "lng": -119.84532
+ },
+ {
+  "name": "Embarcadero Hall",
+  "lat": 34.41211,
+  "lng": -119.85577
+ },
+ {
+  "name": "Engineering II",
+  "lat": 34.41487,
+  "lng": -119.84141
+ },
+ {
+  "name": "Engineering Science",
+  "lat": 34.41563,
+  "lng": -119.84185
+ },
+ {
+  "name": "Girvetz Hall",
+  "lat": 34.41356,
+  "lng": -119.84686
+ },
+ {
+  "name": "Harold Frank Hall",
+  "lat": 34.41378,
+  "lng": -119.84141,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Henley Hall",
+  "lat": 34.4171,
+  "lng": -119.8446
+ },
+ {
+  "name": "Humanities and Social Sciences",
+  "lat": 34.41356,
+  "lng": -119.85047
+ },
+ {
+  "name": "Interactive Learning Pavilion",
+  "lat": 34.41255,
+  "lng": -119.84536
+ },
+ {
+  "name": "Isla Vista Theater",
+  "lat": 34.41135,
+  "lng": -119.85501
+ },
+ {
+  "name": "Kerr Hall",
+  "lat": 34.41455,
+  "lng": -119.84685
+ },
+ {
+  "name": "Kohn Hall",
+  "lat": 34.4144,
+  "lng": -119.84053,
+  "aka": "Theoretical physics"
+ },
+ {
+  "name": "Life Sciences",
+  "lat": 34.41188,
+  "lng": -119.8437
+ },
+ {
+  "name": "Marine Science Institute",
+  "lat": 34.40796,
+  "lng": -119.84322
+ },
+ {
+  "name": "Music",
+  "lat": 34.41236,
+  "lng": -119.84718
+ },
+ {
+  "name": "Noble Hall",
+  "lat": 34.41259,
+  "lng": -119.84378,
+  "aka": "Biology"
+ },
+ {
+  "name": "North Hall",
+  "lat": 34.41516,
+  "lng": -119.84648
+ },
+ {
+  "name": "Pardall Center",
+  "lat": 34.41331,
+  "lng": -119.85617
+ },
+ {
+  "name": "Phelps Hall",
+  "lat": 34.41616,
+  "lng": -119.84436
+ },
+ {
+  "name": "Physical Sciences North",
+  "lat": 34.41543,
+  "lng": -119.84363
+ },
+ {
+  "name": "Pollock Theater",
+  "lat": 34.41507,
+  "lng": -119.84885
+ },
+ {
+  "name": "Psychology",
+  "lat": 34.41225,
+  "lng": -119.84504
+ },
+ {
+  "name": "Robertson Gymnasium",
+  "lat": 34.41619,
+  "lng": -119.84928
+ },
+ {
+  "name": "Social Sciences and Media Studies",
+  "lat": 34.41512,
+  "lng": -119.84954
+ },
+ {
+  "name": "South Hall",
+  "lat": 34.41372,
+  "lng": -119.8475,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Student Health Center",
+  "lat": 34.41546,
+  "lng": -119.85263
+ },
+ {
+  "name": "Student Resource Building",
+  "lat": 34.41269,
+  "lng": -119.85264
+ },
+ {
+  "name": "Thunderdome",
+  "lat": 34.41379,
+  "lng": -119.8513
+ },
+ {
+  "name": "Webb Hall",
+  "lat": 34.41339,
+  "lng": -119.84374,
+  "aka": "Earth science"
+ },
+ {
+  "name": "Santa Barbara Hillel",
+  "lat": 34.41551,
+  "lng": -119.85735
+ }
+]
