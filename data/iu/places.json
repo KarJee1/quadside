@@ -1,0 +1,246 @@
+[
+ {
+  "name": "Indiana Memorial Union",
+  "lat": 39.16765,
+  "lng": -86.52354
+ },
+ {
+  "name": "Herman B Wells Library",
+  "lat": 39.17101,
+  "lng": -86.51678
+ },
+ {
+  "name": "Student Building",
+  "lat": 39.16714,
+  "lng": -86.52557
+ },
+ {
+  "name": "Ballantine Hall",
+  "lat": 39.1661,
+  "lng": -86.52133
+ },
+ {
+  "name": "Kelley School of Business",
+  "lat": 39.17257,
+  "lng": -86.51842,
+  "aka": "Hodge Hall"
+ },
+ {
+  "name": "Hodge Hall",
+  "lat": 39.17201,
+  "lng": -86.51836
+ },
+ {
+  "name": "Luddy Hall",
+  "lat": 39.17295,
+  "lng": -86.52306,
+  "aka": "Computer science, informatics"
+ },
+ {
+  "name": "Luddy Center for Artificial Intelligence",
+  "lat": 39.17362,
+  "lng": -86.5218
+ },
+ {
+  "name": "O'Neill School of Public and Environmental Affairs (SPEA)",
+  "lat": 39.17237,
+  "lng": -86.51764,
+  "aka": "SPEA"
+ },
+ {
+  "name": "Global and International Studies Building",
+  "lat": 39.17002,
+  "lng": -86.51749,
+  "aka": "Hamilton Lugar School"
+ },
+ {
+  "name": "Franklin Hall",
+  "lat": 39.16703,
+  "lng": -86.5264,
+  "aka": "Media School"
+ },
+ {
+  "name": "Lowell E. Baier Hall",
+  "lat": 39.16508,
+  "lng": -86.52641,
+  "aka": "Maurer School of Law"
+ },
+ {
+  "name": "Musical Arts Center",
+  "lat": 39.16656,
+  "lng": -86.51758,
+  "aka": "Jacobs School of Music"
+ },
+ {
+  "name": "Simon Music Library and Recital Center",
+  "lat": 39.16533,
+  "lng": -86.51744,
+  "aka": "Jacobs School of Music"
+ },
+ {
+  "name": "Fine Arts Building",
+  "lat": 39.16903,
+  "lng": -86.51896,
+  "aka": "Eskenazi School"
+ },
+ {
+  "name": "Sidney and Lois Eskenazi Museum of Art",
+  "lat": 39.16915,
+  "lng": -86.51972
+ },
+ {
+  "name": "IU Auditorium",
+  "lat": 39.16846,
+  "lng": -86.51794
+ },
+ {
+  "name": "IU Cinema",
+  "lat": 39.16854,
+  "lng": -86.51739
+ },
+ {
+  "name": "Lilly Library",
+  "lat": 39.16791,
+  "lng": -86.51898
+ },
+ {
+  "name": "Biology Building",
+  "lat": 39.16484,
+  "lng": -86.52098
+ },
+ {
+  "name": "Chemistry",
+  "lat": 39.16602,
+  "lng": -86.52273
+ },
+ {
+  "name": "Simon Hall",
+  "lat": 39.16516,
+  "lng": -86.52224,
+  "aka": "Science"
+ },
+ {
+  "name": "Swain East",
+  "lat": 39.16472,
+  "lng": -86.5242,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Swain West",
+  "lat": 39.16479,
+  "lng": -86.52491,
+  "aka": "Physics"
+ },
+ {
+  "name": "Rawles Hall",
+  "lat": 39.16473,
+  "lng": -86.52339,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Geology Building",
+  "lat": 39.17202,
+  "lng": -86.52167
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 39.17206,
+  "lng": -86.52023
+ },
+ {
+  "name": "Morrison Hall",
+  "lat": 39.16549,
+  "lng": -86.51972
+ },
+ {
+  "name": "Woodburn Hall",
+  "lat": 39.16811,
+  "lng": -86.52006
+ },
+ {
+  "name": "Wylie Hall",
+  "lat": 39.16649,
+  "lng": -86.52358,
+  "aka": "Economics"
+ },
+ {
+  "name": "Maxwell Hall",
+  "lat": 39.16705,
+  "lng": -86.52471
+ },
+ {
+  "name": "Bryan Hall",
+  "lat": 39.16611,
+  "lng": -86.52655,
+  "aka": "Administration"
+ },
+ {
+  "name": "School of Public Health",
+  "lat": 39.16921,
+  "lng": -86.52156
+ },
+ {
+  "name": "Student Recreational Sports Center",
+  "lat": 39.17353,
+  "lng": -86.51238,
+  "aka": "SRSC, gym"
+ },
+ {
+  "name": "IU Student Health Center",
+  "lat": 39.17212,
+  "lng": -86.51512
+ },
+ {
+  "name": "Simon Skjodt Assembly Hall",
+  "lat": 39.18085,
+  "lng": -86.52225,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Memorial Stadium",
+  "lat": 39.18097,
+  "lng": -86.52574,
+  "aka": "Football"
+ },
+ {
+  "name": "Wendell W. Wright Education Building",
+  "lat": 39.16713,
+  "lng": -86.51251,
+  "aka": "School of Education"
+ },
+ {
+  "name": "Hutton Honors College",
+  "lat": 39.16876,
+  "lng": -86.52406
+ },
+ {
+  "name": "Forest Quadrangle",
+  "lat": 39.16495,
+  "lng": -86.51245
+ },
+ {
+  "name": "Briscoe Quadrangle",
+  "lat": 39.17836,
+  "lng": -86.51983
+ },
+ {
+  "name": "Teter Quadrangle",
+  "lat": 39.17051,
+  "lng": -86.51343
+ },
+ {
+  "name": "McNutt Quadrangle",
+  "lat": 39.17644,
+  "lng": -86.51981
+ },
+ {
+  "name": "Carl H. Eigenmann Hall",
+  "lat": 39.1709,
+  "lng": -86.50861
+ },
+ {
+  "name": "Cook Family Health Center",
+  "lat": 39.16983,
+  "lng": -86.53831
+ }
+]

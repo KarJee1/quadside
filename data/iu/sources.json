@@ -1,0 +1,42 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "CV": {
+  "name": "Cedarview Management, current listings",
+  "url": "https://cedarview.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BR": {
+  "name": "Bloomington Rentals & Realty, current listings",
+  "url": "https://bloomingtonrentalsrealty.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ },
+ "BW": {
+  "name": "Brawley Property Management, current listings",
+  "url": "https://brawley.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "OM": {
+  "name": "Omega Properties, current listings",
+  "url": "https://omegaproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "OL": {
+  "name": "Olympus Properties, current listings",
+  "url": "https://olympus.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "SG": {
+  "name": "Sarge Rentals, current listings",
+  "url": "https://sargeproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MK": {
+  "name": "Mackie Properties, current listings",
+  "url": "https://cpw.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

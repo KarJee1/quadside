@@ -232,5 +232,31 @@
     "from": 550
    }
   }
+ },
+ "iu": {
+  "places": 261,
+  "from": 381,
+  "rent": {
+   "studio": {
+    "middle": 1117,
+    "from": 675
+   },
+   "br1": {
+    "middle": 1070,
+    "from": 685
+   },
+   "br2": {
+    "middle": 875,
+    "from": 413
+   },
+   "br3": {
+    "middle": 900,
+    "from": 399
+   },
+   "br4plus": {
+    "middle": 1034,
+    "from": 381
+   }
+  }
  }
 }
