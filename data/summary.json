@@ -706,5 +706,53 @@
     "from": 379
    }
   }
+ },
+ "okst": {
+  "places": 81,
+  "from": 367,
+  "rent": {
+   "br1": {
+    "middle": 650,
+    "from": 550
+   },
+   "br2": {
+    "middle": 444,
+    "from": 375
+   },
+   "br3": {
+    "middle": 600,
+    "from": 367
+   },
+   "br4plus": {
+    "middle": 550,
+    "from": 438
+   }
+  }
+ },
+ "bsu": {
+  "places": 69,
+  "from": 315,
+  "rent": {
+   "studio": {
+    "middle": 777,
+    "from": 599
+   },
+   "br1": {
+    "middle": 799,
+    "from": 699
+   },
+   "br2": {
+    "middle": 500,
+    "from": 350
+   },
+   "br3": {
+    "middle": 500,
+    "from": 315
+   },
+   "br4plus": {
+    "middle": 425,
+    "from": 370
+   }
+  }
  }
 }

@@ -1,0 +1,218 @@
+[
+ {
+  "name": "Shafer Tower",
+  "lat": 40.2038,
+  "lng": -85.40801
+ },
+ {
+  "name": "Bracken Library",
+  "lat": 40.20248,
+  "lng": -85.40711,
+  "aka": "Main library"
+ },
+ {
+  "name": "College of Architecture and Planning",
+  "lat": 40.20449,
+  "lng": -85.40699,
+  "aka": "Architecture"
+ },
+ {
+  "name": "David Letterman Communications",
+  "lat": 40.20381,
+  "lng": -85.409,
+  "aka": "Media"
+ },
+ {
+  "name": "Ball Communication",
+  "lat": 40.20325,
+  "lng": -85.40898
+ },
+ {
+  "name": "Robert Bell",
+  "lat": 40.20435,
+  "lng": -85.40883,
+  "aka": "Computer science and mathematics"
+ },
+ {
+  "name": "Art and Journalism",
+  "lat": 40.20238,
+  "lng": -85.40888
+ },
+ {
+  "name": "Whitinger Business",
+  "lat": 40.20348,
+  "lng": -85.40647,
+  "aka": "Business"
+ },
+ {
+  "name": "Teachers College",
+  "lat": 40.2009,
+  "lng": -85.40835,
+  "aka": "Education"
+ },
+ {
+  "name": "Applied Technology",
+  "lat": 40.20098,
+  "lng": -85.40915
+ },
+ {
+  "name": "Cooper Science",
+  "lat": 40.1999,
+  "lng": -85.41173
+ },
+ {
+  "name": "Foundational Sciences",
+  "lat": 40.19898,
+  "lng": -85.40484
+ },
+ {
+  "name": "Health Professions",
+  "lat": 40.19994,
+  "lng": -85.40491
+ },
+ {
+  "name": "Burkhardt Building",
+  "lat": 40.19886,
+  "lng": -85.40819
+ },
+ {
+  "name": "North Quad",
+  "lat": 40.19992,
+  "lng": -85.4087
+ },
+ {
+  "name": "West Quad",
+  "lat": 40.19881,
+  "lng": -85.41283
+ },
+ {
+  "name": "Fine Arts Building",
+  "lat": 40.19986,
+  "lng": -85.41029,
+  "aka": "Museum of art"
+ },
+ {
+  "name": "Music Instruction",
+  "lat": 40.19971,
+  "lng": -85.40685
+ },
+ {
+  "name": "Pruis Hall",
+  "lat": 40.20199,
+  "lng": -85.40631
+ },
+ {
+  "name": "Emens Auditorium",
+  "lat": 40.20117,
+  "lng": -85.40694
+ },
+ {
+  "name": "University Theatre",
+  "lat": 40.20161,
+  "lng": -85.40695
+ },
+ {
+  "name": "Charles W. Brown Planetarium",
+  "lat": 40.19994,
+  "lng": -85.41261
+ },
+ {
+  "name": "Administration",
+  "lat": 40.1983,
+  "lng": -85.40904
+ },
+ {
+  "name": "Lucina Hall",
+  "lat": 40.19817,
+  "lng": -85.41136
+ },
+ {
+  "name": "Honors Building",
+  "lat": 40.1999,
+  "lng": -85.40602
+ },
+ {
+  "name": "Pittenger Student Center",
+  "lat": 40.19711,
+  "lng": -85.40895,
+  "aka": "Student center"
+ },
+ {
+  "name": "Burris School",
+  "lat": 40.19673,
+  "lng": -85.41237
+ },
+ {
+  "name": "Ball Gymnasium",
+  "lat": 40.19933,
+  "lng": -85.41233
+ },
+ {
+  "name": "Jo Ann Gora Student Recreation and Wellness Center",
+  "lat": 40.20555,
+  "lng": -85.40606,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Worthen Arena",
+  "lat": 40.20712,
+  "lng": -85.40615,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Scheumann Stadium",
+  "lat": 40.21562,
+  "lng": -85.41768,
+  "aka": "Football"
+ },
+ {
+  "name": "Alumni Center",
+  "lat": 40.21471,
+  "lng": -85.41836
+ },
+ {
+  "name": "Park Hall",
+  "lat": 40.2021,
+  "lng": -85.40386
+ },
+ {
+  "name": "Studebaker East",
+  "lat": 40.20347,
+  "lng": -85.40156
+ },
+ {
+  "name": "Studebaker West",
+  "lat": 40.20346,
+  "lng": -85.40257
+ },
+ {
+  "name": "Dehority Complex",
+  "lat": 40.20119,
+  "lng": -85.40349
+ },
+ {
+  "name": "Woodworth Complex",
+  "lat": 40.20128,
+  "lng": -85.40508
+ },
+ {
+  "name": "Noyer Complex",
+  "lat": 40.20345,
+  "lng": -85.40512
+ },
+ {
+  "name": "Elliott Hall",
+  "lat": 40.197,
+  "lng": -85.41086
+ },
+ {
+  "name": "North Residence Hall",
+  "lat": 40.20854,
+  "lng": -85.40876
+ },
+ {
+  "name": "IU Health Ball Memorial Hospital",
+  "lat": 40.19681,
+  "lng": -85.41476
+ }
+]

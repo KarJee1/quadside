@@ -1,0 +1,225 @@
+[
+ {
+  "name": "Edmon Low Library",
+  "lat": 36.12303,
+  "lng": -97.0697,
+  "aka": "Main library"
+ },
+ {
+  "name": "Student Union",
+  "lat": 36.12111,
+  "lng": -97.06854
+ },
+ {
+  "name": "Old Central",
+  "lat": 36.12081,
+  "lng": -97.06659
+ },
+ {
+  "name": "Whitehurst",
+  "lat": 36.12198,
+  "lng": -97.07066,
+  "aka": "Graduate College"
+ },
+ {
+  "name": "Life Sciences East",
+  "lat": 36.1232,
+  "lng": -97.07065
+ },
+ {
+  "name": "Life Sciences West",
+  "lat": 36.12303,
+  "lng": -97.07148
+ },
+ {
+  "name": "Willard",
+  "lat": 36.12124,
+  "lng": -97.07118,
+  "aka": "Education"
+ },
+ {
+  "name": "Math Sciences",
+  "lat": 36.12214,
+  "lng": -97.07149
+ },
+ {
+  "name": "Classroom Building",
+  "lat": 36.12197,
+  "lng": -97.06874
+ },
+ {
+  "name": "Engineering North",
+  "lat": 36.12388,
+  "lng": -97.06912
+ },
+ {
+  "name": "Engineering South",
+  "lat": 36.12321,
+  "lng": -97.0686
+ },
+ {
+  "name": "Advanced Technology Research Center",
+  "lat": 36.12386,
+  "lng": -97.06847,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Agricultural Hall",
+  "lat": 36.12534,
+  "lng": -97.07122
+ },
+ {
+  "name": "Animal Science",
+  "lat": 36.12594,
+  "lng": -97.07221
+ },
+ {
+  "name": "Spears School of Business",
+  "lat": 36.12257,
+  "lng": -97.0672,
+  "aka": "Business"
+ },
+ {
+  "name": "Social Sciences and Humanities",
+  "lat": 36.12019,
+  "lng": -97.07233
+ },
+ {
+  "name": "Psychology",
+  "lat": 36.12092,
+  "lng": -97.0726
+ },
+ {
+  "name": "Physical Sciences",
+  "lat": 36.12397,
+  "lng": -97.07054
+ },
+ {
+  "name": "Noble Research Center",
+  "lat": 36.12484,
+  "lng": -97.07009
+ },
+ {
+  "name": "Henry Bellmon Research Center",
+  "lat": 36.12401,
+  "lng": -97.07143
+ },
+ {
+  "name": "General Academic Building",
+  "lat": 36.12213,
+  "lng": -97.06728
+ },
+ {
+  "name": "Seretean Center for Performing Arts",
+  "lat": 36.12116,
+  "lng": -97.06566
+ },
+ {
+  "name": "McKnight Center for the Performing Arts",
+  "lat": 36.11889,
+  "lng": -97.0673
+ },
+ {
+  "name": "Donald W. Reynold School of Architecture",
+  "lat": 36.12383,
+  "lng": -97.06657,
+  "aka": "Architecture"
+ },
+ {
+  "name": "Bartlett Center",
+  "lat": 36.12216,
+  "lng": -97.06561,
+  "aka": "Art"
+ },
+ {
+  "name": "Paul Miller Journalism",
+  "lat": 36.12066,
+  "lng": -97.06831,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Gundersen Hall",
+  "lat": 36.12144,
+  "lng": -97.06731
+ },
+ {
+  "name": "Morrill Hall",
+  "lat": 36.12214,
+  "lng": -97.06652,
+  "aka": "English"
+ },
+ {
+  "name": "Nancy Randolph Davis",
+  "lat": 36.12258,
+  "lng": -97.0724,
+  "aka": "Human sciences"
+ },
+ {
+  "name": "Wes Watkins Center",
+  "lat": 36.12735,
+  "lng": -97.06876
+ },
+ {
+  "name": "Alumni Center",
+  "lat": 36.1208,
+  "lng": -97.06732
+ },
+ {
+  "name": "University Health Services",
+  "lat": 36.12499,
+  "lng": -97.07397
+ },
+ {
+  "name": "Colvin Recreation Center",
+  "lat": 36.12605,
+  "lng": -97.07731,
+  "aka": "Rec center"
+ },
+ {
+  "name": "Boone Pickens Stadium",
+  "lat": 36.12569,
+  "lng": -97.0668
+ },
+ {
+  "name": "Gallagher-Iba Arena",
+  "lat": 36.12573,
+  "lng": -97.06515
+ },
+ {
+  "name": "O'brate Stadium",
+  "lat": 36.13127,
+  "lng": -97.06877,
+  "aka": "Baseball"
+ },
+ {
+  "name": "Bennett Memorial Chapel",
+  "lat": 36.12003,
+  "lng": -97.06779
+ },
+ {
+  "name": "Stout Hall",
+  "lat": 36.1202,
+  "lng": -97.07343
+ },
+ {
+  "name": "Bennett Hall",
+  "lat": 36.12742,
+  "lng": -97.06383
+ },
+ {
+  "name": "Drummond Hall",
+  "lat": 36.12347,
+  "lng": -97.07383
+ },
+ {
+  "name": "Kerr Hall",
+  "lat": 36.12433,
+  "lng": -97.07383
+ },
+ {
+  "name": "McElroy Hall",
+  "lat": 36.12398,
+  "lng": -97.08226,
+  "aka": "Veterinary medicine"
+ }
+]
