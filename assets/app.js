@@ -202,6 +202,7 @@ async function lookAround(p) {
     if (m.status !== 'OK' || selected !== p.id || !box.isConnected) return;
     const r = Math.PI / 180, dl = (p.lng - m.location.lng) * r, a = m.location.lat * r, b = p.lat * r, face = (Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360;
     box.innerHTML = `<iframe title="Street View of ${esc(p.address)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&pano=${encodeURIComponent(m.pano_id)}&heading=${Math.round(face)}&pitch=8&fov=80"></iframe>`;
+    drawMini(p);   // the layout widens for the street view
   } catch (e) {}   // the still picture stays
 }
 // Other pictures of the open listing, as a strip under the first one.
