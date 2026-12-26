@@ -1,0 +1,241 @@
+[
+ {
+  "name": "Hatcher Graduate Library",
+  "lat": 42.2762,
+  "lng": -83.7382
+ },
+ {
+  "name": "Shapiro Undergraduate Library",
+  "lat": 42.27562,
+  "lng": -83.73718,
+  "aka": "The UgLi"
+ },
+ {
+  "name": "Michigan Union",
+  "lat": 42.27516,
+  "lng": -83.74156,
+  "aka": "Student union"
+ },
+ {
+  "name": "Michigan League",
+  "lat": 42.27931,
+  "lng": -83.73757
+ },
+ {
+  "name": "Angell Hall",
+  "lat": 42.2767,
+  "lng": -83.73986
+ },
+ {
+  "name": "Mason Hall",
+  "lat": 42.27706,
+  "lng": -83.7395
+ },
+ {
+  "name": "Haven Hall",
+  "lat": 42.27646,
+  "lng": -83.73923
+ },
+ {
+  "name": "Tisch Hall",
+  "lat": 42.27628,
+  "lng": -83.73959
+ },
+ {
+  "name": "East Hall",
+  "lat": 42.27576,
+  "lng": -83.7352,
+  "aka": "Math, psychology"
+ },
+ {
+  "name": "West Hall",
+  "lat": 42.2759,
+  "lng": -83.73635
+ },
+ {
+  "name": "Weiser Hall",
+  "lat": 42.27649,
+  "lng": -83.73501
+ },
+ {
+  "name": "Lorch Hall",
+  "lat": 42.27374,
+  "lng": -83.73745,
+  "aka": "Economics"
+ },
+ {
+  "name": "Tappan Hall",
+  "lat": 42.27549,
+  "lng": -83.73928
+ },
+ {
+  "name": "Randall Lab",
+  "lat": 42.27678,
+  "lng": -83.73635,
+  "aka": "Physics"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 42.27805,
+  "lng": -83.73699
+ },
+ {
+  "name": "Biological Sciences Building",
+  "lat": 42.27897,
+  "lng": -83.73446
+ },
+ {
+  "name": "Undergraduate Science Building",
+  "lat": 42.27991,
+  "lng": -83.73506
+ },
+ {
+  "name": "Central Campus Classroom Building",
+  "lat": 42.27794,
+  "lng": -83.73397
+ },
+ {
+  "name": "Modern Languages Building",
+  "lat": 42.27988,
+  "lng": -83.73908,
+  "aka": "MLB"
+ },
+ {
+  "name": "North Quadrangle",
+  "lat": 42.28076,
+  "lng": -83.74008,
+  "aka": "School of Information"
+ },
+ {
+  "name": "Rackham Building",
+  "lat": 42.28084,
+  "lng": -83.73829,
+  "aka": "Graduate school"
+ },
+ {
+  "name": "Hill Auditorium",
+  "lat": 42.27915,
+  "lng": -83.73907
+ },
+ {
+  "name": "Burton Memorial Tower",
+  "lat": 42.27945,
+  "lng": -83.73871
+ },
+ {
+  "name": "Ross School of Business",
+  "lat": 42.27267,
+  "lng": -83.7376
+ },
+ {
+  "name": "Weill Hall",
+  "lat": 42.2724,
+  "lng": -83.74031,
+  "aka": "Ford School of Public Policy"
+ },
+ {
+  "name": "Hutchins Hall",
+  "lat": 42.27365,
+  "lng": -83.74023,
+  "aka": "Law School"
+ },
+ {
+  "name": "School of Social Work",
+  "lat": 42.2746,
+  "lng": -83.73646
+ },
+ {
+  "name": "School of Education Building",
+  "lat": 42.27387,
+  "lng": -83.73643
+ },
+ {
+  "name": "School of Kinesiology Building",
+  "lat": 42.27808,
+  "lng": -83.73892
+ },
+ {
+  "name": "Dental Building and Kellogg Institute",
+  "lat": 42.27925,
+  "lng": -83.73613,
+  "aka": "Dentistry"
+ },
+ {
+  "name": "College of Pharmacy Building",
+  "lat": 42.28158,
+  "lng": -83.73631
+ },
+ {
+  "name": "School of Nursing Building",
+  "lat": 42.28396,
+  "lng": -83.73773
+ },
+ {
+  "name": "Thomas Francis Jr. Public Health Building",
+  "lat": 42.28024,
+  "lng": -83.73001,
+  "aka": "School of Public Health"
+ },
+ {
+  "name": "Medical Science Unit II",
+  "lat": 42.28405,
+  "lng": -83.73382,
+  "aka": "Medical School"
+ },
+ {
+  "name": "University Hospital",
+  "lat": 42.28463,
+  "lng": -83.72939
+ },
+ {
+  "name": "Mott Children's Hospital",
+  "lat": 42.28205,
+  "lng": -83.72744
+ },
+ {
+  "name": "University Health Services Clinic",
+  "lat": 42.27976,
+  "lng": -83.73669,
+  "aka": "Student health"
+ },
+ {
+  "name": "University of Michigan Museum of Art",
+  "lat": 42.27559,
+  "lng": -83.73983,
+  "aka": "UMMA"
+ },
+ {
+  "name": "Power Center",
+  "lat": 42.2808,
+  "lng": -83.7358
+ },
+ {
+  "name": "Hadley Family Recreation & Well-Being Center",
+  "lat": 42.27818,
+  "lng": -83.73278,
+  "aka": "Gym"
+ },
+ {
+  "name": "Intramural Sports Building",
+  "lat": 42.26939,
+  "lng": -83.74224,
+  "aka": "Gym"
+ },
+ {
+  "name": "Michigan Stadium",
+  "lat": 42.26588,
+  "lng": -83.7487,
+  "aka": "The Big House"
+ },
+ {
+  "name": "Yost Ice Arena",
+  "lat": 42.26762,
+  "lng": -83.74103
+ },
+ {
+  "name": "Earl V. Moore Building",
+  "lat": 42.29025,
+  "lng": -83.72101,
+  "aka": "School of Music, North Campus"
+ }
+]

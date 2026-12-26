@@ -1,0 +1,213 @@
+[
+ {
+  "name": "Kirkland Hall",
+  "lat": 36.14821,
+  "lng": -86.8028,
+  "aka": "Administration"
+ },
+ {
+  "name": "Heard Library",
+  "lat": 36.14572,
+  "lng": -86.80025,
+  "aka": "Main library"
+ },
+ {
+  "name": "Sarratt Student Center",
+  "lat": 36.14639,
+  "lng": -86.80359
+ },
+ {
+  "name": "Rand Hall",
+  "lat": 36.14643,
+  "lng": -86.80305,
+  "aka": "Dining"
+ },
+ {
+  "name": "Buttrick Hall",
+  "lat": 36.14582,
+  "lng": -86.80257
+ },
+ {
+  "name": "Benson Science Hall",
+  "lat": 36.1471,
+  "lng": -86.80206
+ },
+ {
+  "name": "Neely Auditorium",
+  "lat": 36.1474,
+  "lng": -86.80301
+ },
+ {
+  "name": "Furman Hall",
+  "lat": 36.14796,
+  "lng": -86.80134
+ },
+ {
+  "name": "Calhoun Hall",
+  "lat": 36.14726,
+  "lng": -86.80144
+ },
+ {
+  "name": "Garland Hall",
+  "lat": 36.14652,
+  "lng": -86.80148
+ },
+ {
+  "name": "Wilson Hall",
+  "lat": 36.14894,
+  "lng": -86.80071,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Cohen Memorial Hall",
+  "lat": 36.14155,
+  "lng": -86.7994
+ },
+ {
+  "name": "Stevenson Center",
+  "lat": 36.14466,
+  "lng": -86.80189,
+  "aka": "Science library, math"
+ },
+ {
+  "name": "Featheringill-Jacobs Hall",
+  "lat": 36.14478,
+  "lng": -86.80312,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Olin Hall",
+  "lat": 36.14295,
+  "lng": -86.80527,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Science and Engineering Building",
+  "lat": 36.14297,
+  "lng": -86.80587
+ },
+ {
+  "name": "Owen Graduate School of Management",
+  "lat": 36.14714,
+  "lng": -86.80002,
+  "aka": "Business"
+ },
+ {
+  "name": "Vanderbilt Law School",
+  "lat": 36.148,
+  "lng": -86.80034
+ },
+ {
+  "name": "Divinity School",
+  "lat": 36.14654,
+  "lng": -86.80077
+ },
+ {
+  "name": "Light Hall",
+  "lat": 36.14219,
+  "lng": -86.80244,
+  "aka": "Medicine"
+ },
+ {
+  "name": "Eskind Biomedical Library",
+  "lat": 36.14315,
+  "lng": -86.80245
+ },
+ {
+  "name": "Langford Auditorium",
+  "lat": 36.14272,
+  "lng": -86.80246
+ },
+ {
+  "name": "Vanderbilt Hospital",
+  "lat": 36.14185,
+  "lng": -86.80175
+ },
+ {
+  "name": "Frist Hall",
+  "lat": 36.1452,
+  "lng": -86.80061,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Kissam Center",
+  "lat": 36.14944,
+  "lng": -86.8018
+ },
+ {
+  "name": "Commons Center",
+  "lat": 36.14179,
+  "lng": -86.79712,
+  "aka": "Dining, first-year campus"
+ },
+ {
+  "name": "Peabody Library",
+  "lat": 36.14249,
+  "lng": -86.7992
+ },
+ {
+  "name": "Wyatt Center",
+  "lat": 36.13999,
+  "lng": -86.79901,
+  "aka": "Peabody College"
+ },
+ {
+  "name": "Hobbs Laboratory",
+  "lat": 36.1414,
+  "lng": -86.7978,
+  "aka": "Peabody College"
+ },
+ {
+  "name": "Mayborn Building",
+  "lat": 36.14252,
+  "lng": -86.79768
+ },
+ {
+  "name": "Payne Building",
+  "lat": 36.1424,
+  "lng": -86.79818
+ },
+ {
+  "name": "Blair School of Music",
+  "lat": 36.1386,
+  "lng": -86.80622
+ },
+ {
+  "name": "Memorial Gymnasium",
+  "lat": 36.1445,
+  "lng": -86.80731,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Student Life Center",
+  "lat": 36.14439,
+  "lng": -86.80588
+ },
+ {
+  "name": "Vanderbilt Recreation and Wellness Center",
+  "lat": 36.14021,
+  "lng": -86.8085,
+  "aka": "Gym"
+ },
+ {
+  "name": "Ingram Studio Art Center",
+  "lat": 36.14389,
+  "lng": -86.80536
+ },
+ {
+  "name": "Alumni Hall",
+  "lat": 36.14795,
+  "lng": -86.80333
+ },
+ {
+  "name": "McGugin Center",
+  "lat": 36.14252,
+  "lng": -86.80898
+ },
+ {
+  "name": "Zerfoss Health Center",
+  "lat": 36.14388,
+  "lng": -86.80198,
+  "aka": "Student health"
+ }
+]

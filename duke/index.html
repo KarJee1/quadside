@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://basemap.nationalmap.gov https://maps.googleapis.com https://thumb.wikimedia.org https://www.muinzerclosetocampus.com; connect-src 'self' https://ltgqazefprjjeqwhmvxn.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com; base-uri 'none'; form-action 'self'">
+<title>Quadmere: Campus Apartments</title>
+<meta name="description" content="Find student apartments within five miles of campus. Compare rent for every floor plan, see current deals, and meet verified student roommates.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quadmere"><meta property="og:url" content="https://quadmere.com/">
+<meta property="og:title" content="Quadmere: Campus Apartments"><meta property="og:description" content="Find student apartments within five miles of campus. Compare rent for every floor plan, see current deals, and meet verified student roommates.">
+<meta property="og:image" content="https://quadmere.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Quadmere. Campus apartments, priced by floor plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=122c69c5">
+</head>
+<body>
+<header class="bar">
+ <a class="logo" href="#home" aria-label="Quadmere home"><span class="mark" aria-hidden="true"></span><span class="word">Quadmere</span></a>
+ <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search buildings, streets, companies" aria-label="Search listings"></label>
+ <nav aria-label="Sections"><a href="#apartments">Search</a><a href="#deals">Deals</a><a href="#roommates">Roommates</a><a href="#about">About</a></nav>
+ <select id="campus" aria-label="Campus"></select>
+</header>
+
+<section class="view" id="v-home">
+ <div class="home">
+  <div class="home-in">
+   <h1 class="display">Find your place<br>near campus.</h1>
+   <p class="hero-lede" id="heroLede">Apartments within five miles of campus, priced by floor plan.</p>
+   <form class="hsearch" id="hsearch" role="search">
+    <label><span>Campus</span><select id="hCampus"></select></label>
+    <label><span>Floor plan</span><select id="hType"><option value="">Any</option><option value="studio">Studio</option><option value="br1">1 bedroom</option><option value="br2">2 bedrooms</option><option value="br3">3 bedrooms</option><option value="br4plus">4+ bedrooms</option></select></label>
+    <label><span>Max per person</span><select id="hPrice"><option value="3000">Any price</option><option value="700">$700</option><option value="900">$900</option><option value="1100">$1,100</option><option value="1400">$1,400</option><option value="1800">$1,800</option></select></label>
+    <label><span>Distance</span><select id="hDist"><option value="5">Anywhere</option><option value="0.5">Half a mile</option><option value="1">1 mile</option><option value="2">2 miles</option><option value="3">3 miles</option></select></label>
+    <label><span>Neighborhood</span><select id="hHood"><option value="">All</option></select></label>
+    <button class="btn big" type="submit">Search</button>
+   </form>
+  </div>
+  <div class="camps" id="hCamps" role="navigation" aria-label="Campuses"></div>
+  <div class="rent" id="hRent" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="view" id="v-apartments">
+ <div class="pills" id="pills" role="toolbar" aria-label="Filters"></div>
+ <div class="pop" id="pop" hidden role="dialog" aria-label="Filter options"></div>
+ <div class="split" id="split">
+  <div class="mapcol">
+   <div class="map" id="map"><div class="satl" id="sat" hidden></div><svg id="msvg" role="img" aria-label="Map of listings around campus"></svg>
+    <div class="mapctl"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+    <div class="mapview"><button type="button" class="seg" data-z="campus" aria-pressed="true">Campus</button><button type="button" class="seg" data-z="all" aria-pressed="false">All 5 miles</button></div>
+    <div class="mapview base" role="group" aria-label="Map style"><button type="button" class="seg" data-base="map" aria-pressed="true">Map</button><button type="button" class="seg" data-base="sat" aria-pressed="false">Satellite</button></div>
+    <div class="pickbar" id="pickbar" hidden role="status">Click the spot to measure from <button type="button">Cancel</button></div>
+    <p class="mapnote" id="mapnote"></p>
+   </div>
+  </div>
+  <div class="listcol">
+   <label class="search msearch"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q2" placeholder="Search buildings, streets, companies" aria-label="Search listings"></label>
+   <div class="listhead"><div><h1 id="count">Loading listings…</h1><p class="sub" id="countSub"></p><button type="button" class="tlink" id="fromBtn" aria-haspopup="dialog"></button></div>
+    <div class="lhr"><button type="button" class="btn ghost sm" id="mapTog" aria-pressed="false">Hide map</button><label class="sortl">Sort <select id="sort"><option value="dist">Closest</option><option value="price">Cheapest per person</option><option value="deal">Deals first</option><option value="name">A to Z</option></select></label></div></div>
+   <div id="list" class="list"></div>
+   <aside class="detail" id="detail" hidden aria-label="Listing details"></aside>
+  </div>
+ </div>
+ <button type="button" class="mobtog" id="mobtog">Show map</button>
+</section>
+
+<main class="page">
+<section class="view" id="v-deals">
+ <h2 class="h">Deals right now</h2>
+ <p class="lede">Specials grouped by management company. Each shows where it was seen and when, so confirm with the leasing office before you sign.</p>
+ <div class="segs" id="dealKind"></div>
+ <div id="dealList" class="dgrid"></div>
+</section>
+
+<section class="view" id="v-compare">
+ <h2 class="h">Compare</h2>
+ <p class="lede">Up to four places side by side, from the ones you saved. Rents are per person, and the lowest in each row is in bold.</p>
+ <div class="chips" id="cmpPick"></div>
+ <div class="ticks" id="cmpCosts"></div>
+ <div id="cmpTable"></div>
+</section>
+
+<section class="view" id="v-roommates">
+ <h2 class="h">Find a roommate</h2>
+ <p class="lede" id="rmStatus">Only verified students can see and post. Sign in with your university email to get started.</p>
+ <div class="auth" id="authBox">
+  <div id="signedOut"><b>Verify your student email</b>
+   <form class="inline" id="authForm"><input type="email" id="authEmail" placeholder="you@university.edu" required aria-label="University email"><button class="btn" type="submit">Email me a code</button></form>
+   <div id="botCheck" hidden></div>
+   <form class="inline" id="codeForm" hidden><input type="text" id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" required aria-label="Code from the email"><button class="btn ghost" type="submit">Sign in with code</button></form>
+   <p class="note" id="authMsg" role="status">We send a one-time code. No password needed.</p><p class="note">By signing in you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p></div>
+  <div id="signedIn" hidden class="inline between"><span>Signed in as <b id="whoami"></b></span><button class="btn ghost" type="button" id="signOut">Sign out</button></div>
+ </div>
+ <div class="cols" id="rmArea" hidden>
+  <form class="form" id="rmForm" autocomplete="off">
+   <b class="ft" id="rmFormTitle">Your post</b>
+   <div class="two"><label>First name or handle<input type="text" id="rName" maxlength="40" required></label><label>Year<select id="rYear"><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Grad student</option><option>Other</option></select></label></div>
+   <div class="two"><label>Max rent per person ($)<input type="number" id="rBudget" min="200" max="4000" step="25" value="900" required></label><label>Move-in<select id="rMove"></select></label></div>
+   <label>What you are after<select id="rKind"><option value="have">I have a place and need roommates</option><option value="need">I need a place and roommates</option><option value="group">Forming a group to sign together</option></select></label>
+   <div><span class="lbl">Areas</span><div class="chips" id="rAreas"></div></div>
+   <div><span class="lbl">How you live</span><div class="chips" id="rTags"></div></div>
+   <label>A few words<textarea id="rAbout" rows="3" maxlength="400" placeholder="Major, schedule, what you want in a roommate"></textarea></label>
+   <label>How to reach you<input type="text" id="rContact" maxlength="80" placeholder="School email, Instagram or Discord" required></label>
+   <p class="note" id="rPrivacy">Only signed-in students of your campus with a verified university email can read your post. Share a school email or social handle rather than a phone number or address.</p>
+   <div class="inline"><button class="btn" type="submit">Save post</button><button class="btn ghost" type="button" id="rDel" hidden>Remove my post</button></div>
+   <p class="note" id="rMsg" role="status"></p>
+  </form>
+  <div>
+   <div class="inline between" style="margin-bottom:12px"><b class="ft" id="rmCount">Posts</b><select id="rmFilter" aria-label="Filter posts"><option value="">Everyone</option><option value="have">Has a place</option><option value="need">Needs a place</option><option value="group">Forming a group</option></select></div>
+   <div id="rmList" class="rmlist"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-about">
+ <h2 class="h">Where these numbers come from</h2>
+ <p class="lede">Every price here comes from the landlord's own website or leasing page, listed below for <span data-put="campus"></span> with the date it was last checked. Nothing is copied from apartment listing sites. Prices are the lowest advertised rent for each floor plan, and any price older than 45 days is flagged. Where a landlord lists both, the price shown is for August 2027 and any earlier units are noted.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Checked</th><th>Listings</th></tr></thead><tbody id="srcRows"></tbody></table></div>
+ <h3>How to read a price</h3>
+ <p class="lede">Student buildings that lease by the bed quote rent per person, so "4BR $829" means $829 for your room. Whole-unit rentals quote rent for the apartment, and Quadmere also shows an even split per person. Where a page did not say which, the basis was inferred from its price pattern and the listing says so. "Any plan" means the page gave one starting price without a floor plan.</p>
+ <h3>What is missing</h3>
+ <p class="lede"><span data-put="coverage"></span> Buildings that publish no prices, houses, sublets and many small private landlords are not included. Anything a page does not mention counts as unknown rather than no; turn on "Include unknowns" under More to see those places. Monthly totals only add fees a landlord publishes, so ask about anything marked as not listed.</p>
+ <h3>Maps and distances</h3>
+ <p class="lede">Distances are straight-line from <span data-put="center"></span>, or from any point you choose; walk times assume 3 mph on a route 25% longer than straight-line. Pins come from public address records, the US Census address finder, OpenStreetMap or the landlord's own map, and can be off by a building or two. Street and building data © OpenStreetMap contributors, some of it through the Overture Maps Foundation. Pictures are views from above by the USDA and USGS, so newer buildings may not appear.</p>
+ <h3>Who runs this</h3>
+ <p class="lede">Quadmere is an independent site. It is not affiliated with, endorsed by or sponsored by <span data-put="all"></span>, or by any landlord, building or brand named here. Names are used only to say which place a price belongs to. Own or manage one of these properties? <a href="#removal">Ask for a correction or removal</a>.</p>
+</section>
+
+<section class="view legal" id="v-terms">
+ <h2 class="h">Terms of use</h2>
+ <p class="lede">Last updated December 25, 2026. By using Quadmere you agree to these terms. If you do not agree, please do not use the site.</p>
+ <h3>What Quadmere is</h3>
+ <p class="lede">A free search tool that gathers rents landlords have published, with a link to each source. Quadmere is not a landlord, broker, real estate agent or property manager. It does not show apartments, take applications, handle money or take part in any lease, and it does not recommend any property.</p>
+ <h3>Check before you sign</h3>
+ <p class="lede">Prices, fees, deals, amenities, distances and locations can be wrong, incomplete or out of date. They are not an offer, and a unit shown here may not be available. Confirm everything with the leasing office, and read the lease, before you pay or sign anything.</p>
+ <h3>Roommate board</h3>
+ <p class="lede">You must be at least 18 and a student using your own university email. Be truthful, post only about yourself, and do not post anything unlawful, harassing, discriminatory or misleading, or anyone else's private information. Fair housing laws apply to housing posts. A university email shows only that someone has that address: Quadmere does not run background checks and does not vouch for anyone. Meet in public first, and never send money to someone you have not met. Posts that break these rules can be removed, and access can be ended.</p>
+ <h3>Fair use of the site</h3>
+ <p class="lede">Do not try to break in, get around the student check, overload the site, or collect other people's roommate posts.</p>
+ <h3>Names and links</h3>
+ <p class="lede">University, building and company names belong to their owners. Quadmere is not affiliated with or endorsed by any of them. Links lead to sites Quadmere does not control. Street views come from Google Maps and are covered by the <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Google Maps terms</a>. Owners can <a href="#removal">ask for a correction or removal</a> at any time.</p>
+ <h3>No warranty, limited liability</h3>
+ <p class="lede">The site is provided "as is" and "as available", without warranties of any kind, to the extent the law allows. To the same extent, Quadmere and the people who run it are not liable for indirect or consequential losses, or for losses that come from relying on information here, from a lease or property, or from dealings between users. Nothing here limits rights that the law does not allow to be limited.</p>
+ <h3>Changes</h3>
+ <p class="lede">These terms may change. The date above shows the latest version, and continuing to use the site means you accept it.</p>
+</section>
+
+<section class="view legal" id="v-privacy">
+ <h2 class="h">Privacy</h2>
+ <p class="lede">Last updated December 26, 2026. Quadmere collects as little as it can. There are no ads and no analytics trackers, and your information is not sold.</p>
+ <h3>Searching</h3>
+ <p class="lede">You can search without an account. Your filters, saved places, chosen campus and distance point stay in your own browser.</p>
+ <h3>Signing in and roommate posts</h3>
+ <p class="lede">If you sign in, your university email address is stored to run your account. If you post on the roommate board, what you write is stored and shown to signed-in students of your campus, including the contact you give. Your sign-in email is not shown to them. Remove your post at any time with "Remove my post". To delete your account too, send a request through the <a href="#removal">request form</a> and include the email you signed in with.</p>
+ <h3>Reports and requests</h3>
+ <p class="lede">If you report a mistake or send a request, what you type is stored so it can be handled. Leave out anything you would not want kept.</p>
+ <h3>Services that help run the site</h3>
+ <p class="lede">These companies process data to do their part, and your browser contacts some of them directly, which shares your IP address: GitHub (hosting), Supabase (accounts and database), Amazon Web Services (sign-in emails), Google Fonts (typefaces), the US Geological Survey (satellite pictures), OpenStreetMap (address search, only when you look one up), Wikimedia Commons and a landlord’s own website (some building photos) and Google Maps (the street view when you open a listing, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>). Accounts and roommate posts are backed up nightly, and each backup is deleted after 30 days, so something you delete can stay in a backup for up to 30 days. If the sign-in bot check is on, Cloudflare runs it.</p>
+ <h3>Age and changes</h3>
+ <p class="lede">The roommate board is for students 18 and older. If this policy changes, the date above will change with it.</p>
+</section>
+
+<section class="view legal" id="v-removal">
+ <h2 class="h">Corrections and removals</h2>
+ <p class="lede">Own or manage a property listed here, or see something that belongs to you? Tell us what to fix or take down. Use this form for account deletion too.</p>
+ <form class="form" id="removalForm" autocomplete="off">
+  <label>Property or page<input type="text" id="rmvWhat" maxlength="120" required placeholder="Building name and address"></label>
+  <label>Your name and a way to reach you<input type="text" id="rmvWho" maxlength="120" required placeholder="Name, role, email"></label>
+  <label>What should change<textarea id="rmvText" rows="4" minlength="3" maxlength="300" required placeholder="Remove the listing, correct a price, or something else"></textarea></label>
+  <div class="inline"><button class="btn" type="submit">Send request</button></div>
+  <p class="note" id="rmvMsg" role="status"></p>
+ </form>
+</section>
+</main>
+<footer class="foot" id="foot"><p>Independent, and not affiliated with any university or landlord. Always confirm prices with the leasing office.</p><nav aria-label="Legal"><a href="#about">Sources</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#removal">Corrections and removals</a></nav></footer>
+<script src="/assets/vendor/supabase-2.121.0.js"></script>
+<script src="/config.js?v=14ce27d3"></script>
+<script src="/assets/app.js?v=9656a8b0"></script>
+</body>
+</html>

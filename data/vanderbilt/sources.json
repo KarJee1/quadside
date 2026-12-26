@@ -1,0 +1,57 @@
+{
+ "WG": {
+  "name": "The Wilson Group, current listings",
+  "url": "https://wilsongroup.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RN": {
+  "name": "Renew, current listings",
+  "url": "https://renewtn.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BR": {
+  "name": "Bryant Property Management, current listings",
+  "url": "https://bryant.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BW": {
+  "name": "BWE Realty, current listings",
+  "url": "https://bwerealtypm.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "TH": {
+  "name": "Tarkington & Harwell, current listings",
+  "url": "https://tarkingtonandharwell.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "SY": {
+  "name": "Synergy Real Estate, current listings",
+  "url": "https://synergyrealestate.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MM": {
+  "name": "MM Intown, current listings",
+  "url": "https://mmintown.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AF": {
+  "name": "Alexander Forrest, current listings",
+  "url": "https://alexanderforrest.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "SK": {
+  "name": "Sky Property Management, current listings",
+  "url": "https://skypm.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BG": {
+  "name": "Browning-Gordon & Company, current listings",
+  "url": "https://www.browning-gordon.com/nashville-homes-for-rent",
+  "seen": "2026-12-26"
+ },
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ }
+}

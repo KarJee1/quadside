@@ -2992,5 +2992,218 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Burlington covers current listings from two local rental companies. Leases there usually start in June. Many other landlords are not listed yet.",
   "board": true
+ },
+ {
+  "id": "duke",
+  "name": "Duke University",
+  "short": "Duke",
+  "state": "NC",
+  "center": {
+   "lat": 36.00188,
+   "lng": -78.94023,
+   "label": "Duke Chapel"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "duke.edu"
+  ],
+  "emailHint": "you@duke.edu",
+  "city": "Durham",
+  "neighborhoods": [
+   "Erwin Road & West Campus",
+   "Ninth Street & Trinity Park",
+   "Burch Avenue & West End",
+   "Downtown",
+   "North Durham",
+   "East Durham",
+   "South Durham"
+  ],
+  "areas": [
+   "Erwin Road & West Campus",
+   "Ninth Street & Trinity Park",
+   "Burch Avenue & West End",
+   "Downtown",
+   "North Durham",
+   "East Durham",
+   "South Durham"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "DURHAM",
+     "lat": 35.996,
+     "lng": -78.901,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "NINTH STREET",
+     "lat": 36.0095,
+     "lng": -78.922
+    },
+    {
+     "label": "ERWIN ROAD",
+     "lat": 36.009,
+     "lng": -78.95
+    },
+    {
+     "label": "SOUTH DURHAM",
+     "lat": 35.965,
+     "lng": -78.91
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Durham covers ten local rental companies and the larger buildings near campus. Most places are listed as available now, not yet for fall. Many other landlords are not listed yet.",
+  "board": false
+ },
+ {
+  "id": "vanderbilt",
+  "name": "Vanderbilt University",
+  "short": "Vandy",
+  "state": "TN",
+  "center": {
+   "lat": 36.14821,
+   "lng": -86.8028,
+   "label": "Kirkland Hall"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "vanderbilt.edu"
+  ],
+  "emailHint": "you@vanderbilt.edu",
+  "city": "Nashville",
+  "neighborhoods": [
+   "West End & Sylvan Park",
+   "Midtown & Music Row",
+   "Hillsboro Village & Belmont",
+   "Downtown & The Gulch",
+   "North Nashville",
+   "East Nashville",
+   "Green Hills",
+   "South Nashville"
+  ],
+  "areas": [
+   "West End & Sylvan Park",
+   "Midtown & Music Row",
+   "Hillsboro Village & Belmont",
+   "Downtown & The Gulch",
+   "North Nashville",
+   "East Nashville",
+   "Green Hills",
+   "South Nashville"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "NASHVILLE",
+     "lat": 36.164,
+     "lng": -86.781,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "HILLSBORO VILLAGE",
+     "lat": 36.135,
+     "lng": -86.801
+    },
+    {
+     "label": "SYLVAN PARK",
+     "lat": 36.145,
+     "lng": -86.845
+    },
+    {
+     "label": "EAST NASHVILLE",
+     "lat": 36.18,
+     "lng": -86.748
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Nashville covers ten local rental companies and the larger buildings near campus. Most places are listed as available now, not yet for fall. Many other landlords are not listed yet.",
+  "board": false
+ },
+ {
+  "id": "umich",
+  "name": "University of Michigan",
+  "short": "UMich",
+  "state": "MI",
+  "center": {
+   "lat": 42.2762,
+   "lng": -83.7382,
+   "label": "Hatcher Library"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "umich.edu"
+  ],
+  "emailHint": "you@umich.edu",
+  "city": "Ann Arbor",
+  "neighborhoods": [
+   "Central Campus",
+   "South Campus & Burns Park",
+   "Kerrytown",
+   "Downtown",
+   "Old West Side",
+   "North Side"
+  ],
+  "areas": [
+   "Central Campus",
+   "South Campus & Burns Park",
+   "Kerrytown",
+   "Downtown",
+   "Old West Side",
+   "North Side"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "ANN ARBOR",
+     "lat": 42.279,
+     "lng": -83.75,
+     "big": true,
+     "minR": 1.5
+    },
+    {
+     "label": "KERRYTOWN",
+     "lat": 42.285,
+     "lng": -83.745
+    },
+    {
+     "label": "BURNS PARK",
+     "lat": 42.266,
+     "lng": -83.728
+    },
+    {
+     "label": "OLD WEST SIDE",
+     "lat": 42.277,
+     "lng": -83.758
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Ann Arbor covers seven local rental companies and most of the large student buildings, nearly all with fall 2027 prices. Many other landlords are not listed yet.",
+  "board": false
  }
 ]

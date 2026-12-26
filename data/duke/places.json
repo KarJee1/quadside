@@ -1,0 +1,216 @@
+[
+ {
+  "name": "Duke Chapel",
+  "lat": 36.00188,
+  "lng": -78.94023
+ },
+ {
+  "name": "Perkins Library",
+  "lat": 36.00232,
+  "lng": -78.93859,
+  "aka": "Main library"
+ },
+ {
+  "name": "Bostock Library",
+  "lat": 36.00296,
+  "lng": -78.93829,
+  "aka": "Library"
+ },
+ {
+  "name": "Rubenstein Library",
+  "lat": 36.0018,
+  "lng": -78.93866,
+  "aka": "Library"
+ },
+ {
+  "name": "Brodhead Center",
+  "lat": 36.00077,
+  "lng": -78.93939,
+  "aka": "West Union, dining"
+ },
+ {
+  "name": "Bryan Center",
+  "lat": 36.00106,
+  "lng": -78.94115,
+  "aka": "Student center"
+ },
+ {
+  "name": "Penn Pavilion",
+  "lat": 36.00015,
+  "lng": -78.94088
+ },
+ {
+  "name": "Allen Building",
+  "lat": 36.00116,
+  "lng": -78.93749
+ },
+ {
+  "name": "Social Sciences Building",
+  "lat": 36.00175,
+  "lng": -78.93739
+ },
+ {
+  "name": "Languages Building",
+  "lat": 36.00214,
+  "lng": -78.93813
+ },
+ {
+  "name": "Gray Building",
+  "lat": 36.0019,
+  "lng": -78.93933
+ },
+ {
+  "name": "Westbrook Building",
+  "lat": 36.00227,
+  "lng": -78.93978,
+  "aka": "Divinity School"
+ },
+ {
+  "name": "Reuben-Cooke Building",
+  "lat": 36.00242,
+  "lng": -78.93687,
+  "aka": "Psychology"
+ },
+ {
+  "name": "French Family Science Center",
+  "lat": 36.00278,
+  "lng": -78.94354,
+  "aka": "Chemistry, biology"
+ },
+ {
+  "name": "Biological Sciences Building",
+  "lat": 36.00223,
+  "lng": -78.94315
+ },
+ {
+  "name": "Physics Building",
+  "lat": 36.00329,
+  "lng": -78.94254
+ },
+ {
+  "name": "Levine Science Research Center",
+  "lat": 36.00454,
+  "lng": -78.94173,
+  "aka": "LSRC"
+ },
+ {
+  "name": "Hudson Hall",
+  "lat": 36.00414,
+  "lng": -78.94045,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Teer Engineering Building",
+  "lat": 36.00385,
+  "lng": -78.94104
+ },
+ {
+  "name": "Wilkinson Building",
+  "lat": 36.00344,
+  "lng": -78.93806,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Fitzpatrick Center",
+  "lat": 36.00335,
+  "lng": -78.93981,
+  "aka": "FCIEMAS, engineering"
+ },
+ {
+  "name": "Gross Hall",
+  "lat": 36.0013,
+  "lng": -78.94478
+ },
+ {
+  "name": "Environment Hall",
+  "lat": 36.00465,
+  "lng": -78.94269,
+  "aka": "Nicholas School"
+ },
+ {
+  "name": "Sanford School of Public Policy",
+  "lat": 35.99938,
+  "lng": -78.94391
+ },
+ {
+  "name": "Fuqua School of Business",
+  "lat": 35.99885,
+  "lng": -78.9471
+ },
+ {
+  "name": "Duke University School of Law",
+  "lat": 35.99987,
+  "lng": -78.94535
+ },
+ {
+  "name": "School of Nursing",
+  "lat": 36.00636,
+  "lng": -78.93529
+ },
+ {
+  "name": "Trent Semans Center",
+  "lat": 36.00546,
+  "lng": -78.93802,
+  "aka": "School of Medicine"
+ },
+ {
+  "name": "Duke University Hospital",
+  "lat": 36.00706,
+  "lng": -78.93753
+ },
+ {
+  "name": "Duke Student Health Center",
+  "lat": 35.99965,
+  "lng": -78.94163
+ },
+ {
+  "name": "Cameron Indoor Stadium",
+  "lat": 35.99746,
+  "lng": -78.94228,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Wilson Recreation Center",
+  "lat": 35.99685,
+  "lng": -78.94089,
+  "aka": "Gym"
+ },
+ {
+  "name": "Brodie Recreation Center",
+  "lat": 36.00764,
+  "lng": -78.91705,
+  "aka": "East Campus gym"
+ },
+ {
+  "name": "West Duke Building",
+  "lat": 36.00498,
+  "lng": -78.91538,
+  "aka": "East Campus"
+ },
+ {
+  "name": "Bivins Building",
+  "lat": 36.00887,
+  "lng": -78.91746,
+  "aka": "East Campus"
+ },
+ {
+  "name": "Center for Documentary Studies",
+  "lat": 36.00412,
+  "lng": -78.91808
+ },
+ {
+  "name": "Rubenstein Arts Center",
+  "lat": 36.00031,
+  "lng": -78.92949
+ },
+ {
+  "name": "Nasher Museum of Art",
+  "lat": 35.99907,
+  "lng": -78.92905
+ },
+ {
+  "name": "Karsh Alumni and Visitors Center",
+  "lat": 35.99824,
+  "lng": -78.93265
+ }
+]

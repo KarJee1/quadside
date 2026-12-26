@@ -62,6 +62,9 @@ returns text language sql immutable set search_path = '' as $$
     when 'topper.wku.edu'      then 'wku'
     when 'wku.edu'             then 'wku'
     when 'uvm.edu'             then 'uvm'
+    when 'duke.edu'            then 'duke'
+    when 'vanderbilt.edu'      then 'vanderbilt'
+    when 'umich.edu'           then 'umich'
   end
 $$;
 

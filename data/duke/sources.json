@@ -1,0 +1,57 @@
+{
+ "AO": {
+  "name": "Acorn + Oak Property Management, current listings",
+  "url": "https://acornandoak.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "REA": {
+  "name": "Real Estate Associates, current listings",
+  "url": "https://realestassociates.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "FX": {
+  "name": "Fairfax Realty, current listings",
+  "url": "https://fairfaxrealtypm.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AP": {
+  "name": "Apple Realty, current listings",
+  "url": "https://applerealty.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "BS": {
+  "name": "Bob Schmitz Properties, current listings",
+  "url": "https://bobschmitz.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RAM": {
+  "name": "Reformation Asset Management, current listings",
+  "url": "https://reformationassetmgt.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "HPW": {
+  "name": "Howard Perry and Walston, current listings",
+  "url": "https://howardperryandwalstonrealty.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MH": {
+  "name": "Mill House Properties, current listings",
+  "url": "https://millhouseproperties.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CP": {
+  "name": "Commonplace, current listings",
+  "url": "https://livecommonplace.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CLAY": {
+  "name": "Clay Realty, current listings",
+  "url": "https://clayrealty.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ }
+}

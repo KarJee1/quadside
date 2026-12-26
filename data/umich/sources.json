@@ -1,0 +1,42 @@
+{
+ "VM": {
+  "name": "Varsity Management, current listings",
+  "url": "https://varsitymanagement.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "JMZ": {
+  "name": "JMZ Management, current listings",
+  "url": "https://jmzmanagement.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "JK": {
+  "name": "J Keller Properties, current listings",
+  "url": "https://jkellerproperties.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ },
+ "JP": {
+  "name": "Jones Properties, current listings",
+  "url": "https://noplacelikejones.managebuilding.com/Resident/public/rentals",
+  "seen": "2026-12-26"
+ },
+ "A2": {
+  "name": "A2 Management, building pages",
+  "url": "https://a2managementrentals.com",
+  "seen": "2026-12-26"
+ },
+ "AL": {
+  "name": "Allmand Properties, fall 2027 listings",
+  "url": "https://allmandproperties.com",
+  "seen": "2026-12-26"
+ },
+ "OT": {
+  "name": "Old Town Realty, current listings",
+  "url": "https://rentannarbor.com",
+  "seen": "2026-12-26"
+ },
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ }
+}

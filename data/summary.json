@@ -1098,5 +1098,83 @@
     "from": 780
    }
   }
+ },
+ "duke": {
+  "places": 87,
+  "from": 463,
+  "rent": {
+   "studio": {
+    "middle": 1495,
+    "from": 750
+   },
+   "br1": {
+    "middle": 1386,
+    "from": 899
+   },
+   "br2": {
+    "middle": 781,
+    "from": 463
+   },
+   "br3": {
+    "middle": 700,
+    "from": 525
+   },
+   "br4plus": {
+    "middle": 749,
+    "from": 499
+   }
+  }
+ },
+ "vanderbilt": {
+  "places": 77,
+  "from": 498,
+  "rent": {
+   "studio": {
+    "middle": 1549,
+    "from": 895
+   },
+   "br1": {
+    "middle": 1958,
+    "from": 895
+   },
+   "br2": {
+    "middle": 887,
+    "from": 498
+   },
+   "br3": {
+    "middle": 999,
+    "from": 600
+   },
+   "br4plus": {
+    "middle": 674,
+    "from": 575
+   }
+  }
+ },
+ "umich": {
+  "places": 106,
+  "from": 570,
+  "rent": {
+   "studio": {
+    "middle": 1713,
+    "from": 900
+   },
+   "br1": {
+    "middle": 1830,
+    "from": 899
+   },
+   "br2": {
+    "middle": 1198,
+    "from": 800
+   },
+   "br3": {
+    "middle": 1140,
+    "from": 667
+   },
+   "br4plus": {
+    "middle": 1100,
+    "from": 570
+   }
+  }
  }
 }
