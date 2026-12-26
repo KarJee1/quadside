@@ -195,7 +195,9 @@ async function findPano(p, key) {
   const at = (n, e) => fetch(`https://maps.googleapis.com/maps/api/streetview/metadata?source=outdoor&radius=80&location=${p.lat + n / 111e3},${p.lng + e / (111e3 * Math.cos(p.lat * Math.PI / 180))}&key=${encodeURIComponent(key)}`).then(r => r.json()).catch(() => ({}));
   const near = await at(0, 0), own = m => m.status === 'OK' && /Google/.test(m.copyright || ''), far = m => Math.hypot(m.location.lat - p.lat, (m.location.lng - p.lng) * Math.cos(p.lat * Math.PI / 180));
   if (near.status !== 'OK' || own(near)) return near;
-  return (await Promise.all([[35, 0], [-35, 0], [0, 35], [0, -35]].map(a => at(...a)))).filter(own).sort((a, b) => far(a) - far(b))[0] || near;
+  const best = async (pts, ok) => (await Promise.all(pts.map(a => at(...a)))).filter(m => own(m) && ok(m)).sort((a, b) => far(a) - far(b))[0];
+  return await best([[35, 0], [-35, 0], [0, 35], [0, -35]], () => true)
+    || await best([[70, 0], [-70, 0], [0, 70], [0, -70], [70, 70], [70, -70], [-70, 70], [-70, -70]], m => far(m) * 111e3 < 80 && m.date >= '2020') || near;
 }
 const facing = (from, to) => { const r = Math.PI / 180, dl = (to.lng - from.lng) * r, a = from.lat * r, b = to.lat * r; return Math.round(Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360; };
 // Street views in the list. Google bills these above a monthly allowance and refuses them past our daily limit, so load one only when its row
