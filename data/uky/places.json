@@ -1,0 +1,278 @@
+[
+ {
+  "name": "Young Library",
+  "lat": 38.03288,
+  "lng": -84.50171,
+  "aka": "Main library"
+ },
+ {
+  "name": "Gatton Student Center",
+  "lat": 38.03997,
+  "lng": -84.50323,
+  "aka": "Student union"
+ },
+ {
+  "name": "Main Building",
+  "lat": 38.03889,
+  "lng": -84.50489
+ },
+ {
+  "name": "Gatton College of Business",
+  "lat": 38.03804,
+  "lng": -84.5064,
+  "aka": "Business"
+ },
+ {
+  "name": "Patterson Office Tower",
+  "lat": 38.03867,
+  "lng": -84.50421,
+  "aka": "POT"
+ },
+ {
+  "name": "White Hall Classroom Building",
+  "lat": 38.03806,
+  "lng": -84.50385,
+  "aka": "White Hall"
+ },
+ {
+  "name": "Don and Cathy Jacobs Science Building",
+  "lat": 38.03339,
+  "lng": -84.50501,
+  "aka": "Jacobs Science"
+ },
+ {
+  "name": "Chemistry Physics (Chem-Phys) Building",
+  "lat": 38.03564,
+  "lng": -84.50396,
+  "aka": "Chem-Phys"
+ },
+ {
+  "name": "Thomas Hunt Morgan Building",
+  "lat": 38.03396,
+  "lng": -84.50594,
+  "aka": "Biology"
+ },
+ {
+  "name": "Davis Marksbury Building",
+  "lat": 38.03915,
+  "lng": -84.49835,
+  "aka": "Computer science"
+ },
+ {
+  "name": "Ralph G. Anderson Building",
+  "lat": 38.03757,
+  "lng": -84.50478,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Oliver H. Raymond Civil Engineering Building",
+  "lat": 38.03718,
+  "lng": -84.50521
+ },
+ {
+  "name": "J. David Rosenberg College of Law",
+  "lat": 38.03656,
+  "lng": -84.50723,
+  "aka": "Law"
+ },
+ {
+  "name": "College of Medicine",
+  "lat": 38.03335,
+  "lng": -84.51044,
+  "aka": "Medicine"
+ },
+ {
+  "name": "College of Pharmacy",
+  "lat": 38.03366,
+  "lng": -84.50976,
+  "aka": "Pharmacy"
+ },
+ {
+  "name": "College of Dentistry",
+  "lat": 38.0313,
+  "lng": -84.50623,
+  "aka": "Dentistry"
+ },
+ {
+  "name": "College of Nursing",
+  "lat": 38.03267,
+  "lng": -84.50766,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Medical Science Building",
+  "lat": 38.03099,
+  "lng": -84.50669
+ },
+ {
+  "name": "UK Hospital",
+  "lat": 38.02996,
+  "lng": -84.50912,
+  "aka": "Chandler Hospital"
+ },
+ {
+  "name": "Kentucky Clinic",
+  "lat": 38.03306,
+  "lng": -84.50815
+ },
+ {
+  "name": "Dickey Hall",
+  "lat": 38.0408,
+  "lng": -84.50808,
+  "aka": "Education"
+ },
+ {
+  "name": "Taylor Education Building",
+  "lat": 38.04067,
+  "lng": -84.50728,
+  "aka": "Education"
+ },
+ {
+  "name": "Fine Arts Building",
+  "lat": 38.03698,
+  "lng": -84.50207
+ },
+ {
+  "name": "Lucille C. Little Fine Arts Library",
+  "lat": 38.03726,
+  "lng": -84.50295,
+  "aka": "Fine arts library"
+ },
+ {
+  "name": "Singletary Center for the Arts",
+  "lat": 38.03781,
+  "lng": -84.50122
+ },
+ {
+  "name": "Grehan Journalism Building",
+  "lat": 38.03682,
+  "lng": -84.50458,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Miller Hall",
+  "lat": 38.03801,
+  "lng": -84.50467
+ },
+ {
+  "name": "Kastle Hall",
+  "lat": 38.0361,
+  "lng": -84.50477,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Funkhouser Building",
+  "lat": 38.03576,
+  "lng": -84.50568
+ },
+ {
+  "name": "Memorial Hall",
+  "lat": 38.03687,
+  "lng": -84.50643
+ },
+ {
+  "name": "McVey Hall",
+  "lat": 38.03644,
+  "lng": -84.50513
+ },
+ {
+  "name": "Bowman Hall",
+  "lat": 38.0347,
+  "lng": -84.50526
+ },
+ {
+  "name": "Scovell Hall",
+  "lat": 38.03495,
+  "lng": -84.50723
+ },
+ {
+  "name": "Barker Hall and Buell Armory",
+  "lat": 38.03942,
+  "lng": -84.5041
+ },
+ {
+  "name": "Martin-Gatton College of Agriculture",
+  "lat": 38.02872,
+  "lng": -84.50918,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "W. P. Garrigus Building",
+  "lat": 38.028,
+  "lng": -84.50877
+ },
+ {
+  "name": "Plant Sciences Building",
+  "lat": 38.0265,
+  "lng": -84.50865
+ },
+ {
+  "name": "Memorial Coliseum",
+  "lat": 38.03951,
+  "lng": -84.50036
+ },
+ {
+  "name": "Johnson Center",
+  "lat": 38.02767,
+  "lng": -84.50393,
+  "aka": "Rec center, gym"
+ },
+ {
+  "name": "Lancaster Aquatic Center",
+  "lat": 38.02858,
+  "lng": -84.50401
+ },
+ {
+  "name": "Seaton Center",
+  "lat": 38.02836,
+  "lng": -84.50459
+ },
+ {
+  "name": "University Health Services",
+  "lat": 38.03235,
+  "lng": -84.50882,
+  "aka": "Student health"
+ },
+ {
+  "name": "The 90",
+  "lat": 38.03105,
+  "lng": -84.50216,
+  "aka": "Dining"
+ },
+ {
+  "name": "Blazer Dining",
+  "lat": 38.04102,
+  "lng": -84.50185,
+  "aka": "Dining"
+ },
+ {
+  "name": "James W. Stuckert Career Center",
+  "lat": 38.03713,
+  "lng": -84.50026
+ },
+ {
+  "name": "University Flats",
+  "lat": 38.0301,
+  "lng": -84.5042
+ },
+ {
+  "name": "Holmes Hall",
+  "lat": 38.04142,
+  "lng": -84.50293
+ },
+ {
+  "name": "Haggin Hall",
+  "lat": 38.03268,
+  "lng": -84.50421
+ },
+ {
+  "name": "Donovan Hall",
+  "lat": 38.03198,
+  "lng": -84.50389
+ },
+ {
+  "name": "Lewis Hall",
+  "lat": 38.03152,
+  "lng": -84.50283
+ }
+]

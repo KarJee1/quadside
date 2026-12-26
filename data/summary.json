@@ -1020,5 +1020,31 @@
     "from": 375
    }
   }
+ },
+ "uky": {
+  "places": 50,
+  "from": 374,
+  "rent": {
+   "studio": {
+    "middle": 999,
+    "from": 895
+   },
+   "br1": {
+    "middle": 1099,
+    "from": 875
+   },
+   "br2": {
+    "middle": 699,
+    "from": 448
+   },
+   "br3": {
+    "middle": 573,
+    "from": 432
+   },
+   "br4plus": {
+    "middle": 739,
+    "from": 374
+   }
+  }
  }
 }

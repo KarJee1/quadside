@@ -1,0 +1,27 @@
+{
+ "CW": {
+  "name": "Cowgill, current listings",
+  "url": "https://cowgill.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "AN": {
+  "name": "Andover Management Group, current listings",
+  "url": "https://andovermanagement.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CL": {
+  "name": "Classic Real Estate, current listings",
+  "url": "https://classicre.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "MV": {
+  "name": "Bluegrass Rental Properties, current listings",
+  "url": "https://bluegrassrentalproperties.com/uk-campus-apartments/",
+  "seen": "2026-12-26"
+ },
+ "LA": {
+  "name": "Latitude Lexington, floor plans",
+  "url": "https://latitudelexington.com/",
+  "seen": "2026-12-26"
+ }
+}
