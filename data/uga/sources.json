@@ -1,0 +1,17 @@
+{
+ "AR": {
+  "name": "Athens Real Estate Group, current listings",
+  "url": "https://athensrealestate.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "CH": {
+  "name": "Carriage House Realty, current listings",
+  "url": "https://carriagehouse.appfolio.com/listings",
+  "seen": "2026-12-26"
+ },
+ "RA": {
+  "name": "Rent Athens, current listings",
+  "url": "https://rentathens.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

@@ -1,0 +1,368 @@
+[
+ {
+  "name": "Tate Student Center",
+  "lat": 33.95052,
+  "lng": -83.37528
+ },
+ {
+  "name": "UGA Main Library",
+  "lat": 33.95404,
+  "lng": -83.37378,
+  "aka": "Main Library"
+ },
+ {
+  "name": "Zell B. Miller Student Learning Center",
+  "lat": 33.9517,
+  "lng": -83.37577,
+  "aka": "MLC"
+ },
+ {
+  "name": "Old College",
+  "lat": 33.9558,
+  "lng": -83.37451
+ },
+ {
+  "name": "Holmes-Hunter Academic Building",
+  "lat": 33.9572,
+  "lng": -83.37544
+ },
+ {
+  "name": "Administration Building",
+  "lat": 33.95625,
+  "lng": -83.37404
+ },
+ {
+  "name": "Shirley Mathis McBay Science Library",
+  "lat": 33.94604,
+  "lng": -83.37533,
+  "aka": "Science Library"
+ },
+ {
+  "name": "Boyd Graduate Research Center",
+  "lat": 33.94597,
+  "lng": -83.37507,
+  "aka": "Computer science, mathematics"
+ },
+ {
+  "name": "Correll Hall",
+  "lat": 33.9528,
+  "lng": -83.37743,
+  "aka": "Terry College of Business"
+ },
+ {
+  "name": "Amos Hall",
+  "lat": 33.95227,
+  "lng": -83.3774,
+  "aka": "Terry College of Business"
+ },
+ {
+  "name": "Moore-Rooker Hall",
+  "lat": 33.95235,
+  "lng": -83.3778,
+  "aka": "Terry College of Business"
+ },
+ {
+  "name": "Benson Hall",
+  "lat": 33.95233,
+  "lng": -83.37704,
+  "aka": "Terry College of Business"
+ },
+ {
+  "name": "Ivester Hall",
+  "lat": 33.95188,
+  "lng": -83.37715,
+  "aka": "Terry College of Business"
+ },
+ {
+  "name": "Brooks Hall",
+  "lat": 33.95418,
+  "lng": -83.37526,
+  "aka": "Business"
+ },
+ {
+  "name": "Journalism Building",
+  "lat": 33.9522,
+  "lng": -83.37396,
+  "aka": "Grady College"
+ },
+ {
+  "name": "Driftmier Engineering Center",
+  "lat": 33.93883,
+  "lng": -83.37508,
+  "aka": "Engineering"
+ },
+ {
+  "name": "Aderhold Hall",
+  "lat": 33.94177,
+  "lng": -83.37297,
+  "aka": "Education"
+ },
+ {
+  "name": "Science Learning Center",
+  "lat": 33.94274,
+  "lng": -83.37625
+ },
+ {
+  "name": "STEM Research Building",
+  "lat": 33.9441,
+  "lng": -83.37178
+ },
+ {
+  "name": "Physics Building",
+  "lat": 33.94816,
+  "lng": -83.37613
+ },
+ {
+  "name": "Psychology Building",
+  "lat": 33.95254,
+  "lng": -83.37292
+ },
+ {
+  "name": "Geography and Geology Building",
+  "lat": 33.94871,
+  "lng": -83.37541
+ },
+ {
+  "name": "Fred C. Davison Life Sciences Complex",
+  "lat": 33.94321,
+  "lng": -83.37236,
+  "aka": "Life Sciences"
+ },
+ {
+  "name": "Miller Plant Science",
+  "lat": 33.94239,
+  "lng": -83.37507,
+  "aka": "Plant sciences"
+ },
+ {
+  "name": "Wilson Pharmacy Building",
+  "lat": 33.94418,
+  "lng": -83.37543,
+  "aka": "Pharmacy"
+ },
+ {
+  "name": "Pharmacy South",
+  "lat": 33.94343,
+  "lng": -83.37592
+ },
+ {
+  "name": "Paul D. Coverdell Center",
+  "lat": 33.94107,
+  "lng": -83.37675
+ },
+ {
+  "name": "Conner Hall",
+  "lat": 33.9475,
+  "lng": -83.37384,
+  "aka": "Agriculture"
+ },
+ {
+  "name": "Food Science Building",
+  "lat": 33.94607,
+  "lng": -83.37216
+ },
+ {
+  "name": "Poultry Science Building",
+  "lat": 33.94668,
+  "lng": -83.37452
+ },
+ {
+  "name": "Forest Resources 1",
+  "lat": 33.94408,
+  "lng": -83.37468,
+  "aka": "Warnell School of Forestry"
+ },
+ {
+  "name": "Ecology",
+  "lat": 33.94435,
+  "lng": -83.37328
+ },
+ {
+  "name": "College of Veterinary Medicine",
+  "lat": 33.94093,
+  "lng": -83.37505
+ },
+ {
+  "name": "Dawson Hall",
+  "lat": 33.94706,
+  "lng": -83.37569,
+  "aka": "Family and consumer sciences"
+ },
+ {
+  "name": "Baldwin Hall",
+  "lat": 33.95371,
+  "lng": -83.37231,
+  "aka": "Political science"
+ },
+ {
+  "name": "Caldwell Hall",
+  "lat": 33.95491,
+  "lng": -83.3753
+ },
+ {
+  "name": "Candler Hall",
+  "lat": 33.95608,
+  "lng": -83.37614
+ },
+ {
+  "name": "LeConte Hall",
+  "lat": 33.95343,
+  "lng": -83.37343,
+  "aka": "History"
+ },
+ {
+  "name": "Peabody Hall",
+  "lat": 33.95493,
+  "lng": -83.37355
+ },
+ {
+  "name": "Robert E. Park Hall",
+  "lat": 33.95334,
+  "lng": -83.37525,
+  "aka": "English"
+ },
+ {
+  "name": "Joseph E. Brown Hall",
+  "lat": 33.95334,
+  "lng": -83.37609
+ },
+ {
+  "name": "Gilbert Hall",
+  "lat": 33.95551,
+  "lng": -83.37607,
+  "aka": "Romance languages"
+ },
+ {
+  "name": "Dean Rusk Hall",
+  "lat": 33.95402,
+  "lng": -83.37437
+ },
+ {
+  "name": "Hirsch Hall",
+  "lat": 33.95469,
+  "lng": -83.37447,
+  "aka": "School of Law"
+ },
+ {
+  "name": "Hugh Hodgson School of Music",
+  "lat": 33.94123,
+  "lng": -83.36872,
+  "aka": "Music"
+ },
+ {
+  "name": "Lamar Dodd School of Art",
+  "lat": 33.94041,
+  "lng": -83.36917,
+  "aka": "Art"
+ },
+ {
+  "name": "Fine Arts Building",
+  "lat": 33.95252,
+  "lng": -83.37587,
+  "aka": "Theatre"
+ },
+ {
+  "name": "Jackson Street Building",
+  "lat": 33.95523,
+  "lng": -83.37281
+ },
+ {
+  "name": "Georgia Museum of Art",
+  "lat": 33.94111,
+  "lng": -83.37015
+ },
+ {
+  "name": "Richard B. Russell Special Collections Library",
+  "lat": 33.95406,
+  "lng": -83.37821
+ },
+ {
+  "name": "School of Social Work Building",
+  "lat": 33.95286,
+  "lng": -83.36929
+ },
+ {
+  "name": "Environmental Health Sciences",
+  "lat": 33.94332,
+  "lng": -83.37481
+ },
+ {
+  "name": "Ramsey Center",
+  "lat": 33.93774,
+  "lng": -83.37134,
+  "aka": "Gym"
+ },
+ {
+  "name": "Stegeman Coliseum",
+  "lat": 33.94277,
+  "lng": -83.37814,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Butts-Mehre Heritage Hall",
+  "lat": 33.9422,
+  "lng": -83.38129,
+  "aka": "Athletics"
+ },
+ {
+  "name": "Memorial Hall",
+  "lat": 33.95127,
+  "lng": -83.37362
+ },
+ {
+  "name": "University Health Center",
+  "lat": 33.93593,
+  "lng": -83.37217
+ },
+ {
+  "name": "Bolton Dining Commons",
+  "lat": 33.95103,
+  "lng": -83.37751
+ },
+ {
+  "name": "Snelling Dining Commons",
+  "lat": 33.94473,
+  "lng": -83.37641
+ },
+ {
+  "name": "Oglethorpe Dining Commons",
+  "lat": 33.9471,
+  "lng": -83.37945
+ },
+ {
+  "name": "Joe Frank Harris Commons",
+  "lat": 33.93909,
+  "lng": -83.37083,
+  "aka": "Dining"
+ },
+ {
+  "name": "Brumby Hall",
+  "lat": 33.94966,
+  "lng": -83.38285
+ },
+ {
+  "name": "Creswell Hall",
+  "lat": 33.94999,
+  "lng": -83.38003
+ },
+ {
+  "name": "Russell Hall",
+  "lat": 33.94993,
+  "lng": -83.38151
+ },
+ {
+  "name": "Myers Hall",
+  "lat": 33.94668,
+  "lng": -83.37781
+ },
+ {
+  "name": "Rutherford Hall",
+  "lat": 33.94698,
+  "lng": -83.37667
+ },
+ {
+  "name": "Oglethorpe House",
+  "lat": 33.94768,
+  "lng": -83.37935
+ }
+]

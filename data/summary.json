@@ -388,5 +388,31 @@
     "from": 499
    }
   }
+ },
+ "uga": {
+  "places": 179,
+  "from": 400,
+  "rent": {
+   "studio": {
+    "middle": 1095,
+    "from": 1015
+   },
+   "br1": {
+    "middle": 1200,
+    "from": 975
+   },
+   "br2": {
+    "middle": 831,
+    "from": 575
+   },
+   "br3": {
+    "middle": 725,
+    "from": 492
+   },
+   "br4plus": {
+    "middle": 700,
+    "from": 400
+   }
+  }
  }
 }

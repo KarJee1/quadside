@@ -1122,5 +1122,76 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Blacksburg covers current listings from four local rental companies. Some large student buildings are not listed yet.",
   "board": false
+ },
+ {
+  "id": "uga",
+  "name": "University of Georgia",
+  "short": "UGA",
+  "state": "GA",
+  "center": {
+   "lat": 33.95052,
+   "lng": -83.37528,
+   "label": "Tate Student Center"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "uga.edu"
+  ],
+  "emailHint": "you@uga.edu",
+  "city": "Athens",
+  "neighborhoods": [
+   "Downtown",
+   "Five Points & campus",
+   "Normaltown & Boulevard",
+   "East Athens",
+   "North Athens",
+   "West side",
+   "Eastside",
+   "South Milledge & Macon Highway"
+  ],
+  "areas": [
+   "Downtown",
+   "Five Points & campus",
+   "Normaltown & Boulevard",
+   "East Athens",
+   "Eastside",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "ATHENS",
+     "lat": 33.944,
+     "lng": -83.396,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 33.959,
+     "lng": -83.3765
+    },
+    {
+     "label": "FIVE POINTS",
+     "lat": 33.9365,
+     "lng": -83.388
+    },
+    {
+     "label": "NORMALTOWN",
+     "lat": 33.964,
+     "lng": -83.399
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Athens covers current listings from three local rental companies. The large student buildings are not listed yet.",
+  "board": false
  }
 ]
