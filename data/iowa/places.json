@@ -1,0 +1,340 @@
+[
+ {
+  "name": "Old Capitol",
+  "lat": 41.66131,
+  "lng": -91.53616
+ },
+ {
+  "name": "Main Library",
+  "lat": 41.65953,
+  "lng": -91.53845
+ },
+ {
+  "name": "Hardin Library for the Health Sciences",
+  "lat": 41.66242,
+  "lng": -91.54763
+ },
+ {
+  "name": "Sciences Library",
+  "lat": 41.66204,
+  "lng": -91.53384
+ },
+ {
+  "name": "Iowa Memorial Union",
+  "lat": 41.66306,
+  "lng": -91.5384
+ },
+ {
+  "name": "Pappajohn Business Building",
+  "lat": 41.66316,
+  "lng": -91.53524,
+  "aka": "Tippie College of Business"
+ },
+ {
+  "name": "Seamans Center",
+  "lat": 41.65945,
+  "lng": -91.53673,
+  "aka": "College of Engineering"
+ },
+ {
+  "name": "MacLean Hall",
+  "lat": 41.66073,
+  "lng": -91.53656,
+  "aka": "Mathematics, computer science"
+ },
+ {
+  "name": "Schaeffer Hall",
+  "lat": 41.66072,
+  "lng": -91.5357,
+  "aka": "Political science, history"
+ },
+ {
+  "name": "Macbride Hall",
+  "lat": 41.6619,
+  "lng": -91.53568,
+  "aka": "Natural history museum"
+ },
+ {
+  "name": "Jessup Hall",
+  "lat": 41.66189,
+  "lng": -91.53651,
+  "aka": "Administration"
+ },
+ {
+  "name": "Calvin Hall",
+  "lat": 41.66286,
+  "lng": -91.53655
+ },
+ {
+  "name": "Halsey Hall",
+  "lat": 41.66285,
+  "lng": -91.53721
+ },
+ {
+  "name": "Gilmore Hall",
+  "lat": 41.66286,
+  "lng": -91.53585
+ },
+ {
+  "name": "Trowbridge Hall",
+  "lat": 41.6634,
+  "lng": -91.53666,
+  "aka": "Geoscience"
+ },
+ {
+  "name": "Phillips Hall",
+  "lat": 41.6618,
+  "lng": -91.53417
+ },
+ {
+  "name": "Biology Building",
+  "lat": 41.66196,
+  "lng": -91.53345
+ },
+ {
+  "name": "Biology Building East",
+  "lat": 41.66165,
+  "lng": -91.53267
+ },
+ {
+  "name": "Van Allen Hall",
+  "lat": 41.66206,
+  "lng": -91.53224,
+  "aka": "Physics, astronomy"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 41.66416,
+  "lng": -91.53672
+ },
+ {
+  "name": "Pomerantz Center",
+  "lat": 41.66392,
+  "lng": -91.53573,
+  "aka": "Career center"
+ },
+ {
+  "name": "Blank Honors Center",
+  "lat": 41.66439,
+  "lng": -91.53571,
+  "aka": "Honors"
+ },
+ {
+  "name": "English-Philosophy Building",
+  "lat": 41.66082,
+  "lng": -91.53996
+ },
+ {
+  "name": "Alder Journalism and Mass Communication Building",
+  "lat": 41.66064,
+  "lng": -91.53885
+ },
+ {
+  "name": "Becker Communication Studies Building",
+  "lat": 41.66053,
+  "lng": -91.53818
+ },
+ {
+  "name": "Lindquist Center",
+  "lat": 41.65846,
+  "lng": -91.53716,
+  "aka": "College of Education"
+ },
+ {
+  "name": "Spence Laboratories of Psychology",
+  "lat": 41.66156,
+  "lng": -91.5309,
+  "aka": "Psychology"
+ },
+ {
+  "name": "Stuit Hall",
+  "lat": 41.66222,
+  "lng": -91.53054
+ },
+ {
+  "name": "North Hall",
+  "lat": 41.66604,
+  "lng": -91.53663,
+  "aka": "Social work"
+ },
+ {
+  "name": "Iowa Advanced Technology Laboratories",
+  "lat": 41.66416,
+  "lng": -91.5382
+ },
+ {
+  "name": "Voxman Music Building",
+  "lat": 41.65743,
+  "lng": -91.53516,
+  "aka": "School of Music"
+ },
+ {
+  "name": "Visual Arts Building",
+  "lat": 41.66617,
+  "lng": -91.54165
+ },
+ {
+  "name": "Art Building West",
+  "lat": 41.66516,
+  "lng": -91.54156
+ },
+ {
+  "name": "Theatre Building",
+  "lat": 41.66669,
+  "lng": -91.53938
+ },
+ {
+  "name": "Dance Building",
+  "lat": 41.66544,
+  "lng": -91.54015
+ },
+ {
+  "name": "Hancher Auditorium",
+  "lat": 41.67044,
+  "lng": -91.53748
+ },
+ {
+  "name": "Stanley Museum of Art",
+  "lat": 41.65843,
+  "lng": -91.53885
+ },
+ {
+  "name": "Boyd Law Building",
+  "lat": 41.65745,
+  "lng": -91.54284,
+  "aka": "College of Law"
+ },
+ {
+  "name": "College of Nursing Building",
+  "lat": 41.66186,
+  "lng": -91.54304
+ },
+ {
+  "name": "College of Pharmacy Building",
+  "lat": 41.65948,
+  "lng": -91.54502
+ },
+ {
+  "name": "Dental Science Building",
+  "lat": 41.66265,
+  "lng": -91.5512,
+  "aka": "College of Dentistry"
+ },
+ {
+  "name": "Medical Education Research Facility ( MERF )",
+  "lat": 41.66271,
+  "lng": -91.54524,
+  "aka": "College of Medicine"
+ },
+ {
+  "name": "Bowen Science Building",
+  "lat": 41.66159,
+  "lng": -91.54453
+ },
+ {
+  "name": "Pappajohn Biological Discovery Building",
+  "lat": 41.66257,
+  "lng": -91.54399
+ },
+ {
+  "name": "Carver Biomedical Research Building",
+  "lat": 41.66308,
+  "lng": -91.54443
+ },
+ {
+  "name": "University of Iowa Health Care",
+  "lat": 41.66004,
+  "lng": -91.54781,
+  "aka": "Hospital"
+ },
+ {
+  "name": "Wendell Johnson Speech and Hearing Center",
+  "lat": 41.66043,
+  "lng": -91.54995
+ },
+ {
+  "name": "Westlawn - Student Health Services",
+  "lat": 41.66315,
+  "lng": -91.54314,
+  "aka": "Student health"
+ },
+ {
+  "name": "Campus Recreation and Wellness Center",
+  "lat": 41.65723,
+  "lng": -91.53849,
+  "aka": "CRWC, gym"
+ },
+ {
+  "name": "Field House",
+  "lat": 41.65837,
+  "lng": -91.54662,
+  "aka": "Gym"
+ },
+ {
+  "name": "Carver-Hawkeye Arena",
+  "lat": 41.66394,
+  "lng": -91.55472,
+  "aka": "Basketball, wrestling"
+ },
+ {
+  "name": "Duane Banks Field",
+  "lat": 41.66086,
+  "lng": -91.55502,
+  "aka": "Baseball"
+ },
+ {
+  "name": "Burge Residence Hall",
+  "lat": 41.66528,
+  "lng": -91.53529
+ },
+ {
+  "name": "Currier Residence Hall",
+  "lat": 41.66636,
+  "lng": -91.53514
+ },
+ {
+  "name": "Daum Residence Hall",
+  "lat": 41.66447,
+  "lng": -91.53512
+ },
+ {
+  "name": "Stanley Residence Hall",
+  "lat": 41.66626,
+  "lng": -91.53586
+ },
+ {
+  "name": "Catlett Residence Hall",
+  "lat": 41.66525,
+  "lng": -91.53722
+ },
+ {
+  "name": "Mayflower Residence Hall",
+  "lat": 41.67671,
+  "lng": -91.5317
+ },
+ {
+  "name": "Hillcrest Residence Hall",
+  "lat": 41.65927,
+  "lng": -91.54277
+ },
+ {
+  "name": "Slater Residence Hall",
+  "lat": 41.65818,
+  "lng": -91.54505
+ },
+ {
+  "name": "Rienow Residence Hall",
+  "lat": 41.65888,
+  "lng": -91.54509
+ },
+ {
+  "name": "Petersen Residence Hall",
+  "lat": 41.65878,
+  "lng": -91.54415
+ },
+ {
+  "name": "Parklawn Residence Hall",
+  "lat": 41.67083,
+  "lng": -91.54067
+ }
+]

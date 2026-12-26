@@ -1,0 +1,37 @@
+{
+ "SITE": {
+  "name": "Each building's own website (linked on each listing)",
+  "url": "",
+  "seen": "2026-12-26"
+ },
+ "AI": {
+  "name": "Apartments at Iowa, current listings",
+  "url": "https://apartmentsatiowa.com/search-results/",
+  "seen": "2026-12-26"
+ },
+ "AN": {
+  "name": "Apartments Near Campus, current listings",
+  "url": "https://apartmentsnearcampus.com/search-results/",
+  "seen": "2026-12-26"
+ },
+ "KS": {
+  "name": "Keystone Property Management, current listings",
+  "url": "https://keystoneproperty.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "WW": {
+  "name": "Westwinds Real Estate Services, current listings",
+  "url": "https://westwinds.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "NE": {
+  "name": "Nest Property Management, current listings",
+  "url": "https://nestmanagement.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "SG": {
+  "name": "SouthGate Property Management, current listings",
+  "url": "https://sgdevelopment.appfolio.com/listings",
+  "seen": "2026-12-26"
+ }
+}

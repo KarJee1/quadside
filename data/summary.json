@@ -310,5 +310,31 @@
     "from": 475
    }
   }
+ },
+ "iowa": {
+  "places": 311,
+  "from": 383,
+  "rent": {
+   "studio": {
+    "middle": 975,
+    "from": 600
+   },
+   "br1": {
+    "middle": 1008,
+    "from": 795
+   },
+   "br2": {
+    "middle": 641,
+    "from": 393
+   },
+   "br3": {
+    "middle": 593,
+    "from": 383
+   },
+   "br4plus": {
+    "middle": 653,
+    "from": 475
+   }
+  }
  }
 }
