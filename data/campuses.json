@@ -979,5 +979,77 @@
   "streetCredit": "Streets © OpenStreetMap contributors",
   "coverage": "Iowa City covers current listings from six local rental companies plus two of the large student buildings.",
   "board": false
+ },
+ {
+  "id": "mizzou",
+  "name": "University of Missouri",
+  "short": "Mizzou",
+  "state": "MO",
+  "center": {
+   "lat": 38.94522,
+   "lng": -92.3287,
+   "label": "Jesse Hall"
+  },
+  "radiusMiles": 5,
+  "emailDomains": [
+   "missouri.edu",
+   "umsystem.edu"
+  ],
+  "emailHint": "you@missouri.edu",
+  "city": "Columbia",
+  "neighborhoods": [
+   "Downtown",
+   "East Campus",
+   "South of campus",
+   "North Village & Benton-Stephens",
+   "East Broadway & Old 63",
+   "West side",
+   "South Columbia",
+   "North Columbia"
+  ],
+  "areas": [
+   "Downtown",
+   "East Campus",
+   "South of campus",
+   "North Village & Benton-Stephens",
+   "East Broadway & Old 63",
+   "Farther out is fine"
+  ],
+  "map": {
+   "areas": [],
+   "places": [
+    {
+     "label": "COLUMBIA",
+     "lat": 38.935,
+     "lng": -92.348,
+     "big": true,
+     "minR": 1
+    },
+    {
+     "label": "DOWNTOWN",
+     "lat": 38.9512,
+     "lng": -92.3285
+    },
+    {
+     "label": "EAST CAMPUS",
+     "lat": 38.9452,
+     "lng": -92.3185
+    },
+    {
+     "label": "BENTON-STEPHENS",
+     "lat": 38.9575,
+     "lng": -92.318
+    }
+   ],
+   "satellite": {
+    "images": [],
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxZoom": 16,
+    "credit": "Imagery: USGS The National Map"
+   }
+  },
+  "streetCredit": "Streets © OpenStreetMap contributors",
+  "coverage": "Columbia covers current listings from four local rental companies. Most of the large student buildings are not listed yet, because their sites did not show prices.",
+  "board": false
  }
 ]

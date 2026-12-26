@@ -336,5 +336,31 @@
     "from": 475
    }
   }
+ },
+ "mizzou": {
+  "places": 166,
+  "from": 367,
+  "rent": {
+   "studio": {
+    "middle": 813,
+    "from": 800
+   },
+   "br1": {
+    "middle": 925,
+    "from": 675
+   },
+   "br2": {
+    "middle": 575,
+    "from": 420
+   },
+   "br3": {
+    "middle": 538,
+    "from": 367
+   },
+   "br4plus": {
+    "middle": 525,
+    "from": 388
+   }
+  }
  }
 }

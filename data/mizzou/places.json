@@ -1,0 +1,340 @@
+[
+ {
+  "name": "Jesse Hall",
+  "lat": 38.94522,
+  "lng": -92.3287,
+  "aka": "Administration"
+ },
+ {
+  "name": "Ellis Library",
+  "lat": 38.94431,
+  "lng": -92.32651
+ },
+ {
+  "name": "MU Student Center",
+  "lat": 38.94263,
+  "lng": -92.32675
+ },
+ {
+  "name": "Memorial Union North",
+  "lat": 38.94528,
+  "lng": -92.32512
+ },
+ {
+  "name": "Memorial Union South",
+  "lat": 38.94477,
+  "lng": -92.32532
+ },
+ {
+  "name": "Student Success Center",
+  "lat": 38.94527,
+  "lng": -92.32673
+ },
+ {
+  "name": "Cornell Hall",
+  "lat": 38.94284,
+  "lng": -92.32962,
+  "aka": "Trulaske College of Business"
+ },
+ {
+  "name": "Lafferre Hall",
+  "lat": 38.94608,
+  "lng": -92.33013,
+  "aka": "College of Engineering"
+ },
+ {
+  "name": "Reynolds Journalism Institute",
+  "lat": 38.94715,
+  "lng": -92.32798,
+  "aka": "School of Journalism"
+ },
+ {
+  "name": "Walter Williams Hall",
+  "lat": 38.94754,
+  "lng": -92.32792,
+  "aka": "Journalism"
+ },
+ {
+  "name": "Tate Hall",
+  "lat": 38.9447,
+  "lng": -92.3281,
+  "aka": "English"
+ },
+ {
+  "name": "Strickland Hall",
+  "lat": 38.94261,
+  "lng": -92.32804
+ },
+ {
+  "name": "Middlebush Hall",
+  "lat": 38.94613,
+  "lng": -92.32699,
+  "aka": "Political science"
+ },
+ {
+  "name": "Arts and Science Building",
+  "lat": 38.94341,
+  "lng": -92.32738
+ },
+ {
+  "name": "Mathematical Sciences Building",
+  "lat": 38.94181,
+  "lng": -92.32805,
+  "aka": "Mathematics"
+ },
+ {
+  "name": "Physics Building",
+  "lat": 38.94365,
+  "lng": -92.32287,
+  "aka": "Physics"
+ },
+ {
+  "name": "Schlundt Hall",
+  "lat": 38.94487,
+  "lng": -92.32299,
+  "aka": "Chemistry"
+ },
+ {
+  "name": "Chemistry Building",
+  "lat": 38.94436,
+  "lng": -92.3227
+ },
+ {
+  "name": "Tucker Hall",
+  "lat": 38.94366,
+  "lng": -92.32429,
+  "aka": "Biology"
+ },
+ {
+  "name": "Lefevre Hall",
+  "lat": 38.94607,
+  "lng": -92.32294
+ },
+ {
+  "name": "Bond Life Sciences Center",
+  "lat": 38.94299,
+  "lng": -92.32326
+ },
+ {
+  "name": "Stewart Hall",
+  "lat": 38.94518,
+  "lng": -92.32387,
+  "aka": "Geography"
+ },
+ {
+  "name": "Geological Sciences",
+  "lat": 38.94733,
+  "lng": -92.32931
+ },
+ {
+  "name": "Swallow Hall",
+  "lat": 38.94571,
+  "lng": -92.32811,
+  "aka": "Anthropology"
+ },
+ {
+  "name": "Pickard Hall",
+  "lat": 38.94668,
+  "lng": -92.32807
+ },
+ {
+  "name": "Townsend Hall",
+  "lat": 38.94484,
+  "lng": -92.33008,
+  "aka": "College of Education"
+ },
+ {
+  "name": "Hill Hall",
+  "lat": 38.94533,
+  "lng": -92.32977,
+  "aka": "Education"
+ },
+ {
+  "name": "Gentry Hall",
+  "lat": 38.9443,
+  "lng": -92.32499
+ },
+ {
+  "name": "Clark Hall",
+  "lat": 38.94331,
+  "lng": -92.33353,
+  "aka": "Social work"
+ },
+ {
+  "name": "Lewis Hall",
+  "lat": 38.94333,
+  "lng": -92.33293
+ },
+ {
+  "name": "Stanley Hall",
+  "lat": 38.94466,
+  "lng": -92.32414
+ },
+ {
+  "name": "Gwynn",
+  "lat": 38.94466,
+  "lng": -92.32475
+ },
+ {
+  "name": "Mumford Hall",
+  "lat": 38.94608,
+  "lng": -92.32495,
+  "aka": "Agricultural economics"
+ },
+ {
+  "name": "Waters Hall",
+  "lat": 38.94592,
+  "lng": -92.32405
+ },
+ {
+  "name": "Agriculture Science Building",
+  "lat": 38.94273,
+  "lng": -92.32526
+ },
+ {
+  "name": "Anheuser-Busch Natural Resources",
+  "lat": 38.94265,
+  "lng": -92.32434,
+  "aka": "Natural resources"
+ },
+ {
+  "name": "Eckles Hall",
+  "lat": 38.94168,
+  "lng": -92.32032,
+  "aka": "Food science"
+ },
+ {
+  "name": "Hulston Hall",
+  "lat": 38.94358,
+  "lng": -92.32817,
+  "aka": "School of Law"
+ },
+ {
+  "name": "Sinclair School of Nursing",
+  "lat": 38.93961,
+  "lng": -92.32778,
+  "aka": "Nursing"
+ },
+ {
+  "name": "Medical Science",
+  "lat": 38.93917,
+  "lng": -92.3285,
+  "aka": "School of Medicine"
+ },
+ {
+  "name": "Lottes Health Sciences Library",
+  "lat": 38.93984,
+  "lng": -92.32867
+ },
+ {
+  "name": "Hospital & Clinics",
+  "lat": 38.93834,
+  "lng": -92.3283,
+  "aka": "University Hospital"
+ },
+ {
+  "name": "Clydesdale Hall",
+  "lat": 38.94004,
+  "lng": -92.31747,
+  "aka": "Veterinary hospital"
+ },
+ {
+  "name": "Fine Arts Building - Art",
+  "lat": 38.94599,
+  "lng": -92.32607
+ },
+ {
+  "name": "Fine Arts Building - Music and Drama",
+  "lat": 38.94546,
+  "lng": -92.32609
+ },
+ {
+  "name": "School of Music",
+  "lat": 38.94685,
+  "lng": -92.32523
+ },
+ {
+  "name": "Student Recreation Center",
+  "lat": 38.94128,
+  "lng": -92.32682,
+  "aka": "MizzouRec, gym"
+ },
+ {
+  "name": "Brewer Field House",
+  "lat": 38.94168,
+  "lng": -92.32657
+ },
+ {
+  "name": "Hearnes Center",
+  "lat": 38.93431,
+  "lng": -92.3306
+ },
+ {
+  "name": "Mizzou Arena",
+  "lat": 38.93251,
+  "lng": -92.33377,
+  "aka": "Basketball"
+ },
+ {
+  "name": "Faurot Field at Memorial Stadium",
+  "lat": 38.93583,
+  "lng": -92.33316,
+  "aka": "Football"
+ },
+ {
+  "name": "Plaza 900",
+  "lat": 38.94087,
+  "lng": -92.32277,
+  "aka": "Dining"
+ },
+ {
+  "name": "Black Culture Center",
+  "lat": 38.94118,
+  "lng": -92.32418
+ },
+ {
+  "name": "Hudson Hall",
+  "lat": 38.94175,
+  "lng": -92.32254
+ },
+ {
+  "name": "Gillett Hall",
+  "lat": 38.94132,
+  "lng": -92.32311
+ },
+ {
+  "name": "Schurz Hall",
+  "lat": 38.94,
+  "lng": -92.3213
+ },
+ {
+  "name": "Hatch Hall",
+  "lat": 38.94073,
+  "lng": -92.32038
+ },
+ {
+  "name": "Johnston Hall",
+  "lat": 38.9419,
+  "lng": -92.32454
+ },
+ {
+  "name": "Wolpers Hall",
+  "lat": 38.94153,
+  "lng": -92.32453
+ },
+ {
+  "name": "Defoe-Graham Hall",
+  "lat": 38.94023,
+  "lng": -92.32595
+ },
+ {
+  "name": "Mark Twain Residence Hall",
+  "lat": 38.94505,
+  "lng": -92.33251
+ },
+ {
+  "name": "Mizzou on Rollins",
+  "lat": 38.94293,
+  "lng": -92.3321
+ }
+]

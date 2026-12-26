@@ -1,0 +1,22 @@
+{
+ "RP": {
+  "name": "Real Property Group, current listings",
+  "url": "https://realpropertygroup.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "JA": {
+  "name": "Jacobs Property Management, current listings",
+  "url": "https://jacobsrealty.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "CG": {
+  "name": "Callahan & Galloway, current listings",
+  "url": "https://callahanandgalloway.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ },
+ "BC": {
+  "name": "Broadway Communities, current listings",
+  "url": "https://broadwaycommunities.appfolio.com/listings/listings",
+  "seen": "2026-12-26"
+ }
+}

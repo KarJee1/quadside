@@ -1,6 +1,6 @@
 # Quadmere
 
-Student apartment search for UIUC, UF, UCF, FSU, UMD (College Park), Ohio State, Texas A&M, Purdue, Penn State, Indiana, Wisconsin (Madison), Tennessee and Iowa.
+Student apartment search for UIUC, UF, UCF, FSU, UMD (College Park), Ohio State, Texas A&M, Purdue, Penn State, Indiana, Wisconsin (Madison), Tennessee, Iowa and Missouri.
 
 - **Apartments**: every listed property within 5 miles of campus, with prices by floor plan (Studio from, 1BR from, 2BR from …), a radius map, and fast filters: floor plan, max rent per person, distance and walk time, neighborhood, by-the-bed vs whole-unit leasing, Fall 2027 leasing, furnished, pets, in-unit laundry, utilities included, parking, gym, pool, private bath, deals, and saved listings.
 - **Monthly cost**: tick a car, a pet or required utility fees and every price adds the published fees, naming any the listing leaves out.
