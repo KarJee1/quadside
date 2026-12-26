@@ -36,7 +36,7 @@ All listings live in `data/<campus>/`:
 
 | File | What it holds |
 |---|---|
-| `listings.json` | One object per property: address, neighborhood, coordinates (US Census geocoder), manager, `priceBasis` (`perPerson` for by-the-bed leasing, `perUnit` for whole units), `prices` by plan (`studio`, `br1`, `br2`, `br3`, `br4plus`, or `anyPlan` when the source gives one starting price), `amenities` (confirmed yes), `amenitiesNo` (confirmed no), `amenityInfo` (fees and limits), `listingUrl` (page the amenities came from), `aerial` or `photo` picture, `source` and `seen` date |
+| `listings.json` | One object per property: address, neighborhood, coordinates (US Census geocoder), manager, `priceBasis` (`perPerson` for by-the-bed leasing, `perUnit` for whole units), `prices` by plan (`studio`, `br1`, `br2`, `br3`, `br4plus`, or `anyPlan` when the source gives one starting price), `amenities` (confirmed yes), `amenitiesNo` (confirmed no), `amenityInfo` (fees and limits), `listingUrl` (page the amenities came from), `aerial` or `photos` pictures, `source` and `seen` date |
 | `deals.json` | Specials: listing id, text, kind (`price`, `free`, `fee`, `flag`), source, seen date |
 | `sources.json` | Where data came from, with the date it was checked |
 
@@ -50,7 +50,7 @@ Amenities a source does not mention are left out and treated as unknown, not as 
 
 ## Building pictures
 
-Each listing shows the first of these that loads: `photo` (`{"url", "credit"}`, only for pictures you have permission to use), Google Street View if `googleMapsKey` is set in `config.js`, the aerial crop, then a drawn icon. Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static API, and set a daily quota, because Google bills above its free allowance.
+Each listing shows the first of these that loads: `photos` (`{"url", "by", "license", "link", "year"}`, only openly licensed pictures or ones the owner gave permission for), Google Street View if `googleMapsKey` is set in `config.js`, the aerial crop, then a drawn icon. With a key, an open listing without photos gets a Street View you can look around in (Maps Embed API, free). Landlords' website photos are copyrighted, so get permission before adding them. A Street View key is visible to visitors: restrict it to your domain and the Street View Static and Maps Embed APIs, and set a daily quota, because Google bills above its free allowance.
 
 ## Where data may come from
 
@@ -67,7 +67,7 @@ After changing `index.html`, `assets/app.js`, `assets/style.css`, `config.js` or
 
 ## Known gaps
 
-- Coverage is what landlords' own pages showed on December 25, 2026: UIUC 286, UF 122, UCF 23, FSU 125, UMD 13. Buildings that publish no prices, houses, sublets and many small landlords are not included.
+- Coverage is what landlords' own pages showed on December 25 and 26, 2026: UIUC 286, UF 122, UCF 33, FSU 125, UMD 27. Buildings that publish no prices, houses, sublets and many small landlords are not included.
 - Bathroom counts, lease lengths and many amenities are often missing from sources.
 
 ## Security notes

@@ -172,8 +172,9 @@ async function paintTiles(c) {
 const tileWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { tileWatch.unobserve(e.target); paintTiles(e.target); } }, { rootMargin: '300px' });
 function pictures(p) {
   const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, out = [];
-  if (p.photo?.url) out.push({ src: p.photo.url, alt: `${p.name}`, credit: p.photo.credit || '' });
-  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Street View' });
+  // Openly licensed photos, or ones the owner gave permission for. The credit and license links are required.
+  for (const f of p.photos || []) if (!inline) out.push({ src: f.url, alt: p.name, credit: `Photo: ${f.by}${f.year ? ', ' + f.year : ''}`, link: f.link, license: f.license });
+  if (key) out.push({ src: `https://maps.googleapis.com/maps/api/streetview?size=640x400&return_error_code=true&source=outdoor&location=${encodeURIComponent(p.address + ', ' + campus.state)}&key=${encodeURIComponent(key)}`, alt: `Street view of ${p.address}`, credit: 'Google Maps', street: true });
   if (p.aerial && asset(p.aerial)) out.push({ src: asset(p.aerial), alt: `Aerial view of the block around ${p.name}`, credit: 'Aerial of the block, 2019 · USDA, USGS', pin: true });
   else if (!p.noAerial && cropOf(p)) out.push({ crop: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block, 2019 · USGS', pin: true });
   else if (!p.noAerial && canTile()) out.push({ tiles: true, alt: `Satellite view of the block around ${p.name}`, credit: 'View of the block · USGS', pin: true });
@@ -182,8 +183,22 @@ function pictures(p) {
 function picHTML(p, i = 0) {
   const x = pictures(p)[i]; if (!x) return thumb(p);
   if (x.crop || x.tiles) return `<canvas data-${x.crop ? 'crop' : 'tiles'}="${esc(p.id)}" width="400" height="260" role="img" aria-label="${esc(x.alt)}"></canvas><i class="spot" aria-hidden="true"></i><span class="credit">${esc(x.credit)}</span>`;
-  return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}<span class="credit">${esc(x.credit)}</span>`;
+  return `<img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" draggable="false" data-pic="${esc(p.id)}" data-i="${i}">${x.pin ? '<i class="spot" aria-hidden="true"></i>' : ''}${creditHTML(x)}`;
 }
+const LICENSE = { 'CC BY-SA 4.0': 'by-sa/4.0', 'CC BY-SA 3.0': 'by-sa/3.0', 'CC BY 3.0': 'by/3.0' };
+const creditHTML = x => `<span class="credit"${x.street ? ' translate="no"' : ''}>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.credit)}</a>` : esc(x.credit)}${LICENSE[x.license] ? ` · <a href="https://creativecommons.org/licenses/${LICENSE[x.license]}/" target="_blank" rel="noopener">${esc(x.license)}</a>` : ''}</span>`;
+// The open listing shows a Street View you can look around in, turned to face the building. Google does not charge for this one.
+async function lookAround(p) {
+  const key = (window.QUADSIDE_CONFIG || {}).googleMapsKey, box = $('dpic'); if (!key || inline || !box || p.photos?.length) return;
+  try {
+    const m = await (await fetch(`https://maps.googleapis.com/maps/api/streetview/metadata?source=outdoor&radius=80&location=${p.lat},${p.lng}&key=${encodeURIComponent(key)}`)).json();
+    if (m.status !== 'OK' || selected !== p.id || !box.isConnected) return;
+    const r = Math.PI / 180, dl = (p.lng - m.location.lng) * r, a = m.location.lat * r, b = p.lat * r, face = (Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / r + 360) % 360;
+    box.innerHTML = `<iframe title="Street View of ${esc(p.address)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&pano=${encodeURIComponent(m.pano_id)}&heading=${Math.round(face)}&pitch=8&fov=80"></iframe>`;
+  } catch (e) {}   // the still picture stays
+}
+// Other pictures of the open listing, as a strip under the first one.
+const stripHTML = p => { const n = pictures(p).length; return n < 2 || !p.photos?.length || inline ? '' : `<div class="strip" role="group" aria-label="More pictures">${pictures(p).map((x, i) => `<button type="button" data-show="${i}" aria-label="Picture ${i + 1} of ${n}" aria-pressed="${!i}">${picHTML(p, i)}</button>`).join('')}</div>`; };
 document.addEventListener('error', e => { const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.pic) return; const p = P.find(x => x.id === t.dataset.pic); if (p) { t.parentElement.innerHTML = picHTML(p, +t.dataset.i + 1); paintCrops(); } }, true);
 
 /* ---------- Filters (pills + popover) ---------- */
@@ -430,7 +445,8 @@ function openDetail(id) {
   }).join('') + (p.prices.anyPlan != null ? `<tr><td>Any plan</td><td class="n">${money(p.prices.anyPlan)}</td><td class="s">${p.priceBasis === 'perPerson' ? 'per person' : 'a month'}</td></tr>` : '');
   const d = $('detail');
   d.innerHTML = `<div class="dtop"><button type="button" class="btn ghost" id="dBack">← Back to list</button><span class="inline"><button type="button" class="btn ghost" id="dShare">Copy link</button><button type="button" class="heart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save">${saved.has(p.id) ? '♥' : '♡'}</button></span></div>
-   <div class="heroes"><div class="hero pic">${picHTML(p)}</div><div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div></div>
+   <div class="heroes"><div class="hero pic" id="dpic">${picHTML(p)}</div><div class="hero"><svg id="mini" width="100%" height="100%" role="img" aria-label="Location of ${esc(p.name)}"></svg></div></div>
+   ${stripHTML(p)}<div class="looks">${p.listingUrl ? `<a class="btn ghost" href="${esc(p.listingUrl)}" target="_blank" rel="noopener">See the landlord's page ↗</a>` : ''}<a class="btn ghost" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=${p.lat},${p.lng}" target="_blank" rel="noopener">Look around on Street View ↗</a></div>
    <h2>${esc(p.name)}</h2><div class="where" style="font-size:15px;margin-top:4px">${esc(p.address)}${p.manager ? ' · ' + esc(p.manager) : ''}</div>
    <div class="facts"><span><b>${p.d.toFixed(1)} mi</b> from ${esc(fromName())}</span><span><b>${p.walk} min</b> walk</span><span><b>${p.bike} min</b> bike</span><span>${p.priceBasis === 'perPerson' ? 'Leases by the bed' : 'Leases the whole unit'}</span>${p.leaseStart === '2027-08' ? '<span>Leasing for Fall 2027</span>' : ''}<span>${esc(p.neighborhood)}</span></div>
    ${p.deals.map(x => `<div class="dealbox">${esc(x.text)}</div>`).join('')}
@@ -441,12 +457,13 @@ function openDetail(id) {
    ${p.note ? `<p style="margin:0 0 18px">${esc(p.note)}</p>` : ''}
    <div class="srcbox">Prices from <a href="${esc(s.url || p.listingUrl)}" target="_blank" rel="noopener">${s.url ? esc(s.name) : `${esc(p.name)}'s own website`}</a>, seen ${ageText(age)}${age > STALE ? ' <b style="color:var(--warn)">(may be out of date)</b>' : ''}. ${p.listingUrl && s.url && p.listingUrl !== s.url ? `Amenities from <a href="${esc(p.listingUrl)}" target="_blank" rel="noopener">this listing page</a>, looked up in December 2026. ` : ''}Confirm prices and policies with the leasing office.</div><div class="srcbox" style="border:0;padding-top:4px">Quadmere is not affiliated with this property, its owner or ${esc(campus.name)}.</div><div id="reportBox"><button type="button" class="tlink" id="dReport">Report wrong info</button></div>`;
   d.hidden = false; d.scrollTop = 0;
-  drawMini(p); paintCrops(); drawMap();
+  drawMini(p); paintCrops(); drawMap(); lookAround(p);
 }
 function closeDetail() { const id = selected; selected = null; setURL(null); $('detail').hidden = true; drawMap(); if (id) document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.focus(); }
 $('detail').addEventListener('click', e => {
   if (e.target.closest('#dBack')) return closeDetail();
   const h = e.target.closest('[data-save]'); if (h) return setSaved(h.dataset.save);
+  const sw = e.target.closest('[data-show]'); if (sw) { const p = P.find(q => q.id === selected); $('dpic').innerHTML = picHTML(p, +sw.dataset.show); paintCrops(); document.querySelectorAll('.strip button').forEach(b => b.setAttribute('aria-pressed', b === sw)); return; }
   const sh = e.target.closest('#dShare'); if (sh) return shareListing(sh);
   if (e.target.closest('#dReport')) { rField = 'price'; $('reportBox').innerHTML = reportHTML(); $('repText').focus({ preventScroll: true }); $('reportBox').scrollIntoView({ block: 'nearest' }); return; }
   const c = e.target.closest('[data-r]'); if (c) { rField = c.dataset.r; $('repChips').innerHTML = chipHTML(REPORT, v => v === rField, 'r'); }

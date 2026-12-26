@@ -18,6 +18,7 @@ for (const c of read('data/campuses.json')) {
   if (!c.emailDomains?.length || !c.areas?.length || !c.state) err(`${c.id}: campus entry needs emailDomains, areas and state`);
   for (const p of L) {
     const at = `${c.id}/${p.id}`;
+    for (const f of p.photos || []) if (!f.url || !f.by || !f.license || !f.link) err(`${at}: a photo needs url, by, license and link (who took it and why we may show it)`);
     if (!/^[a-z0-9-]{1,40}$/.test(p.id || '') || ids.has(p.id)) err(`${at}: missing, malformed or duplicate id`); ids.add(p.id);
     for (const k of ['name', 'address', 'neighborhood', 'lat', 'lng', 'priceBasis', 'prices', 'source', 'seen']) if (p[k] == null) err(`${at}: missing ${k}`);
     if (!c.neighborhoods.includes(p.neighborhood)) err(`${at}: unknown neighborhood ${p.neighborhood}`);

@@ -1,4 +1,9 @@
 [
 {"listing": "umd-hub", "text": "$50 a month off some 4 bedroom plans", "kind": "price", "source": "SITE", "seen": "2026-12-25"},
-{"listing": "umd-atworth", "text": "Up to $1,000 off the first month, or a $500 gift card, if you apply within 48 hours of touring", "kind": "free", "source": "SITE", "seen": "2026-12-25"}
+{"listing": "umd-atworth", "text": "Up to $1,000 off the first month, or a $500 gift card, if you apply within 48 hours of touring", "kind": "free", "source": "SITE", "seen": "2026-12-25"},
+{"listing": "umd-rambler-north", "text": "$100 a month off some two and four bedroom plans, signed by December 31", "kind": "price", "source": "SITE", "seen": "2026-12-26"},
+{"listing": "umd-monument", "text": "One month off, restrictions may apply", "kind": "free", "source": "SITE", "seen": "2026-12-26"},
+{"listing": "umd-campus-gardens", "text": "No application fee or deposit for full-time graduate students at select universities", "kind": "fee", "source": "SITE", "seen": "2026-12-26"},
+{"listing": "umd-university-gardens", "text": "No application fee or deposit for full-time graduate students at select universities", "kind": "fee", "source": "SITE", "seen": "2026-12-26"},
+{"listing": "umd-vie", "text": "One month free if you move in by January 31, 2027 on a lease through July 25, 2027", "kind": "free", "source": "SITE", "seen": "2026-12-26"}
 ]

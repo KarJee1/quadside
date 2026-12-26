@@ -339,11 +339,14 @@
    "South campus & downtown",
    "Baltimore Ave north",
    "North College Park",
+   "Adelphi & Hyattsville",
+   "Riverdale Park",
    "Greenbelt"
   ],
   "areas": [
    "South campus & downtown",
    "Baltimore Ave north",
+   "Adelphi & Hyattsville",
    "Greenbelt",
    "Farther out is fine"
   ],
@@ -383,7 +386,7 @@
    }
   },
   "streetCredit": "Streets © OpenStreetMap contributors",
-  "coverage": "College Park is only the large student and apartment buildings so far; its small landlords rarely publish prices.",
+  "coverage": "College Park covers the larger student and apartment buildings; its small landlords rarely publish prices.",
   "board": true
  }
 ]
